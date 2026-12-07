@@ -1,0 +1,502 @@
+{
+  "emu_vard_054313_38b240b531:A01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:A02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:A03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:A04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 4,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:A05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:B01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:B02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 4,
+      "note": "Replayed from recorded events.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:B03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:B04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "emu_vard_054313_38b240b531:B05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Replayed from recorded events.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  }
+}

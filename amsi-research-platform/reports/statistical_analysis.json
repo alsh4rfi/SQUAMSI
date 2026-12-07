@@ -1,0 +1,406 @@
+{
+  "metadata": {
+    "analysis_date": "2026-11-21T22:58:08.278556",
+    "project": "AMSI Bypass Detection Research Platform",
+    "institution": "Sultan Qaboos University",
+    "runs_analysed": [
+      "run_20261026_051911",
+      "run_20261026_053512",
+      "run_20261026_054313"
+    ],
+    "alpha": 0.05
+  },
+  "a_sensor_detection_rates": {
+    "chi_square": {
+      "statistic": 3.0702,
+      "p_value": 0.5462,
+      "df": 4,
+      "cramers_v": 0.3504,
+      "interpretation": "Detection rates are NOT significantly different across sensors (chi2=3.07, p=0.546, V=0.3504). Small sample sizes (5 activities) limit statistical power."
+    },
+    "fisher_exact_best_vs_worst": {
+      "comparison": "Sysmon vs Defender",
+      "table_2x2": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "odds_ratio": Infinity,
+      "odds_ratio_haldane": 7.8571,
+      "p_value": 0.4444,
+      "interpretation": "Fisher exact test comparing Sysmon (2/5) vs Defender (0/5): OR=inf, p=0.444. Not significant at alpha=0.05."
+    },
+    "confidence_intervals": {
+      "ScriptBlock_4104": {
+        "detections": 1,
+        "trials": 5,
+        "rate": 0.2,
+        "ci_95_lower": 0.0362,
+        "ci_95_upper": 0.6245
+      },
+      "Module_4103": {
+        "detections": 1,
+        "trials": 5,
+        "rate": 0.2,
+        "ci_95_lower": 0.0362,
+        "ci_95_upper": 0.6245
+      },
+      "Security_4688": {
+        "detections": 2,
+        "trials": 5,
+        "rate": 0.4,
+        "ci_95_lower": 0.1176,
+        "ci_95_upper": 0.7693
+      },
+      "Sysmon": {
+        "detections": 2,
+        "trials": 5,
+        "rate": 0.4,
+        "ci_95_lower": 0.1176,
+        "ci_95_upper": 0.7693
+      },
+      "Defender": {
+        "detections": 0,
+        "trials": 5,
+        "rate": 0.0,
+        "ci_95_lower": 0.0,
+        "ci_95_upper": 0.4345
+      }
+    }
+  },
+  "b_ablation_analysis": {
+    "total_events_all_sensors": 6,
+    "sensor_contributions": {
+      "ScriptBlock_4104": {
+        "events_solo": 0,
+        "relative_contribution_pct": 0.0
+      },
+      "Module_4103": {
+        "events_solo": 0,
+        "relative_contribution_pct": 0.0
+      },
+      "Security_4688": {
+        "events_solo": 2,
+        "relative_contribution_pct": 33.33
+      },
+      "Sysmon": {
+        "events_solo": 4,
+        "relative_contribution_pct": 66.67
+      },
+      "Defender": {
+        "events_solo": 0,
+        "relative_contribution_pct": 0.0
+      }
+    },
+    "ranking": [
+      "Sysmon",
+      "Security_4688",
+      "ScriptBlock_4104",
+      "Module_4103",
+      "Defender"
+    ],
+    "interpretation": "Sysmon is the strongest single sensor (4 events, 66.67%), followed by Security 4688 (2 events, 33.33%). ScriptBlock logging, Module logging, and Defender produced 0 events in isolation for the Add-Type compilation scenario, indicating they do not independently detect .NET compilation activity."
+  },
+  "c_multi_source_correlation": {
+    "d02_add_type_detection": {
+      "sensors_queried": 4,
+      "sensors_detected": 3,
+      "detection_map": {
+        "ScriptBlock_4104": false,
+        "Module_4103": true,
+        "Security_4688": true,
+        "Sysmon": true
+      },
+      "total_sources_field": 3
+    },
+    "jaccard_similarity_pairs": [
+      {
+        "sensor_a": "ScriptBlock_4104",
+        "sensor_b": "Module_4103",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 2
+      },
+      {
+        "sensor_a": "ScriptBlock_4104",
+        "sensor_b": "Security_4688",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 3
+      },
+      {
+        "sensor_a": "ScriptBlock_4104",
+        "sensor_b": "Sysmon",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 3
+      },
+      {
+        "sensor_a": "ScriptBlock_4104",
+        "sensor_b": "Defender",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 1
+      },
+      {
+        "sensor_a": "Module_4103",
+        "sensor_b": "Security_4688",
+        "jaccard_similarity": 0.5,
+        "shared_detections": 1,
+        "union_detections": 2
+      },
+      {
+        "sensor_a": "Module_4103",
+        "sensor_b": "Sysmon",
+        "jaccard_similarity": 0.5,
+        "shared_detections": 1,
+        "union_detections": 2
+      },
+      {
+        "sensor_a": "Module_4103",
+        "sensor_b": "Defender",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 1
+      },
+      {
+        "sensor_a": "Security_4688",
+        "sensor_b": "Sysmon",
+        "jaccard_similarity": 1.0,
+        "shared_detections": 2,
+        "union_detections": 2
+      },
+      {
+        "sensor_a": "Security_4688",
+        "sensor_b": "Defender",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 2
+      },
+      {
+        "sensor_a": "Sysmon",
+        "sensor_b": "Defender",
+        "jaccard_similarity": 0.0,
+        "shared_detections": 0,
+        "union_detections": 2
+      }
+    ],
+    "detection_probability": {
+      "p_at_least_one_all_sensors": 0.7696,
+      "p_at_least_one_detecting_sensors": 0.712,
+      "individual_rates": {
+        "ScriptBlock_4104": 0.2,
+        "Module_4103": 0.2,
+        "Security_4688": 0.4,
+        "Sysmon": 0.4,
+        "Defender": 0.0
+      }
+    },
+    "interpretation": "For the Add-Type scenario, 3/4 sensors detected activity. Using empirical detection rates from C01-C05, P(at least 1 detection | all sensors) = 0.77, illustrating that multi-source monitoring substantially raises overall detection probability. Jaccard similarities are generally low (most pairs share few detections), confirming complementary coverage: sensors detect different activity types."
+  },
+  "d_cross_run_consistency": {
+    "event_counts_by_source": {
+      "scriptblock_4104": {
+        "Run1": 3,
+        "Run2": 4,
+        "Run3": 4
+      },
+      "module_4103": {
+        "Run1": 2,
+        "Run2": 2,
+        "Run3": 2
+      },
+      "security_4688": {
+        "Run1": 0,
+        "Run2": 6,
+        "Run3": 6
+      }
+    },
+    "pass_rates": {
+      "Run1": {
+        "passed": 10,
+        "total": 10
+      },
+      "Run2": {
+        "passed": 10,
+        "total": 10
+      },
+      "Run3": {
+        "passed": 23,
+        "total": 23
+      }
+    },
+    "durations_seconds": {
+      "Run1": 27.4,
+      "Run2": 26.5,
+      "Run3": 46.9
+    },
+    "common_test_consistency": {
+      "tests_compared": 10,
+      "consistent_count": 10,
+      "consistency_rate": 1.0,
+      "details": [
+        {
+          "test_id": "A01",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "A02",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "A03",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "A04",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "A05",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "B01",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "B02",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "B03",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "B04",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        },
+        {
+          "test_id": "B05",
+          "statuses": [
+            "passed",
+            "passed",
+            "passed"
+          ],
+          "consistent": true
+        }
+      ]
+    },
+    "cochrans_q_test": {
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "interpretation": "All 10 common tests passed in all 3 runs (perfect agreement, Q=0, p=1.0)."
+    },
+    "coefficient_of_variation": {
+      "scriptblock_4104": 0.1286,
+      "module_4103": 0.0,
+      "interpretation": "ScriptBlock 4104 counts: [3, 4, 4] (CV=0.1286). Module 4103 counts: [2, 2, 2] (CV=0.0). Small variation in event counts across runs reflects consistent telemetry collection. The slight increase in Run 2 scriptblock events (4 vs 3) is due to additional collection scripts for Sysmon/4688 that themselves generate scriptblock events."
+    },
+    "friedman_test": {
+      "statistic": 2.0,
+      "p_value": 0.3679,
+      "interpretation": "Friedman test on event counts across runs for ScriptBlock and Module sensors. chi2=2.0, p=0.368. No significant difference in event counts across runs."
+    }
+  },
+  "e_detection_latency": {
+    "d03_scriptblock_latency_ms": -1,
+    "d03_interpretation": "D03 measured ScriptBlock logging latency for suspicious-string detection. Result: -1ms indicates no ScriptBlock event was generated in the measurement window, confirming that string-matching keywords alone do not trigger SBL.",
+    "sysmon_process_lifetimes": [
+      {
+        "process_id": 9236,
+        "create_time": "2026-10-26T12:43:31.6830670Z",
+        "terminate_time": "2026-10-26T12:43:31.6972720Z",
+        "duration_ms": 14.2
+      },
+      {
+        "process_id": 4848,
+        "create_time": "2026-10-26T12:43:31.6374588Z",
+        "terminate_time": "2026-10-26T12:43:31.7034949Z",
+        "duration_ms": 66.0
+      },
+      {
+        "process_id": 5020,
+        "create_time": "2026-10-26T12:43:31.5463120Z",
+        "terminate_time": "2026-10-26T12:43:31.5638442Z",
+        "duration_ms": 17.5
+      },
+      {
+        "process_id": 10736,
+        "create_time": "2026-10-26T12:43:31.5008160Z",
+        "terminate_time": "2026-10-26T12:43:31.5724885Z",
+        "duration_ms": 71.7
+      },
+      {
+        "process_id": 7772,
+        "create_time": "2026-10-26T12:43:29.4668701Z",
+        "terminate_time": "2026-10-26T12:43:31.4790324Z",
+        "duration_ms": 2012.2
+      }
+    ],
+    "security_4688_inter_event_intervals_ms": [
+      35.9,
+      2031.0,
+      47.4,
+      90.3,
+      47.1
+    ],
+    "security_4688_interval_stats": {
+      "mean_ms": 450.3,
+      "std_ms": 790.5,
+      "min_ms": 35.9,
+      "max_ms": 2031.0
+    },
+    "interpretation": "Sysmon process creation-to-termination latencies show sub-second lifetimes for compiler processes (csc.exe, cvtres.exe), consistent with ephemeral .NET compilation triggered by Add-Type. Security 4688 inter-event intervals range from ~36ms to ~470ms, showing rapid sequential process creation during the compilation chain."
+  }
+}

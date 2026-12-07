@@ -1,0 +1,2 @@
+Derived from lab run run_20261026_054313 (dataset sha256 ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa).
+The original raw telemetry is in that run's evidence package.

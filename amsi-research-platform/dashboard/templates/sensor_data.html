@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Sensor Visibility Matrix — AMSI Research Platform{% endblock %}
+{% block page_title %}Sensor Visibility Matrix{% endblock %}
+{% block breadcrumb %}Telemetry / Sensor Matrix{% endblock %}
+
+{% block content %}
+{% if runs %}
+{% for run_id, tests in runs.items() %}
+<div class="card mb-24">
+    <div class="card-header"><h2>{{ run_id }}</h2></div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Test Case</th>
+                    {% for s in all_sensors %}<th>{{ s }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+            {% for tid in all_test_ids %}
+            {% if tid in tests %}
+            <tr>
+                <td><strong>{{ tid }}</strong></td>
+                {% for s in all_sensors %}
+                <td>
+                    {% if s in tests[tid] %}
+                    <span class="heatmap-cell {% if tests[tid][s].detected %}detected{% else %}missed{% endif %}" title="{{ 'Detected' if tests[tid][s].detected else 'Not detected' }}"></span>
+                    {% else %}
+                    <span class="heatmap-cell na" title="N/A"></span>
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endif %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state"><p>No Group C sensor visibility data available</p></div>
+{% endif %}
+{% endblock %}

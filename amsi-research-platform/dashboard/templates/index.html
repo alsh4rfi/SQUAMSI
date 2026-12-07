@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Overview — AMSI Research Platform{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+{% block breadcrumb %}AMSI Research Platform / Overview{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card blue">
+        <div class="kpi-label">Experiment Runs</div>
+        <div class="kpi-value blue">{{ total_runs }}</div>
+        <div class="kpi-sub">Completed experiments</div>
+    </div>
+    <div class="kpi-card purple">
+        <div class="kpi-label">Total Tests</div>
+        <div class="kpi-value purple">{{ total_tests }}</div>
+        <div class="kpi-sub">Across all runs</div>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">True Positives</div>
+        <div class="kpi-value green">{{ tp }}</div>
+        <div class="kpi-sub">Correctly detected</div>
+    </div>
+    <div class="kpi-card red">
+        <div class="kpi-label">False Positives</div>
+        <div class="kpi-value red">{{ fp }}</div>
+        <div class="kpi-sub">Incorrectly flagged</div>
+    </div>
+    <div class="kpi-card cyan">
+        <div class="kpi-label">Precision</div>
+        <div class="kpi-value cyan">{{ "%.1f"|format(precision * 100) }}%</div>
+        <div class="kpi-sub">TP / (TP + FP)</div>
+    </div>
+    <div class="kpi-card teal">
+        <div class="kpi-label">Recall</div>
+        <div class="kpi-value teal">{{ "%.1f"|format(recall * 100) }}%</div>
+        <div class="kpi-sub">TP / (TP + FN)</div>
+    </div>
+    <div class="kpi-card orange">
+        <div class="kpi-label">F1 Score</div>
+        <div class="kpi-value orange">{{ "%.3f"|format(f1) }}</div>
+        <div class="kpi-sub">Harmonic mean</div>
+    </div>
+</div>
+
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Confusion Matrix</h2></div>
+        <div class="card-body">
+            <div class="confusion-grid">
+                <div class="confusion-cell tp"><div class="value" style="color:var(--accent-green)">{{ tp }}</div><div class="label">True Positive</div></div>
+                <div class="confusion-cell fp"><div class="value" style="color:var(--accent-red)">{{ fp }}</div><div class="label">False Positive</div></div>
+                <div class="confusion-cell fn"><div class="value" style="color:var(--accent-orange)">{{ fn }}</div><div class="label">False Negative</div></div>
+                <div class="confusion-cell tn"><div class="value" style="color:var(--accent-blue)">{{ tn }}</div><div class="label">True Negative</div></div>
+            </div>
+            <div style="margin-top:16px;font-size:12px;color:var(--text-muted)">Accuracy: {{ "%.1f"|format(accuracy * 100) }}%</div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Events by Sensor</h2></div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead><tr><th>Sensor</th><th>Observations</th><th>Detected</th><th>Rate</th></tr></thead>
+                <tbody>
+                {% for row in events_by_sensor %}
+                <tr>
+                    <td>{{ row.sensor }}</td>
+                    <td>{{ row.cnt }}</td>
+                    <td>{{ row.detected_cnt }}</td>
+                    <td>
+                        <div class="progress-bar" style="width:100px;display:inline-block;vertical-align:middle">
+                            <div class="fill green" style="width:{{ (row.detected_cnt / row.cnt * 100) if row.cnt > 0 else 0 }}%"></div>
+                        </div>
+                        <span style="font-size:12px;color:var(--text-secondary);margin-left:4px">{{ "%.0f"|format(row.detected_cnt / row.cnt * 100) if row.cnt > 0 else 0 }}%</span>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Experiment Runs</h2></div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead><tr><th>Run ID</th><th>Started</th><th>Status</th><th>Tests</th><th>Events</th><th>Notes</th></tr></thead>
+            <tbody>
+            {% for exp in experiments %}
+            <tr>
+                <td><a href="{{ url_for('experiment_detail', run_id=exp.run_id) }}">{{ exp.run_id }}</a></td>
+                <td>{{ exp.started_utc }}</td>
+                <td><span class="badge {% if exp.status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{ exp.status }}</span></td>
+                <td>{{ exp.test_count }}</td>
+                <td>{{ exp.events_collected }}</td>
+                <td style="color:var(--text-secondary)">{{ exp.notes }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Detection Rules</h2></div>
+        <div class="card-body">
+            <table class="data-table">
+                <thead><tr><th>Rule</th><th>Title</th><th>TP</th><th>FP</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for r in rules %}
+                <tr>
+                    <td>{{ r.rule_id }}</td>
+                    <td>{{ r.title }}</td>
+                    <td>{{ r.tp }}</td>
+                    <td>{{ r.fp }}</td>
+                    <td><span class="badge {% if r.validated %}badge-success{% else %}badge-warning{% endif %}">{% if r.validated %}Validated{% else %}Pending{% endif %}</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Recent Detections</h2></div>
+        <div class="card-body">
+            {% if recent_detections %}
+            <table class="data-table">
+                <thead><tr><th>Test</th><th>Sensor</th><th>Run</th><th>Truth</th></tr></thead>
+                <tbody>
+                {% for d in recent_detections %}
+                <tr>
+                    <td>{{ d.test_case_id }}</td>
+                    <td>{{ d.sensor }}</td>
+                    <td style="font-size:12px">{{ d.run_id }}</td>
+                    <td><span class="badge badge-info">{{ d.ground_truth }}</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><p>No detections recorded yet</p></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

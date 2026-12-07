@@ -1,0 +1,45 @@
+title: Event Log Service Stopped or AMSI Module Fault
+id: 75228967-04b6-50a9-b885-9b1ff0839615
+name: squ_amsi_003
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: medium
+description: >
+  Service Control Manager event 7036 reporting the Windows Event Log service
+  stopped, or an Application Error naming amsi. The System and Application
+  channels were not saved by the lab harness, and experiment B04 does not stop
+  any service, so this rule has never been exercised against collected telemetry.
+references:
+  - https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging
+tags:
+  - attack.defense-evasion
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: system
+detection:
+  eventlog_stopped:
+    EventID: 7036
+    param1|contains: 'Windows Event Log'
+    param2: 'stopped'
+  amsi_module_fault:
+    EventID:
+      - 1000
+      - 1001
+    Provider_Name: 'Application Error'
+    Message|contains: 'amsi'
+  condition: eventlog_stopped or amsi_module_fault
+falsepositives:
+  - System maintenance, upgrades and service restarts
+platform:
+  ref: squ-amsi-003
+  version: "1.1.0"
+  tier: 2
+  confidence: medium
+  requires: [[system]]
+  changes: >
+    v1.1.0 (2026-11-23): logic unchanged; description states that no applicable telemetry exists.
+  blind_spots:
+    - Logging disabled through the registry produces no System event

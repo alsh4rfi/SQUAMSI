@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Detection Analysis — AMSI Research Platform{% endblock %}
+{% block page_title %}Detection Analysis{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+    <div class="stat-card green">
+        <div class="stat-label">Rules Loaded</div>
+        <div class="stat-value">{{ rules|length }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Validated</div>
+        <div class="stat-value">{{ rules|selectattr('validated')|list|length }}</div>
+    </div>
+    <div class="stat-card amber">
+        <div class="stat-label">Pending Validation</div>
+        <div class="stat-value">{{ rules|rejectattr('validated')|list|length }}</div>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="panel">
+        <div class="panel-header"><h3>Detection Rules Performance</h3></div>
+        <div class="panel-body no-pad">
+            <table>
+                <thead>
+                    <tr><th>Rule ID</th><th>Title</th><th>TP</th><th>FP</th><th>FN</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in rules %}
+                    <tr>
+                        <td class="mono">{{ r['rule_id'] }}</td>
+                        <td>{{ r['title'] }}</td>
+                        <td class="text-green">{{ r['tp'] }}</td>
+                        <td class="text-amber">{{ r['fp'] }}</td>
+                        <td class="text-red">{{ r['fn'] }}</td>
+                        <td>
+                            {% if r['validated'] %}
+                                <span class="badge badge-ok">Validated</span>
+                            {% else %}
+                                <span class="badge badge-warn">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header"><h3>Detection Tiers</h3></div>
+        <div class="panel-body">
+            <table>
+                <thead><tr><th>Tier</th><th>Description</th><th>Implementation</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-info">Basic</span></td>
+                        <td>Single-field keyword matching</td>
+                        <td><span class="badge badge-ok">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-info">Contextual</span></td>
+                        <td>Multi-field with process context</td>
+                        <td><span class="badge badge-ok">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warn">Correlated</span></td>
+                        <td>Cross-source event correlation</td>
+                        <td><span class="badge badge-warn">Partial</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-purple">Behavioural</span></td>
+                        <td>Process chain and temporal analysis</td>
+                        <td><span class="badge badge-neutral">Planned</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Sensor comparison -->
+<div class="panel">
+    <div class="panel-header"><h3>Per-Sensor Detection Rates</h3></div>
+    <div class="panel-body no-pad">
+        <table>
+            <thead>
+                <tr><th>Sensor</th><th>Total</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Detection Rate</th></tr>
+            </thead>
+            <tbody>
+                {% for s in sensor_stats %}
+                <tr>
+                    <td>{{ s['sensor'] }}</td>
+                    <td>{{ s['total'] }}</td>
+                    <td class="text-green">{{ s['tp'] }}</td>
+                    <td class="text-amber">{{ s['fp'] }}</td>
+                    <td class="text-red">{{ s['fn'] }}</td>
+                    <td class="text-blue">{{ s['tn'] }}</td>
+                    <td>
+                        {% if s['tp'] + s['fn'] > 0 %}
+                            {{ "%.0f"|format(s['tp'] / (s['tp'] + s['fn']) * 100) }}%
+                        {% else %}
+                            &mdash;
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

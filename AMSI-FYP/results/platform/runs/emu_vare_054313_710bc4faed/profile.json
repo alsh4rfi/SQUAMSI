@@ -1,0 +1,27 @@
+{
+  "run_id": "emu_vare_054313_710bc4faed",
+  "profile_id": "VAR-E",
+  "profile_name": "Variant E — Enhanced Correlation Profile",
+  "hypothesis": "With Sysmon unavailable, accepting Security 4688 creator-process links recovers the cross-sensor detection of B02 without adding a false positive on the benign controls.",
+  "variables": {
+    "script_content": "recorded",
+    "content_withheld_sensors": [],
+    "sensors_unavailable": [
+      "sysmon"
+    ],
+    "timing_profile": "recorded",
+    "timing_offset_s": 0,
+    "event_sequence": "recorded",
+    "process_context": "recorded",
+    "include_synthetic": false,
+    "correlation_strategy": "enhanced"
+  },
+  "customised": false,
+  "reference_run_id": "run_20261026_054313",
+  "reference_dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+  "transformation_log": [
+    "sensor sysmon: 11 event(s) withheld; outcomes for this sensor become 'missing'"
+  ],
+  "safety": "analysis-only: replays recorded telemetry; executes nothing on any host",
+  "nature": "behavioural emulation over recorded telemetry; not a bypass; nothing executed on any host"
+}

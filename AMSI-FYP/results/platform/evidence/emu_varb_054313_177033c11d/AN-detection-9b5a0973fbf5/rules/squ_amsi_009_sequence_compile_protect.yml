@@ -1,0 +1,41 @@
+title: Ordered Sequence - Compile, Convert Resources, Protection-Change Content Logged
+id: 269cf7e0-3ae1-54fc-8b47-23a8cd044a9d
+name: squ_amsi_009
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: high
+description: >
+  The full ordered chain within five seconds on one PowerShell host: csc.exe
+  started by PowerShell, cvtres.exe started by that csc.exe, then the
+  Add-Type module-logging record carrying a protection change to executable
+  (Module Logging writes its record when the command completes, so it follows
+  the compiler processes).
+references:
+  - https://sigmahq.io/docs/meta/correlations.html
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+correlation:
+  type: temporal_ordered
+  rules:
+    - squ_amsi_007
+    - squ_amsi_008
+    - squ_amsi_005
+  group-by:
+    - Computer
+  timespan: 5s
+falsepositives:
+  - Legitimate native-interop tooling compiled at run time
+platform:
+  ref: squ-amsi-009
+  version: "1.0.0"
+  tier: 4
+  confidence: very_high
+  changes: "v1.0.0 (2026-11-23): new rule."
+  platform_grouping: >
+    Same host PowerShell process by PID lineage. Standard strategy: Sysmon process events only;
+    enhanced: Sysmon or Security 4688.
+  blind_spots:
+    - Any step unobserved, reordered or outside the timespan

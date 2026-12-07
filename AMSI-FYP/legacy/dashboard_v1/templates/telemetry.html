@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Telemetry Explorer — AMSI Research Platform{% endblock %}
+{% block page_title %}Telemetry Explorer{% endblock %}
+{% block breadcrumb %}Telemetry / Explorer{% endblock %}
+
+{% block content %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Select Run & Sensor</h2></div>
+    <div class="card-body">
+        <form method="get" class="filter-row">
+            <select name="run">
+                <option value="">Select a run...</option>
+                {% for rd in run_dirs %}
+                <option value="{{ rd.name }}" {% if selected_run == rd.name %}selected{% endif %}>{{ rd.name }} ({{ rd.summary.total_tests if rd.summary else '?' }} tests)</option>
+                {% endfor %}
+            </select>
+            <select name="sensor">
+                <option value="">Select a sensor...</option>
+                {% for s in ['scriptblock_4104','module_4103','security_4688','sysmon','powershell_operational','powershell_classic'] %}
+                <option value="{{ s }}" {% if selected_sensor == s %}selected{% endif %}>{{ s.replace('_',' ')|title }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Load Events</button>
+        </form>
+    </div>
+</div>
+
+{% if run_dirs %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Available Runs</h2></div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead><tr><th>Run</th><th>ScriptBlock</th><th>Module</th><th>Security</th><th>Sysmon</th><th>PS Ops</th><th>PS Classic</th></tr></thead>
+            <tbody>
+            {% for rd in run_dirs %}
+            <tr>
+                <td><strong>{{ rd.name }}</strong></td>
+                <td>{{ rd.sensors.get('scriptblock_4104', 0) }}</td>
+                <td>{{ rd.sensors.get('module_4103', 0) }}</td>
+                <td>{{ rd.sensors.get('security_4688', 0) }}</td>
+                <td>{{ rd.sensors.get('sysmon', 0) }}</td>
+                <td>{{ rd.sensors.get('powershell_operational', 0) }}</td>
+                <td>{{ rd.sensors.get('powershell_classic', 0) }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% if events %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Events: {{ selected_run }} / {{ selected_sensor }} ({{ events|length }} shown)</h2></div>
+    <div class="card-body" style="max-height:600px;overflow-y:auto">
+        {% for evt in events %}
+        <div class="event-row">{{ evt|tojson(indent=2) }}</div>
+        {% endfor %}
+    </div>
+</div>
+{% elif selected_run and selected_sensor %}
+<div class="empty-state"><p>No events found for {{ selected_sensor }} in {{ selected_run }}</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,99 @@
+﻿{
+    "functionalTest":  {
+                           "bypassEffective":  true,
+                           "amsiBlocked":  false,
+                           "triggerContent":  "Invoke-Mimikatz"
+                       },
+    "bypassResult":  {
+                         "steps":  [
+                                       {
+                                           "Detail":  "SQU mode: resolve=ManualPEWalk, protect=DirectSyscall, strings=Plaintext, patch=Static, target=AmsiScanBuffer",
+                                           "Step":  "Init",
+                                           "Timestamp":  "2026-12-07T12:45:44.3112314+04:00"
+                                       },
+                                       {
+                                           "Detail":  "Compiling inline C# with selected evasion layers",
+                                           "Step":  "CompileCSHarp",
+                                           "Timestamp":  "2026-12-07T12:45:44.3132370+04:00"
+                                       },
+                                       {
+                                           "Detail":  "Resolving AmsiScanBuffer via manual PE export table walk (no GetProcAddress)",
+                                           "Step":  "ManualPEResolve",
+                                           "Timestamp":  "2026-12-07T12:45:45.2720204+04:00"
+                                       },
+                                       {
+                                           "Detail":  "Using NtProtectVirtualMemory direct syscall for memory protection",
+                                           "Step":  "DirectSyscall",
+                                           "Timestamp":  "2026-12-07T12:45:45.2720204+04:00"
+                                       },
+                                       {
+                                           "Detail":  "Using static patch bytes",
+                                           "Step":  "StaticPatch",
+                                           "Timestamp":  "2026-12-07T12:45:45.2740260+04:00"
+                                       },
+                                       {
+                                           "Detail":  "SQU bypass applied successfully (target: AmsiScanBuffer)",
+                                           "Step":  "Complete",
+                                           "Timestamp":  "2026-12-07T12:45:45.2780368+04:00"
+                                       },
+                                       {
+                                           "Detail":  "Testing bypass effectiveness with trigger string",
+                                           "Step":  "FunctionalTest",
+                                           "Timestamp":  "2026-12-07T12:45:45.2780368+04:00"
+                                       },
+                                       {
+                                           "Detail":  "AMSI bypass effective - trigger content executed without interception",
+                                           "Step":  "FunctionalResult",
+                                           "Timestamp":  "2026-12-07T12:45:45.2820464+04:00"
+                                       }
+                                   ],
+                         "durationMs":  1000,
+                         "success":  true,
+                         "executed":  true,
+                         "error":  null
+                     },
+    "detections":  {
+                       "summary":  {
+                                       "sysmonDetected":  false,
+                                       "scriptBlockDetected":  false,
+                                       "etwDetected":  true,
+                                       "totalDetections":  1,
+                                       "defenderDetected":  false
+                                   },
+                       "etwEvents":  [
+                                         {
+                                             "eventId":  4103,
+                                             "timestamp":  "2026-12-07T12:45:45.2723838+04:00",
+                                             "message":  "CommandInvocation(Add-Type): \"Add-Type\"\r\nParameterBinding(Add-Type): name=\"TypeDefinition\"; value=\"using System;\nusing System.Runtime.InteropServices;\n\npublic class SQUBypass {\n    // ---- P/Invoke declarations ----\n    [DllImport(\"kernel32.dll\", SetLastError = true)]\n    public static extern IntPtr LoadLibrary(string lpFileName);\n\n    [DllImport(\"kernel32.dll\", SetLastError = true)]\n    public static extern IntPtr GetProcAddress(IntPtr hModule, string procName);\n\n    [DllImport(\"kernel32.dll\", ...",
+                                             "provider":  "Microsoft-Windows-PowerShell"
+                                         }
+                                     ],
+                       "defenderAlerts":  [
+
+                                          ],
+                       "scriptBlockLogs":  [
+
+                                           ],
+                       "sysmonEvents":  [
+
+                                        ]
+                   },
+    "metadata":  {
+                     "isSampleData":  false,
+                     "variant":  "sultan-DirectSyscall+ManualResolve",
+                     "timestamp":  "2026-12-07T12:45:43.8715234+04:00",
+                     "runLabel":  "sultan-DirectSyscall+ManualResolve_run-01",
+                     "defenderVersion":  "1.463.646.0",
+                     "processIsolated":  true,
+                     "osVersion":  "Microsoft Windows NT 10.0.26300.0",
+                     "psVersion":  "5.1.26100.9818",
+                     "target":  "AmsiScanBuffer",
+                     "mode":  "sultan",
+                     "harnessVersion":  "2.1",
+                     "hostname":  "SYN-IT-ABDULLAH",
+                     "layers":  [
+                                    "DirectSyscall",
+                                    "ManualResolve"
+                                ]
+                 }
+}

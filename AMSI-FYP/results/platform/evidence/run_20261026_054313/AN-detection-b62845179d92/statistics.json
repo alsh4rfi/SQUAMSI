@@ -1,0 +1,1959 @@
+{
+  "ablation": {
+    "analysis_id": "AN-ablation-e5532f017759",
+    "results": {
+      "baseline_detections": 9,
+      "run_id": "run_20261026_054313",
+      "sensors": {
+        "ps_4103": {
+          "became_not_detected": 4,
+          "became_unevaluable": 12,
+          "combined_changes": 2,
+          "detections_lost": 5,
+          "detections_with": 9,
+          "detections_without": 4,
+          "evidence_contributed_to": 5,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "detected",
+              "scope": "tier1",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier1",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier3",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier4",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": [
+            "squ-amsi-001",
+            "squ-amsi-004",
+            "squ-amsi-005",
+            "squ-amsi-009"
+          ]
+        },
+        "ps_4104": {
+          "became_not_detected": 0,
+          "became_unevaluable": 24,
+          "combined_changes": 5,
+          "detections_lost": 0,
+          "detections_with": 9,
+          "detections_without": 9,
+          "evidence_contributed_to": 0,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": []
+        },
+        "sec_4688": {
+          "became_not_detected": 0,
+          "became_unevaluable": 8,
+          "combined_changes": 2,
+          "detections_lost": 2,
+          "detections_with": 9,
+          "detections_without": 7,
+          "evidence_contributed_to": 2,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": []
+        },
+        "sysmon": {
+          "became_not_detected": 0,
+          "became_unevaluable": 32,
+          "combined_changes": 3,
+          "detections_lost": 4,
+          "detections_with": 9,
+          "detections_without": 5,
+          "evidence_contributed_to": 4,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:A01",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A01",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A02",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A02",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A03",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A03",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A05",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A05",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B01",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B01",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B03",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B03",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B04",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B04",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B05",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B05",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C01",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": [
+            "squ-amsi-004",
+            "squ-amsi-009"
+          ]
+        }
+      },
+      "strategy": "standard"
+    }
+  },
+  "analysis": {
+    "analysis_id": "AN-detection-b62845179d92",
+    "analysis_version": "2.0.0",
+    "change_note": "Supersedes earlier analysis: rule set changed, parameters changed.",
+    "created_utc": "2026-11-23T10:48:49.767Z",
+    "input_sha256": "13f23f4acdf34a99796b2b001661cb16edf3702f06e98b0675124f77312a2f1f",
+    "kind": "detection",
+    "params": {
+      "rules": {
+        "squ-amsi-001": "2.0.0",
+        "squ-amsi-002": "2.0.0",
+        "squ-amsi-003": "1.1.0",
+        "squ-amsi-004": "2.0.0",
+        "squ-amsi-005": "1.0.0",
+        "squ-amsi-006": "1.0.0",
+        "squ-amsi-007": "1.0.0",
+        "squ-amsi-008": "1.0.0",
+        "squ-amsi-009": "1.0.0",
+        "squ-amsi-010": "1.0.1"
+      },
+      "strategy": "standard",
+      "withheld": []
+    },
+    "ruleset_sha256": "7944483735281e93b586aa5a7371bacce8bf77af33f310bf54bddd6c86ef1d25",
+    "scope": "run_20261026_054313",
+    "supersedes": "AN-detection-25d695cb721f"
+  },
+  "metrics_by_scope": {
+    "combined": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "not_applicable": 1,
+        "synthetic_only": 1,
+        "unverified": 12
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:defender": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 6,
+        "not_applicable": 4,
+        "unverified": 13
+      },
+      "excluded_total": 23,
+      "executions": 23,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:etw_amsi": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 23
+      },
+      "excluded_total": 23,
+      "executions": 23,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:etw_kernel": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 23
+      },
+      "excluded_total": 23,
+      "executions": 23,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:ps_4103": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 5,
+        "not_applicable": 4,
+        "synthetic_only": 1,
+        "unverified": 4
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 11.4,
+        "mean": 11.4,
+        "median": 11.4,
+        "min": 11.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:ps_4104": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0,
+          0.6024
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4899
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 2,
+        "not_applicable": 4,
+        "synthetic_only": 1,
+        "unverified": 7
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0,
+          0.5218
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4345
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "fn": 4,
+      "fp": 0,
+      "missed_detections": 4,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": [
+          0.0,
+          0.6024
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4899
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": [
+          0.4782,
+          1.0
+        ],
+        "ci_wilson": [
+          0.5655,
+          1.0
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 5
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 5,
+      "tp": 0
+    },
+    "sensor:sec_4688": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 5,
+        "not_applicable": 4,
+        "synthetic_only": 1,
+        "unverified": 4
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:sysmon": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 3,
+        "not_applicable": 4,
+        "synthetic_only": 1,
+        "unverified": 6
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 11.4,
+        "mean": 11.4,
+        "median": 11.4,
+        "min": 11.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "tier1": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 2,
+        "not_applicable": 3,
+        "synthetic_only": 1,
+        "unverified": 8
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 107.0,
+        "mean": 107.0,
+        "median": 107.0,
+        "min": 107.0,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "tier2": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "not_applicable": 1,
+        "synthetic_only": 1,
+        "unverified": 12
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "tier3": {
+      "accuracy": {
+        "ci_exact": [
+          0.2993,
+          0.9251
+        ],
+        "ci_wilson": [
+          0.3542,
+          0.8794
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.6667,
+        "successes": 6
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 2,
+        "not_applicable": 3,
+        "synthetic_only": 1,
+        "unverified": 8
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.4,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0,
+          0.5218
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4345
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "fn": 3,
+      "fp": 0,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.025,
+          1.0
+        ],
+        "ci_wilson": [
+          0.2065,
+          1.0
+        ],
+        "label": "precision",
+        "n": 1,
+        "note": "n = 1: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.4782,
+          1.0
+        ],
+        "ci_wilson": [
+          0.5655,
+          1.0
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 5
+      },
+      "time_to_detect_ms": {
+        "max": 11.4,
+        "mean": 11.4,
+        "median": 11.4,
+        "min": 11.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 5,
+      "tp": 1
+    },
+    "tier4": {
+      "accuracy": {
+        "ci_exact": [
+          0.2993,
+          0.9251
+        ],
+        "ci_wilson": [
+          0.3542,
+          0.8794
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.6667,
+        "successes": 6
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "missing": 3,
+        "not_applicable": 3,
+        "synthetic_only": 1,
+        "unverified": 7
+      },
+      "excluded_total": 14,
+      "executions": 23,
+      "f1": 0.4,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0,
+          0.5218
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4345
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "fn": 3,
+      "fp": 0,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.025,
+          1.0
+        ],
+        "ci_wilson": [
+          0.2065,
+          1.0
+        ],
+        "label": "precision",
+        "n": 1,
+        "note": "n = 1: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.4782,
+          1.0
+        ],
+        "ci_wilson": [
+          0.5655,
+          1.0
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 5
+      },
+      "time_to_detect_ms": {
+        "max": 11.4,
+        "mean": 11.4,
+        "median": 11.4,
+        "min": 11.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 5,
+      "tp": 1
+    }
+  },
+  "notes": [
+    "Rates are reported with exact (Clopper-Pearson) 95 % intervals.",
+    "Outcomes classified 'excluded' or 'synthetic_only' are not in any denominator.",
+    "Rules were written with this dataset in view; metrics are in-sample."
+  ]
+}

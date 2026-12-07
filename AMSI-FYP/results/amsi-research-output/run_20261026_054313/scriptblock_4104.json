@@ -1,0 +1,34 @@
+﻿[
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{\n            @{\n                RecordId = $_.RecordId\n                TimeCreated = $_.TimeCreated.ToUniversalTime().ToString(\"o\")\n                Id = $_.Id\n                Message = $_.Message.Substring(0, [Math]::Min($_.Message.Length, 2000))\n                ProcessId = $_.ProcessId\n            }\n        }\r\n\r\nScriptBlock ID: 728f3031-ef8a-46f6-8acd-0381d08b42f5\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "ProcessId":  11752,
+        "TimeCreated":  "2026-10-26T12:43:36.8935670Z",
+        "Level":  5,
+        "RecordId":  1056
+    },
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{\n            @{\n                RecordId = $_.RecordId\n                TimeCreated = $_.TimeCreated.ToUniversalTime().ToString(\"o\")\n                Id = $_.Id\n                LevelDisplayName = $_.LevelDisplayName\n                Message = $_.Message.Substring(0, [Math]::Min($_.Message.Length, 2000))\n                ProcessId = $_.ProcessId\n                UserId = if ($_.UserId) { $_.UserId.Value } else { $null }\n            }\n        }\r\n\r\nScriptBlock ID: 356e35c1-ec23-4adb-b0ff-79a224be7e33\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "ProcessId":  11752,
+        "TimeCreated":  "2026-10-26T12:43:35.8011951Z",
+        "Level":  5,
+        "RecordId":  1055
+    },
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{ $_ * 2 }\r\n\r\nScriptBlock ID: a8bcd137-1048-4c49-80ac-832487bfc5f7\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "ProcessId":  11752,
+        "TimeCreated":  "2026-10-26T12:43:29.3971619Z",
+        "Level":  5,
+        "RecordId":  1052
+    },
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{ \"$($_.InterfaceAlias):$($_.IPAddress)\" }\r\n\r\nScriptBlock ID: 80e0bf01-5694-430e-b036-0fe1de5f4c30\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "ProcessId":  11752,
+        "TimeCreated":  "2026-10-26T12:43:28.2414368Z",
+        "Level":  5,
+        "RecordId":  1050
+    }
+]

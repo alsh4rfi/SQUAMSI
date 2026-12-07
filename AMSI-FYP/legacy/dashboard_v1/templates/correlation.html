@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Event Correlation — AMSI Research Platform{% endblock %}
+{% block page_title %}Event Correlation{% endblock %}
+{% block breadcrumb %}Telemetry / Event Correlation{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card blue">
+        <div class="kpi-label">Correlation Groups</div>
+        <div class="kpi-value blue">{{ groups|length }}</div>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">Avg Detection Rate</div>
+        <div class="kpi-value green">
+            {% set total_det = groups|map(attribute='detected_count')|sum %}
+            {% set total_all = groups|map(attribute='total_count')|sum %}
+            {{ "%.1f"|format(total_det / total_all * 100) if total_all > 0 else 0 }}%
+        </div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Test-Sensor Correlation Groups</h2></div>
+    <div class="card-body">
+        {% if groups %}
+        <table class="data-table">
+            <thead><tr><th>Run</th><th>Test Case</th><th>Sensors</th><th>Detected</th><th>Rate</th></tr></thead>
+            <tbody>
+            {% for g in groups %}
+            <tr>
+                <td style="font-size:12px">{{ g.run_id }}</td>
+                <td><strong>{{ g.test_case_id }}</strong></td>
+                <td>
+                    {% for s in g.sensors %}
+                    <span class="badge {% if s.detected %}badge-success{% else %}badge-muted{% endif %}" style="margin:1px">{{ s.sensor }}</span>
+                    {% endfor %}
+                </td>
+                <td>{{ g.detected_count }}/{{ g.total_count }}</td>
+                <td>
+                    {% set rate = (g.detected_count / g.total_count * 100) if g.total_count > 0 else 0 %}
+                    <div class="progress-bar" style="width:80px;display:inline-block;vertical-align:middle">
+                        <div class="fill {% if rate > 50 %}green{% elif rate > 0 %}orange{% else %}red{% endif %}" style="width:{{ rate }}%"></div>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No correlation data available</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

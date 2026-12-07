@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ experiment.run_id }} — AMSI Research Platform{% endblock %}
+{% block page_title %}{{ experiment.run_id }}{% endblock %}
+{% block breadcrumb %}Research / Experiments / {{ experiment.run_id }}{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card blue">
+        <div class="kpi-label">Status</div>
+        <div class="kpi-value blue">{{ experiment.status|title }}</div>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">Tests</div>
+        <div class="kpi-value green">{{ experiment.test_count }}</div>
+    </div>
+    <div class="kpi-card purple">
+        <div class="kpi-label">Events</div>
+        <div class="kpi-value purple">{{ experiment.events_collected }}</div>
+    </div>
+    <div class="kpi-card cyan">
+        <div class="kpi-label">Started</div>
+        <div class="kpi-value" style="font-size:16px;color:var(--accent-cyan)">{{ experiment.started_utc }}</div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header">
+        <h2>Test Results</h2>
+        <div class="filter-row" style="margin-bottom:0">
+            <form method="get">
+                <select name="sensor" onchange="this.form.submit()">
+                    <option value="">All sensors</option>
+                    {% for s in sensors %}<option value="{{ s }}" {% if filters.get('sensor') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+                </select>
+                <select name="outcome" onchange="this.form.submit()">
+                    <option value="">All outcomes</option>
+                    <option value="detected" {% if filters.get('outcome') == 'detected' %}selected{% endif %}>Detected</option>
+                    <option value="missed" {% if filters.get('outcome') == 'missed' %}selected{% endif %}>Missed</option>
+                </select>
+            </form>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if results %}
+        <table class="data-table">
+            <thead><tr><th>Test Case</th><th>Ground Truth</th><th>Detected</th><th>Sensor</th><th>Notes</th></tr></thead>
+            <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.test_case_id }}</td>
+                <td><span class="badge {% if r.ground_truth == 'positive' %}badge-danger{% else %}badge-info{% endif %}">{{ r.ground_truth }}</span></td>
+                <td><span class="badge {% if r.detected %}badge-success{% else %}badge-muted{% endif %}">{% if r.detected %}Detected{% else %}Missed{% endif %}</span></td>
+                <td>{{ r.sensor }}</td>
+                <td style="color:var(--text-secondary);font-size:12px;max-width:300px;overflow:hidden;text-overflow:ellipsis">{{ r.notes }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No results match the current filters</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

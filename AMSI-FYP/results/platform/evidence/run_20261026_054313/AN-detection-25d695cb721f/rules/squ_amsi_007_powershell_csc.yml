@@ -1,0 +1,39 @@
+title: PowerShell Spawning the C# Compiler
+id: de3a6a3a-98a4-5b7a-a37e-8b1b07ed1fde
+name: squ_amsi_007
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: low
+description: >
+  csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type
+  compiles C# source. Common and usually benign: a hunting lead and a building
+  block for correlation, not an alert on its own.
+references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/add-type
+tags:
+  - attack.defense-evasion
+  - attack.t1027.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\csc.exe'
+    ParentImage|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  condition: selection
+falsepositives:
+  - Every use of Add-Type with C# source (measured - benign control A04 matches)
+  - Administrative and developer scripts
+platform:
+  ref: squ-amsi-007
+  version: "1.0.0"
+  tier: 2
+  confidence: low
+  requires: [[sysmon, sec_4688]]
+  changes: "v1.0.0 (2026-11-23): new rule."
+  blind_spots:
+    - Pre-compiled assemblies loaded without invoking the compiler

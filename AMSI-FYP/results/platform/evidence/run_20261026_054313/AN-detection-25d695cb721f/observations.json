@@ -1,0 +1,1152 @@
+{
+  "run_20261026_054313:A01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:A02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:A03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:A04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 4,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:A05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:B01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:B02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 2,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 4,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:B03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:B04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:B05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sysmon": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:C01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 1,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:C02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "inline_count",
+      "event_count": 1,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "inline_count",
+      "event_count": 2,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 4,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:C03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sec_4688": {
+      "basis": "inline_count",
+      "event_count": 2,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 4,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:C04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:C05": {
+    "defender": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:D01": {
+    "defender": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:D02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "inline_count",
+      "event_count": 1,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "inline_count",
+      "event_count": 2,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 4,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:D03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Not queried by this test and no events saved.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_054313:E01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "ps_4104": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    }
+  },
+  "run_20261026_054313:E02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    }
+  },
+  "run_20261026_054313:E03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sec_4688": {
+      "basis": "inline_count",
+      "event_count": 2,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    }
+  },
+  "run_20261026_054313:E04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sysmon": {
+      "basis": "inline_count",
+      "event_count": 4,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "observed"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    }
+  },
+  "run_20261026_054313:E05": {
+    "defender": {
+      "basis": "inline_count",
+      "event_count": 0,
+      "note": "Channel-wide count typed by the test itself; no events saved; not attributable to the test's process.",
+      "state": "not_observed"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "ps_4104": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Single-channel probe by design; this sensor was not part of the test.",
+      "state": "not_applicable"
+    }
+  }
+}

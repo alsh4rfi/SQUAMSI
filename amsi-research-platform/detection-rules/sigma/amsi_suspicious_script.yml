@@ -1,0 +1,61 @@
+title: Suspicious AMSI-Related Keywords in PowerShell Script Block
+id: squ-amsi-001
+status: experimental
+level: high
+description: >
+  Detects PowerShell script blocks containing API names commonly associated
+  with AmsiScanBuffer memory patching (VirtualProtect, GetProcAddress,
+  AmsiScanBuffer). These names appear on PowerShell's built-in suspicious
+  keyword list and trigger automatic Warning-level Script Block Logging.
+author: SQU FYP Team
+date: 2026/10/26
+references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  service: powershell
+  category: ps_script
+detection:
+  keywords:
+    ScriptBlockText|contains:
+      - 'AmsiScanBuffer'
+      - 'AmsiInitialize'
+      - 'amsiInitFailed'
+      - 'AmsiUtils'
+  api_names:
+    ScriptBlockText|contains:
+      - 'VirtualProtect'
+      - 'GetProcAddress'
+      - 'LoadLibrary'
+      - 'VirtualAlloc'
+  condition: keywords or api_names
+falsepositives:
+  - Authorised red-team or penetration-testing activity
+  - Security research and educational scripts
+  - Legitimate PowerShell modules that reference these APIs for non-malicious purposes
+investigation_guidance: >
+  1. Examine the full script block content in Event 4104.
+  2. Determine whether the keywords appear as executable code or as inert
+     strings/comments.
+  3. Check the parent process tree and user context.
+  4. Correlate with memory-permission-change events (Sysmon Event 10 or ETW).
+  5. Check whether the same user ran similar scripts recently.
+recommended_response: >
+  If the keywords are in executable code that targets amsi.dll or changes
+  memory permissions on DLL code pages, escalate to incident response.
+  If they appear only in comments or quoted strings inside a known research
+  script, document and close as a true positive for the keyword rule but a
+  benign context.
+known_blind_spots:
+  - Scripts that build API names at runtime via concatenation or encoding
+  - Execution through non-PowerShell AMSI consumers (JScript, VBScript, .NET)
+  - Constrained Language Mode blocks Add-Type, which may prevent some variants
+expected_matches:
+  - B01
+  - B05
+known_limitations:
+  - String-match only; does not assess whether the code actually calls the API
+  - Fragmented script blocks may split a keyword across events

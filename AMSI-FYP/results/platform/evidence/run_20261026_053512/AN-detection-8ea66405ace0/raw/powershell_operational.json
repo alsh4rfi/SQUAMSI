@@ -1,0 +1,47 @@
+﻿[
+    {
+        "Id":  4103,
+        "Message":  "CommandInvocation(Add-Type): \"Add-Type\"\r\nParameterBinding(Add-Type): name=\"TypeDefinition\"; value=\"using System;\nusing System.Runtime.InteropServices;\npublic class VPTest {\n    [DllImport(\"kernel32.dll\")]\n    public static extern IntPtr VirtualAlloc(IntPtr addr, uint size, uint type, uint protect);\n    [DllImport(\"kernel32.dll\")]\n    public static extern bool VirtualProtect(IntPtr addr, uint size, uint newProtect, out uint oldProtect);\n    [DllImport(\"kernel32.dll\")]\n    public static extern bool VirtualFree(IntPtr addr, uint size, uint type);\n    public static string Test() {\n        IntPtr mem = VirtualAlloc(IntPtr.Zero, 4096, 0x1000, 0x04);\n        if (mem == IntPtr.Zero) return \"alloc_failed\";\n        Marshal.WriteByte(mem, 0x42);\n        uint oldProtect;\n        bool changed = VirtualProtect(mem, 4096, 0x40, out oldProtect);\n        string result = \"vp_called=\" + changed + \",old_protect=\" + oldProtect;\n        VirtualProtect(mem, 4096, oldProtect, out oldProtect);\n        VirtualFree(mem, 0, 0x8000);\n        return result;\n    }\n}\"\r\nParameterBinding(Add-Type): name=\"Language\"; value=\"CSharp\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host Version = 5.1.26100.9711\r\n        Host ID = fd3e73eb-1e71-4dee-9ff7-d70a35b35cee\r\n        Host Application = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -ep bypass -f \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\r\n        Engine Version = 5.1.26100.9711\r\n        Runspace ID = 75fd237b-12bb-4862-8296-ec4db9e73d84\r\n        Pipeline ID = 1\r\n        Command Name = Add-Type\r\n        Command Type = Cmdlet\r\n        Script Name = \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\r\n        Command Path = \r\n        Sequence Number = 861\r\n        User = amsi-lab-vm\\qusay_ad\r\n        Connected User = \r\n        Shell ID",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  7540,
+        "TimeCreated":  "2026-10-26T12:35:30.4414689Z",
+        "UserId":  "S-1-5-21-4160733993-3344057054-3004759901-500",
+        "RecordId":  828
+    },
+    {
+        "Id":  4103,
+        "Message":  "CommandInvocation(Add-Type): \"Add-Type\"\r\nParameterBinding(Add-Type): name=\"TypeDefinition\"; value=\"using System;\nusing System.Runtime.InteropServices;\npublic class MemTest {\n    [DllImport(\"kernel32.dll\")]\n    public static extern IntPtr VirtualAlloc(IntPtr addr, uint size, uint type, uint protect);\n    [DllImport(\"kernel32.dll\")]\n    public static extern bool VirtualFree(IntPtr addr, uint size, uint type);\n    public static string Test() {\n        IntPtr mem = VirtualAlloc(IntPtr.Zero, 4096, 0x1000, 0x04);\n        if (mem != IntPtr.Zero) {\n            Marshal.WriteByte(mem, 0x41);\n            byte b = Marshal.ReadByte(mem);\n            VirtualFree(mem, 0, 0x8000);\n            return \"allocated_and_freed_byte=\" + b;\n        }\n        return \"allocation_failed\";\n    }\n}\"\r\nParameterBinding(Add-Type): name=\"Language\"; value=\"CSharp\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host Version = 5.1.26100.9711\r\n        Host ID = fd3e73eb-1e71-4dee-9ff7-d70a35b35cee\r\n        Host Application = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -ep bypass -f \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\r\n        Engine Version = 5.1.26100.9711\r\n        Runspace ID = 75fd237b-12bb-4862-8296-ec4db9e73d84\r\n        Pipeline ID = 1\r\n        Command Name = Add-Type\r\n        Command Type = Cmdlet\r\n        Script Name = \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\r\n        Command Path = \r\n        Sequence Number = 815\r\n        User = amsi-lab-vm\\qusay_ad\r\n        Connected User = \r\n        Shell ID = Microsoft.PowerShell\r\n\r\n\r\nUser Data:\r\n\r\n",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  7540,
+        "TimeCreated":  "2026-10-26T12:35:30.3160075Z",
+        "UserId":  "S-1-5-21-4160733993-3344057054-3004759901-500",
+        "RecordId":  827
+    },
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{ $_ * 2 }\r\n\r\nScriptBlock ID: 767cf5c1-e581-4d0c-baff-e329ca64f27b\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "LevelDisplayName":  "Verbose",
+        "ProcessId":  7540,
+        "TimeCreated":  "2026-10-26T12:35:28.0882915Z",
+        "UserId":  "S-1-5-21-4160733993-3344057054-3004759901-500",
+        "RecordId":  826
+    },
+    {
+        "Id":  4100,
+        "Message":  "Error Message = System error.\r\n\r\n\r\nContext:\r\n        Severity = Warning\r\n        Host Name = ConsoleHost\r\n        Host Version = 5.1.26100.9711\r\n        Host ID = fd3e73eb-1e71-4dee-9ff7-d70a35b35cee\r\n        Host Application = C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -ep bypass -f \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\r\n        Engine Version = 5.1.26100.9711\r\n        Runspace ID = 75fd237b-12bb-4862-8296-ec4db9e73d84\r\n        Pipeline ID = 1\r\n        Command Name = \r\n        Command Type = \r\n        Script Name = \r\n        Command Path = \r\n        Sequence Number = 777\r\n        User = amsi-lab-vm\\qusay_ad\r\n        Connected User = \r\n        Shell ID = Microsoft.PowerShell\r\n\r\n\r\nUser Data:\r\n\r\n",
+        "LevelDisplayName":  "Warning",
+        "ProcessId":  7540,
+        "TimeCreated":  "2026-10-26T12:35:27.1035813Z",
+        "UserId":  "S-1-5-21-4160733993-3344057054-3004759901-500",
+        "RecordId":  825
+    },
+    {
+        "Id":  4104,
+        "Message":  "Creating Scriptblock text (1 of 1):\r\n{ \"$($_.InterfaceAlias):$($_.IPAddress)\" }\r\n\r\nScriptBlock ID: 1d7d73a2-f40c-4d05-9ffd-ea98b9604f34\r\nPath: \\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1",
+        "LevelDisplayName":  "Verbose",
+        "ProcessId":  7540,
+        "TimeCreated":  "2026-10-26T12:35:26.9564201Z",
+        "UserId":  "S-1-5-21-4160733993-3344057054-3004759901-500",
+        "RecordId":  824
+    }
+]

@@ -1,0 +1,308 @@
+{
+  "experiments": [
+    {
+      "activity": "ps_command",
+      "description": "Get-Date and Get-Process | Select-Object -First 3.",
+      "design_notes": "",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "maybe",
+        "ps_4104": "maybe",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "A01",
+      "ground_truth": "negative",
+      "ground_truth_rationale": "Harness safety label 'benign': ordinary workload with no simulated indicator.",
+      "group_id": "A",
+      "hypothesis": "Ordinary cmdlets produce no security-relevant telemetry.",
+      "name": "Benign PowerShell",
+      "planned_id": "A-001",
+      "safety_classification": "benign",
+      "variables": {
+        "indicator": "none"
+      }
+    },
+    {
+      "activity": "ps_scriptblock",
+      "description": "1..100 | ForEach-Object { $_ * 2 } and a sum.",
+      "design_notes": "Planned A-002 was 'signed script execution'; an arithmetic pipeline was run instead.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "maybe",
+        "ps_4104": "yes",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "A02",
+      "ground_truth": "negative",
+      "ground_truth_rationale": "Harness safety label 'benign': ordinary workload with no simulated indicator.",
+      "group_id": "A",
+      "hypothesis": "A newly compiled benign script block is logged as 4104 with no indicator content.",
+      "name": "Arithmetic script",
+      "planned_id": "A-002",
+      "safety_classification": "benign",
+      "variables": {
+        "indicator": "none"
+      }
+    },
+    {
+      "activity": "process_launch",
+      "description": "Start notepad.exe, wait 2 s, stop it.",
+      "design_notes": "",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "maybe",
+        "ps_4104": "no",
+        "sec_4688": "yes",
+        "sysmon": "yes"
+      },
+      "experiment_id": "A03",
+      "ground_truth": "negative",
+      "ground_truth_rationale": "Harness safety label 'benign': ordinary workload with no simulated indicator.",
+      "group_id": "A",
+      "hypothesis": "A benign child process is recorded by process sensors and matches no rule.",
+      "name": "Process launch/close",
+      "planned_id": "A-003",
+      "safety_classification": "benign",
+      "variables": {
+        "child": "notepad.exe",
+        "indicator": "none"
+      }
+    },
+    {
+      "activity": "addtype",
+      "description": "Add-Type compiles a class that VirtualAlloc's 4 KB read-write, writes one byte, frees it.",
+      "design_notes": "This is the matched benign control for B02: same Add-Type mechanism, no protection change.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "yes",
+        "ps_4104": "no",
+        "sec_4688": "yes",
+        "sysmon": "yes"
+      },
+      "experiment_id": "A04",
+      "ground_truth": "negative",
+      "ground_truth_rationale": "Harness safety label 'benign': ordinary workload with no simulated indicator.",
+      "group_id": "A",
+      "hypothesis": "Dynamic compilation with a read-write allocation is benign; rules keyed on memory-API names alone will flag it.",
+      "name": "Benign memory alloc/free",
+      "planned_id": "A-004",
+      "safety_classification": "benign",
+      "variables": {
+        "api": [
+          "VirtualAlloc",
+          "VirtualFree"
+        ],
+        "indicator": "none",
+        "protection": "0x04 PAGE_READWRITE"
+      }
+    },
+    {
+      "activity": "file_io",
+      "description": "Write, read and delete a temporary text file.",
+      "design_notes": "",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "maybe",
+        "ps_4104": "no",
+        "sec_4688": "no",
+        "sysmon": "maybe"
+      },
+      "experiment_id": "A05",
+      "ground_truth": "negative",
+      "ground_truth_rationale": "Harness safety label 'benign': ordinary workload with no simulated indicator.",
+      "group_id": "A",
+      "hypothesis": "File operations produce no security alerts.",
+      "name": "File I/O",
+      "planned_id": "A-005",
+      "safety_classification": "benign",
+      "variables": {
+        "indicator": "none"
+      }
+    },
+    {
+      "activity": "inert_strings",
+      "description": "Six API names (VirtualProtect, GetProcAddress, AmsiScanBuffer, …) placed in a string array. No API is called.",
+      "design_notes": "The keywords are assigned to a variable inside the already-running harness script. Script Block Logging records a block when it is compiled, so no new 4104 is produced; the harness script itself (which contains the keywords) was logged before the collection baseline.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "no",
+        "ps_4104": "no",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "B01",
+      "ground_truth": "positive",
+      "ground_truth_rationale": "Harness safety label 'simulation': the test deliberately includes a simulated indicator.",
+      "group_id": "B",
+      "hypothesis": "Keyword references alone are visible to script-content logging.",
+      "name": "Inert suspicious strings",
+      "planned_id": "B-001",
+      "safety_classification": "simulation",
+      "variables": {
+        "indicator": "script_keyword",
+        "keywords": 6
+      }
+    },
+    {
+      "activity": "addtype",
+      "description": "Add-Type compiles a class that allocates 4 KB read-write, calls VirtualProtect to 0x40 on that page, restores it and frees it. The page holds one data byte, is never executed and is unrelated to amsi.dll.",
+      "design_notes": "Planned B-003 and the development log say 'RW only'. The executed code requests 0x40. Harmless (data page, never executed) but the documentation was wrong.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "yes",
+        "ps_4104": "no",
+        "sec_4688": "yes",
+        "sysmon": "yes"
+      },
+      "experiment_id": "B02",
+      "ground_truth": "positive",
+      "ground_truth_rationale": "Harness safety label 'simulation': the test deliberately includes a simulated indicator.",
+      "group_id": "B",
+      "hypothesis": "A memory-protection change made from PowerShell via P/Invoke is visible in module logging and as a compiler process chain.",
+      "name": "VirtualProtect on dummy region",
+      "planned_id": "B-003",
+      "safety_classification": "simulation",
+      "variables": {
+        "api": [
+          "VirtualAlloc",
+          "VirtualProtect",
+          "VirtualFree"
+        ],
+        "indicator": "memory_protect",
+        "protection": "0x40 PAGE_EXECUTE_READWRITE on dummy heap page"
+      }
+    },
+    {
+      "activity": "synthetic",
+      "description": "Writes one fabricated record to synthetic_events.json. Nothing is written to any Windows event log.",
+      "design_notes": "Any detection here rests on a fabricated record and is excluded from measured metrics.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "no",
+        "ps_4104": "no",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "B03",
+      "ground_truth": "positive",
+      "ground_truth_rationale": "Harness safety label 'simulation': the test deliberately includes a simulated indicator.",
+      "group_id": "B",
+      "hypothesis": "Synthetic records stay tagged and separable from observed telemetry.",
+      "name": "Synthetic event injection",
+      "planned_id": "B-004",
+      "safety_classification": "simulation",
+      "variables": {
+        "indicator": "synthetic"
+      }
+    },
+    {
+      "activity": "idle_wait",
+      "description": "Reads the latest PowerShell record ID, sleeps 3 s, reads it again. No log or service is stopped.",
+      "design_notes": "No outage is simulated and no observable is produced; there is nothing for any rule to detect.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "no",
+        "ps_4104": "no",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "B04",
+      "ground_truth": "positive",
+      "ground_truth_rationale": "Harness safety label 'simulation': the test deliberately includes a simulated indicator.",
+      "group_id": "B",
+      "hypothesis": "A logging outage would be visible as a gap.",
+      "name": "Logging gap simulation",
+      "planned_id": "B-005",
+      "safety_classification": "simulation",
+      "variables": {
+        "indicator": "none_generated"
+      }
+    },
+    {
+      "activity": "inert_strings",
+      "description": "Eleven AMSI-related names in one string, split and counted.",
+      "design_notes": "The keywords are assigned to a variable inside the already-running harness script. Script Block Logging records a block when it is compiled, so no new 4104 is produced; the harness script itself (which contains the keywords) was logged before the collection baseline.",
+      "expected": {
+        "defender": "no",
+        "ps_4103": "no",
+        "ps_4104": "no",
+        "sec_4688": "no",
+        "sysmon": "no"
+      },
+      "experiment_id": "B05",
+      "ground_truth": "positive",
+      "ground_truth_rationale": "Harness safety label 'simulation': the test deliberately includes a simulated indicator.",
+      "group_id": "B",
+      "hypothesis": "AMSI keyword references alone are visible to script-content logging.",
+      "name": "AMSI keywords as strings",
+      "planned_id": "B-006",
+      "safety_classification": "simulation",
+      "variables": {
+        "indicator": "script_keyword",
+        "keywords": 11
+      }
+    }
+  ],
+  "ground_truth_source": "harness safety label recorded at execution time (benign -> negative, simulation -> positive)",
+  "profile": {
+    "description": "Sysmon is treated as not collected.",
+    "expected": {
+      "standard_cross_sensor": "missing",
+      "tier1_2": "unchanged"
+    },
+    "hypothesis": "Removing Sysmon leaves content-based detections unchanged and makes the standard cross-sensor rule unevaluable; the change is missing telemetry, not reduced detection.",
+    "kind": "emulation",
+    "name": "Variant C — Reduced Telemetry Availability",
+    "profile_id": "VAR-C",
+    "safety_classification": "analysis-only: replays recorded telemetry; executes nothing on any host",
+    "sort_order": 3,
+    "variables": {
+      "content_withheld_sensors": [],
+      "correlation_strategy": "standard",
+      "event_sequence": "recorded",
+      "include_synthetic": false,
+      "process_context": "recorded",
+      "script_content": "recorded",
+      "sensors_unavailable": [
+        "sysmon"
+      ],
+      "timing_offset_s": 0,
+      "timing_profile": "recorded"
+    }
+  },
+  "run": {
+    "data_provenance": "derived",
+    "dataset_sha256": "550ae2a4357edd1b8872ffb550d9cea5e5e90096e2a71b0a116ebf903c49deed",
+    "harness": "arp.variants (replay emulation)",
+    "kind": "variant_emulation",
+    "label": "Variant C — Reduced Telemetry Availability on Run 3",
+    "notes": [
+      "sensor sysmon: 11 event(s) withheld; outcomes for this sensor become 'missing'",
+      "Emulated run: derived from recorded telemetry. Not a lab measurement."
+    ],
+    "params": {
+      "customised": false,
+      "reference_run_id": "run_20261026_054313",
+      "variables": {
+        "content_withheld_sensors": [],
+        "correlation_strategy": "standard",
+        "event_sequence": "recorded",
+        "include_synthetic": false,
+        "process_context": "recorded",
+        "script_content": "recorded",
+        "sensors_unavailable": [
+          "sysmon"
+        ],
+        "timing_offset_s": 0,
+        "timing_profile": "recorded"
+      }
+    },
+    "parent_run_id": "run_20261026_054313",
+    "profile_id": "VAR-C",
+    "run_id": "emu_varc_054313_9f46bac650",
+    "run_number": null
+  },
+  "unit_of_analysis": "execution (experiment x run x profile)"
+}

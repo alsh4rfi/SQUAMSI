@@ -1,0 +1,52 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PowerShell" Guid="{A0C1853B-5C40-4B15-8766-3CF1C58F985A}"/>
+      <EventID>4104</EventID>
+      <Version>1</Version>
+      <Level>3</Level>
+      <Task>2</Task>
+      <Opcode>15</Opcode>
+      <Keywords>0x0</Keywords>
+      <TimeCreated SystemTime="2026-10-20T10:15:30.1234567Z"/>
+      <EventRecordID>12345</EventRecordID>
+      <Correlation/>
+      <Execution ProcessID="5432" ThreadID="7890"/>
+      <Channel>Microsoft-Windows-PowerShell/Operational</Channel>
+      <Computer>TESTLAB-PC</Computer>
+      <Security UserID="S-1-5-21-1234567890-1234567890-1234567890-1001"/>
+    </System>
+    <EventData>
+      <Data Name="MessageNumber">1</Data>
+      <Data Name="MessageTotal">1</Data>
+      <Data Name="ScriptBlockText">This test script references AmsiScanBuffer and VirtualProtect as inert text for detection validation</Data>
+      <Data Name="ScriptBlockId">a1b2c3d4-e5f6-7890-abcd-ef1234567890</Data>
+      <Data Name="Path"></Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-PowerShell" Guid="{A0C1853B-5C40-4B15-8766-3CF1C58F985A}"/>
+      <EventID>4104</EventID>
+      <Version>1</Version>
+      <Level>4</Level>
+      <Task>2</Task>
+      <Opcode>15</Opcode>
+      <Keywords>0x0</Keywords>
+      <TimeCreated SystemTime="2026-10-20T09:00:00.0000000Z"/>
+      <EventRecordID>12340</EventRecordID>
+      <Correlation/>
+      <Execution ProcessID="3210" ThreadID="4321"/>
+      <Channel>Microsoft-Windows-PowerShell/Operational</Channel>
+      <Computer>TESTLAB-PC</Computer>
+      <Security UserID="S-1-5-21-1234567890-1234567890-1234567890-1001"/>
+    </System>
+    <EventData>
+      <Data Name="MessageNumber">1</Data>
+      <Data Name="MessageTotal">1</Data>
+      <Data Name="ScriptBlockText">Get-Process | Select-Object Name, Id, CPU | Format-Table</Data>
+      <Data Name="ScriptBlockId">b2c3d4e5-f6a7-8901-bcde-f12345678901</Data>
+      <Data Name="Path"></Data>
+    </EventData>
+  </Event>
+</Events>

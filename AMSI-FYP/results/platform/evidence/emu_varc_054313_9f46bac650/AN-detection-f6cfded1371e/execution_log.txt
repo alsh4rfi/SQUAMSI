@@ -1,0 +1,7 @@
+run emu_varc_054313_9f46bac650 (variant_emulation)
+ingested 2026-11-23T06:30:54.963Z
+analysis AN-detection-f6cfded1371e created 2026-11-23T10:48:49.809Z
+
+Data-quality notes recorded at ingestion:
+  - sensor sysmon: 11 event(s) withheld; outcomes for this sensor become 'missing'
+  - Emulated run: derived from recorded telemetry. Not a lab measurement.

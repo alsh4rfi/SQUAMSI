@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+*.rdp
+secrets/
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Data and results (raw evidence excluded from VCS)
+data/raw/*
+!data/raw/.gitkeep
+
+# Keep result exports but ignore large raw dumps
+results/sample/
+results/bypass-variants/
+
+# Logs
+*.log
+logs/
+
+# Coverage and test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SQLite databases (may contain experiment data)
+*.db
+*.sqlite3
+!data/synthetic/*.db
+
+# platform database write-ahead files
+data/platform.sqlite-wal
+data/platform.sqlite-shm

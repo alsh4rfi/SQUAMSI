@@ -1,0 +1,7 @@
+run emu_varb_054313_177033c11d (variant_emulation)
+ingested 2026-11-23T06:30:54.905Z
+analysis AN-detection-b9417dc27198 created 2026-11-23T06:30:54.956Z
+
+Data-quality notes recorded at ingestion:
+  - script content withheld for: ps_4103, ps_4104, ps_aux
+  - Emulated run: derived from recorded telemetry. Not a lab measurement.

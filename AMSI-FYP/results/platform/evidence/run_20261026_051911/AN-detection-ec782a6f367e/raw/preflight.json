@@ -1,0 +1,64 @@
+﻿{
+    "run_id":  "run_20261026_051911",
+    "timestamp_utc":  "2026-10-26T12:19:11.9490314Z",
+    "hostname":  "amsi-lab-vm",
+    "os_caption":  "Microsoft Windows 11 Pro",
+    "os_build":  "26200",
+    "os_version":  "10.0.26200",
+    "architecture":  "AMD64",
+    "ps_version":  "5.1.26100.9711",
+    "ps_edition":  "Desktop",
+    "is_admin":  true,
+    "defender_realtime":  true,
+    "defender_signature_version":  "1.461.211.0",
+    "defender_engine_version":  "1.1.26100.4",
+    "defender_platform_version":  "4.18.26090.9",
+    "defender_tamper_protection":  true,
+    "sysmon_installed":  false,
+    "firewall_profiles":  "Domain=True; Private=True; Public=True",
+    "scriptblock_logging":  true,
+    "module_logging":  true,
+    "event_channels":  {
+                           "Microsoft-Windows-Sysmon/Operational":  {
+                                                                        "records":  0,
+                                                                        "enabled":  false
+                                                                    },
+                           "Security":  {
+                                            "records":  35554,
+                                            "enabled":  true
+                                        },
+                           "Microsoft-Windows-Windows Defender/Operational":  {
+                                                                                  "records":  663,
+                                                                                  "enabled":  true
+                                                                              },
+                           "Windows PowerShell":  {
+                                                      "records":  88,
+                                                      "enabled":  true
+                                                  },
+                           "System":  {
+                                          "records":  524,
+                                          "enabled":  true
+                                      },
+                           "Microsoft-Windows-PowerShell/Operational":  {
+                                                                            "records":  555,
+                                                                            "enabled":  true
+                                                                        },
+                           "Application":  {
+                                               "records":  530,
+                                               "enabled":  true
+                                           }
+                       },
+    "etw_providers":  {
+                          "Microsoft-Windows-Kernel-Audit-API-Calls":  true,
+                          "Microsoft-Windows-PowerShell":  true,
+                          "Microsoft-Antimalware-Scan-Interface":  true
+                      },
+    "disk":  {
+                 "used_gb":  34.3,
+                 "root":  "C:\\",
+                 "free_gb":  92.1
+             },
+    "timezone":  "Pacific Standard Time",
+    "utc_offset":  "-08:00:00",
+    "ip_addresses":  "Ethernet:172.16.0.4"
+}

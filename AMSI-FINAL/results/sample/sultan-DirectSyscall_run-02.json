@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-23T10:07:26.247231",
+    "runLabel": "sultan-DirectSyscall_run-02",
+    "mode": "sultan",
+    "target": "AmsiScanBuffer",
+    "variant": "sultan-DirectSyscall",
+    "layers": [
+      "DirectSyscall"
+    ],
+    "isSampleData": true,
+    "hostname": "AMSI-LAB-VM",
+    "osVersion": "Microsoft Windows NT 10.0.22631.0",
+    "psVersion": "5.1.22621.4111"
+  },
+  "bypassResult": {
+    "executed": true,
+    "success": true,
+    "steps": [
+      {
+        "Step": "Init",
+        "Detail": "Sultan mode: layers=['DirectSyscall']",
+        "Timestamp": "2026-11-23T10:07:26.257231"
+      },
+      {
+        "Step": "GetProcAddress",
+        "Detail": "Resolving target via standard GetProcAddress",
+        "Timestamp": "2026-11-23T10:07:26.267231"
+      },
+      {
+        "Step": "DirectSyscall",
+        "Detail": "NtProtectVirtualMemory via direct syscall",
+        "Timestamp": "2026-11-23T10:07:26.277231"
+      },
+      {
+        "Step": "StaticPatch",
+        "Detail": "Static patch bytes written",
+        "Timestamp": "2026-11-23T10:07:26.287231"
+      },
+      {
+        "Step": "Complete",
+        "Detail": "Sultan bypass applied",
+        "Timestamp": "2026-11-23T10:07:26.297231"
+      }
+    ],
+    "error": null,
+    "durationMs": 303
+  },
+  "detections": {
+    "defenderAlerts": [
+      {
+        "eventId": 1116,
+        "timestamp": "2026-11-23T10:07:26.397231",
+        "message": "Windows Defender detected suspicious content in PowerShell script",
+        "level": "Warning"
+      }
+    ],
+    "scriptBlockLogs": [
+      {
+        "eventId": 4104,
+        "timestamp": "2026-11-23T10:07:26.297231",
+        "scriptBlockId": "0eb1620b-2a1d-46f0-8267-19c3d7a262e0",
+        "contentMatch": true,
+        "contentSnippet": "amsi.dll ... AmsiScanBuffer ... VirtualProtect ... Marshal.Copy ... patch bytes"
+      }
+    ],
+    "etwEvents": [],
+    "sysmonEvents": [
+      {
+        "eventId": 7,
+        "timestamp": "2026-11-23T10:07:26.347231",
+        "message": "Image loaded: amsi.dll by powershell.exe"
+      }
+    ],
+    "summary": {
+      "defenderDetected": true,
+      "scriptBlockDetected": true,
+      "etwDetected": false,
+      "sysmonDetected": true,
+      "totalDetections": 3
+    }
+  },
+  "functionalTest": {
+    "triggerContent": "Invoke-Mimikatz",
+    "amsiBlocked": false,
+    "bypassEffective": true
+  }
+}

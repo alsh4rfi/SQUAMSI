@@ -1,0 +1,502 @@
+{
+  "run_20261026_051911:A01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:A02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:A03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:A04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:A05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:B01": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:B02": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 1,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:B03": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:B04": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  },
+  "run_20261026_051911:B05": {
+    "defender": {
+      "basis": "none",
+      "event_count": null,
+      "note": "No output file; zero events and a failed query are indistinguishable.",
+      "state": "unverified"
+    },
+    "etw_amsi": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "etw_kernel": {
+      "basis": "none",
+      "event_count": null,
+      "note": "ETW was never collected.",
+      "state": "missing"
+    },
+    "ps_4103": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "ps_4104": {
+      "basis": "raw_events",
+      "event_count": 0,
+      "note": "Events saved by the harness, attributed by time window; process events must descend from the harness process.",
+      "state": "not_observed"
+    },
+    "sec_4688": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    },
+    "sysmon": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not installed on the host for this run.",
+      "state": "missing"
+    },
+    "system": {
+      "basis": "none",
+      "event_count": null,
+      "note": "Sensor not collected by the harness in this run.",
+      "state": "missing"
+    }
+  }
+}

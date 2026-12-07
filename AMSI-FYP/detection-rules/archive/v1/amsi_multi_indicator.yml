@@ -1,0 +1,71 @@
+title: Multi-Source AMSI Bypass Indicator Correlation
+id: squ-amsi-004
+status: experimental
+level: critical
+description: >
+  Correlates indicators from multiple telemetry sources within a time window
+  to detect potential AmsiScanBuffer patching activity. Requires convergent
+  evidence from at least two independent sources: (1) suspicious script
+  content in PowerShell Script Block Logging, AND (2) memory permission
+  changes or AMSI scan failures in Sysmon, ETW, or Defender events.
+  This rule is designed for offline analysis against correlated event
+  datasets, not real-time SIEM processing.
+author: SQU FYP Team
+date: 2026/10/26
+references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: correlation
+detection:
+  script_indicator:
+    ScriptBlockText|contains:
+      - 'AmsiScanBuffer'
+      - 'VirtualProtect'
+      - 'GetProcAddress'
+  memory_indicator:
+    CallTrace|contains: 'amsi.dll'
+  process_context:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cscript.exe'
+      - '\wscript.exe'
+  condition: script_indicator and (memory_indicator or process_context)
+falsepositives:
+  - Security tooling that legitimately inspects AMSI internals
+  - Red-team exercises with approved scope documents
+  - Developer debugging of PowerShell/.NET AMSI integration
+investigation_guidance: >
+  1. This is a high-confidence, multi-source correlation alert.
+  2. Verify that the script block event and memory event originate from the
+     same process ID within a 30-second window.
+  3. Examine the full script block content for executable bypass code versus
+     inert references.
+  4. Check the user context — is it a service account, admin, or standard user?
+  5. Retrieve the Defender operational log (Event 1116/1117) for the same
+     time window to see if Defender detected or blocked the activity.
+  6. Examine parent process: was PowerShell spawned by an unusual parent?
+recommended_response: >
+  Isolate the affected host. Collect memory dumps of the PowerShell process
+  and amsi.dll region. Review all commands executed in the same session.
+  Check for persistence mechanisms. Report to incident response.
+known_blind_spots:
+  - Variants that avoid PowerShell entirely (e.g. JScript, .NET assembly)
+  - Patchless methods that do not change memory permissions
+  - Attacks that occur before Sysmon or logging is initialised
+expected_matches:
+  - B01
+  - B02
+known_limitations:
+  - Requires both Script Block Logging and Sysmon ProcessAccess events to be
+    available; missing either source degrades to a single-indicator rule.
+  - Correlation by process ID assumes events are collected from the same host.
+  - This rule describes an analysis-time correlation pattern; converting it to
+    a real-time SIEM rule requires temporal join support.

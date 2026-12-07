@@ -1,0 +1,65 @@
+title: AMSI-Related API Names in PowerShell Script Content
+id: dfc9bd32-5412-52e7-b1f5-a506d96264bf
+name: squ_amsi_001
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: medium
+description: >
+  Matches PowerShell script-content telemetry (Script Block Logging 4104 or Module
+  Logging 4103) that mentions AMSI function names or the memory APIs commonly
+  named in write-ups of AmsiScanBuffer patching. Keyword presence only: the rule
+  cannot tell an API call from a string or a comment, and it matches benign
+  P/Invoke code that allocates memory.
+references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection_scriptblock:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'AmsiScanBuffer'
+      - 'AmsiInitialize'
+      - 'amsiInitFailed'
+      - 'AmsiUtils'
+      - 'VirtualProtect'
+      - 'GetProcAddress'
+      - 'LoadLibrary'
+      - 'VirtualAlloc'
+  selection_module:
+    EventID: 4103
+    Payload|contains:
+      - 'AmsiScanBuffer'
+      - 'AmsiInitialize'
+      - 'amsiInitFailed'
+      - 'AmsiUtils'
+      - 'VirtualProtect'
+      - 'GetProcAddress'
+      - 'LoadLibrary'
+      - 'VirtualAlloc'
+  condition: 1 of selection_*
+falsepositives:
+  - Any Add-Type or P/Invoke code that allocates memory (measured - benign control A04 matches on VirtualAlloc)
+  - Security research, training material and detection content that names these APIs
+  - Authorised red-team activity
+platform:
+  ref: squ-amsi-001
+  version: "2.0.0"
+  tier: 1
+  confidence: low
+  requires: [[ps_4104, ps_4103]]
+  needs_content: true
+  changes: >
+    v2.0.0 (2026-11-23): also evaluates Module Logging Payload (v1 named ScriptBlockText only but was
+    validated against 4103 text by a hand-written checker); level lowered from high to medium because
+    the rule matches a benign control; Sigma id replaced by a UUID.
+  blind_spots:
+    - Names built at run time never appear in the logged text
+    - A keyword assigned inside an already-compiled script block produces no new 4104
+    - Hosts without Script Block or Module Logging

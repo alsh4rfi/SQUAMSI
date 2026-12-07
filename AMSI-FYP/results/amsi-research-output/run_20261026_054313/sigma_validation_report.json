@@ -1,0 +1,145 @@
+{
+  "run_id": "run_20261026_054313",
+  "results": [
+    {
+      "rule_id": "squ-amsi-003",
+      "title": "AMSI Provider or Logging Service Disruption",
+      "level": "medium",
+      "fired": false,
+      "match_count": 0,
+      "matches": []
+    },
+    {
+      "rule_id": "squ-amsi-002",
+      "title": "Unusual Memory Permission Change on AMSI DLL Pages",
+      "level": "high",
+      "fired": false,
+      "match_count": 0,
+      "matches": []
+    },
+    {
+      "rule_id": "squ-amsi-004",
+      "title": "Multi-Source AMSI Bypass Indicator Correlation",
+      "level": "critical",
+      "fired": true,
+      "match_count": 1,
+      "matches": [
+        {
+          "script_indicators": [
+            {
+              "source": "module_4103.json",
+              "event_id": 4103,
+              "record_id": 1054,
+              "matched": [
+                "VirtualProtect"
+              ]
+            },
+            {
+              "source": "powershell_operational.json",
+              "event_id": 4103,
+              "record_id": 1054,
+              "matched": [
+                "VirtualProtect"
+              ]
+            },
+            {
+              "source": "synthetic_events.json",
+              "event_id": 4104,
+              "record_id": "synthetic_8efac58f-bf66-420a-babc-cbd7c9141600",
+              "matched": [
+                "AmsiScanBuffer"
+              ]
+            }
+          ],
+          "memory_indicators": [],
+          "process_context": [
+            {
+              "source": "module_4103.json",
+              "event_id": 4103,
+              "record_id": 1054
+            },
+            {
+              "source": "module_4103.json",
+              "event_id": 4103,
+              "record_id": 1053
+            },
+            {
+              "source": "security_4688.json",
+              "event_id": 4688,
+              "record_id": 348136
+            },
+            {
+              "source": "security_4688.json",
+              "event_id": 4688,
+              "record_id": 348134
+            },
+            {
+              "source": "security_4688.json",
+              "event_id": 4688,
+              "record_id": 348133
+            }
+          ],
+          "condition_result": true
+        }
+      ]
+    },
+    {
+      "rule_id": "squ-amsi-001",
+      "title": "Suspicious AMSI-Related Keywords in PowerShell Script Block",
+      "level": "high",
+      "fired": true,
+      "match_count": 5,
+      "matches": [
+        {
+          "source": "powershell_operational.json",
+          "event_id": 4103,
+          "record_id": 1054,
+          "matched_terms": [
+            "VirtualProtect",
+            "VirtualAlloc"
+          ],
+          "condition_met": "api_names"
+        },
+        {
+          "source": "powershell_operational.json",
+          "event_id": 4103,
+          "record_id": 1053,
+          "matched_terms": [
+            "VirtualAlloc"
+          ],
+          "condition_met": "api_names"
+        },
+        {
+          "source": "synthetic_events.json",
+          "event_id": 4104,
+          "record_id": "synthetic_8efac58f-bf66-420a-babc-cbd7c9141600",
+          "matched_terms": [
+            "AmsiScanBuffer"
+          ],
+          "condition_met": "keywords"
+        },
+        {
+          "source": "module_4103.json",
+          "event_id": 4103,
+          "record_id": 1054,
+          "matched_terms": [
+            "VirtualProtect",
+            "VirtualAlloc"
+          ],
+          "condition_met": "api_names"
+        },
+        {
+          "source": "module_4103.json",
+          "event_id": 4103,
+          "record_id": 1053,
+          "matched_terms": [
+            "VirtualAlloc"
+          ],
+          "condition_met": "api_names"
+        }
+      ]
+    }
+  ],
+  "fired": 2,
+  "total": 4
+}

@@ -1,0 +1,128 @@
+{
+  "analysis_id": "AN-detection-9969244a5bbd",
+  "analysis_version": "2.0.0",
+  "data_provenance": "derived",
+  "dataset_sha256": "9e09764909c5cd1f9fd23773cd37d99ff2d722ef54fa5379957f717618f33fd3",
+  "files": [
+    {
+      "path": "detections.json",
+      "sha256": "816bc1d49b92e6eaa828066acbcb03c8e8e7d3b943dfd7d688d3244d15877d59",
+      "size": 8289
+    },
+    {
+      "path": "environment_manifest.json",
+      "sha256": "ef9ff9d498da4207ac1d80a071b5bfd0319a80e3619eadb7218c521641138e9a",
+      "size": 2089
+    },
+    {
+      "path": "execution_log.txt",
+      "sha256": "e3c388e1463a8234270eeb33ad0c250128b7965a326e5e57bfd08ad43f5f8f22",
+      "size": 360
+    },
+    {
+      "path": "execution_timestamps.csv",
+      "sha256": "e434fd64cb152bb19d81d86fbad2c74de99ad12df03b7d4f05ea82198720ccd2",
+      "size": 1823
+    },
+    {
+      "path": "experiment_configuration.json",
+      "sha256": "2c8a9cb0bf60fcfcfc3b3502444b049ba8767c2fb636b240ba12a69f8a6fd3b7",
+      "size": 11887
+    },
+    {
+      "path": "normalized_events.jsonl",
+      "sha256": "7a2aff9120005ad4ea98e658957f35b7025ed3b0ef8db4ef9da18ac23a774120",
+      "size": 22023
+    },
+    {
+      "path": "observations.json",
+      "sha256": "5d1ebecd7de43f2dedee649877f233ed72424a1124741483d91de11284dbd78a",
+      "size": 13028
+    },
+    {
+      "path": "outcomes.csv",
+      "sha256": "6b0826eddc3e35c1bbbf418c218ff5b631b9f5e70db892147e2e008d4bf81120",
+      "size": 23647
+    },
+    {
+      "path": "raw/events.jsonl",
+      "sha256": "9e09764909c5cd1f9fd23773cd37d99ff2d722ef54fa5379957f717618f33fd3",
+      "size": 17679
+    },
+    {
+      "path": "raw/profile.json",
+      "sha256": "913c3a49188fa16b8ed7a7e4eb02336a3debf33b5cb2369fd4437d1a9db11d2a",
+      "size": 1165
+    },
+    {
+      "path": "raw/SOURCE.txt",
+      "sha256": "99ccb48357dccd1aa33fa00d826667d86e3f39031ffb66f9bc80f626ebb21547",
+      "size": 188
+    },
+    {
+      "path": "README.txt",
+      "sha256": "e4d82dfb374253b72f877722ec75aa0d27233ea15568ed03c58c79892fa3ac3f",
+      "size": 531
+    },
+    {
+      "path": "rules/squ_amsi_001_script_keywords.yml",
+      "sha256": "3fa85a5f23e060b8378bfb25003c47812ca443c3867b0098abf31865db5a9ff5",
+      "size": 2255
+    },
+    {
+      "path": "rules/squ_amsi_002_amsi_memory_access.yml",
+      "sha256": "bfc6034635db2dbaa3728cf6310d1efe59ef45b59cd424de655176a1201c74f2",
+      "size": 1507
+    },
+    {
+      "path": "rules/squ_amsi_003_logging_disruption.yml",
+      "sha256": "932276138014928f6052f1985b425bd1661cf4ae1c1aeea4ef637a82479dbb52",
+      "size": 1395
+    },
+    {
+      "path": "rules/squ_amsi_004_correlated_protect_compile.yml",
+      "sha256": "a64a192146dd131277534997454e434ef0406b1ea456fc5dc97d90cf0c6d70d7",
+      "size": 1875
+    },
+    {
+      "path": "rules/squ_amsi_005_protect_to_executable.yml",
+      "sha256": "ef2068e2cd3ea5afbff196895f947b5cd34fa8ae37e0290231fc6bda007d4600",
+      "size": 1710
+    },
+    {
+      "path": "rules/squ_amsi_006_amsi_reflection.yml",
+      "sha256": "bb62042ba43f157a7d526465b12e9b476621f6b50ef7774c8461ea71b0c02473",
+      "size": 1343
+    },
+    {
+      "path": "rules/squ_amsi_007_powershell_csc.yml",
+      "sha256": "40ffc665e82dd5c39c3e8cd57728d40f5a9295e53631ef516a67f8cde4e1fe83",
+      "size": 1170
+    },
+    {
+      "path": "rules/squ_amsi_008_csc_cvtres.yml",
+      "sha256": "0486eb5efe47d214de0fa738a50e5efbbedea58cf280a056fdf223a2863c67bf",
+      "size": 939
+    },
+    {
+      "path": "rules/squ_amsi_009_sequence_compile_protect.yml",
+      "sha256": "5ebce7b2993d1259a80f828c6400fb5d5d3e6fe16695ca6f0b20d93c614f6d1e",
+      "size": 1292
+    },
+    {
+      "path": "sensor_configuration.json",
+      "sha256": "6578e46788fef3a583f2ca681c6d0348b1b041b923753aac9a7eb89c5ee14a37",
+      "size": 4384
+    },
+    {
+      "path": "statistics.json",
+      "sha256": "47fa809f7654e2860bdfdaf5e9a96e1b63289955cc1cd667b32f78d532576a66",
+      "size": 34281
+    }
+  ],
+  "generated_utc": "2026-11-23T06:30:58.030Z",
+  "package_sha256": "fec43dc9f240d281999910b9eb296cd971b55aaf2db7fd564811362023796fd8",
+  "platform_version": "2.0.0",
+  "ruleset_sha256": "917cd68939895ffa565201658ae4c2e17dbd23b6e73491d0938026609b2b1af8",
+  "run_id": "emu_vare_054313_710bc4faed"
+}

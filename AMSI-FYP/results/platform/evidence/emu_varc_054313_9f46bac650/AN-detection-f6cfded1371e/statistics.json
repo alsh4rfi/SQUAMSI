@@ -1,0 +1,1301 @@
+{
+  "analysis": {
+    "analysis_id": "AN-detection-f6cfded1371e",
+    "analysis_version": "2.0.0",
+    "change_note": "Supersedes earlier analysis: rule set changed, parameters changed.",
+    "created_utc": "2026-11-23T10:48:49.809Z",
+    "input_sha256": "fdda7e8d115ecf957750dafa896395d0a2afd66757b62a62f1555c958b947bd4",
+    "kind": "detection",
+    "params": {
+      "rules": {
+        "squ-amsi-001": "2.0.0",
+        "squ-amsi-002": "2.0.0",
+        "squ-amsi-003": "1.1.0",
+        "squ-amsi-004": "2.0.0",
+        "squ-amsi-005": "1.0.0",
+        "squ-amsi-006": "1.0.0",
+        "squ-amsi-007": "1.0.0",
+        "squ-amsi-008": "1.0.0",
+        "squ-amsi-009": "1.0.0",
+        "squ-amsi-010": "1.0.1"
+      },
+      "strategy": "standard",
+      "withheld": []
+    },
+    "ruleset_sha256": "7944483735281e93b586aa5a7371bacce8bf77af33f310bf54bddd6c86ef1d25",
+    "scope": "emu_varc_054313_9f46bac650",
+    "supersedes": "AN-detection-27c02a58e20a"
+  },
+  "hypothesis": {
+    "analysis_id": "AN-hypothesis-220bd1c211cf",
+    "results": {
+      "checks": [
+        {
+          "check": "content-based outcomes unchanged",
+          "detail": "Tier 1 and squ-amsi-005 outcomes equal the baseline for every execution.",
+          "passed": true
+        },
+        {
+          "check": "standard cross-sensor rule reported as missing",
+          "detail": "squ-amsi-004 outcomes: {'missing': 10}.",
+          "passed": true
+        }
+      ],
+      "hypothesis": "Removing Sysmon leaves content-based detections unchanged and makes the standard cross-sensor rule unevaluable; the change is missing telemetry, not reduced detection.",
+      "n_executions": 10,
+      "profile_id": "VAR-C",
+      "run_id": "emu_varc_054313_9f46bac650",
+      "scope_of_claim": "Descriptive result on 10 replayed execution(s) from one lab run. It states what the detection engine did on this dataset. It is not a statistical inference and does not describe any real bypass technique or any commercial security product.",
+      "verdict": "supported"
+    }
+  },
+  "metrics_by_scope": {
+    "combined": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:defender": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "unverified": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:etw_amsi": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:etw_kernel": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "sensor:ps_4103": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 107.0,
+        "mean": 107.0,
+        "median": 107.0,
+        "min": 107.0,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:ps_4104": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0,
+          0.6024
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4899
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0,
+          0.5218
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4345
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "fn": 4,
+      "fp": 0,
+      "missed_detections": 4,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": [
+          0.0,
+          0.6024
+        ],
+        "ci_wilson": [
+          0.0,
+          0.4899
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.0,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": [
+          0.4782,
+          1.0
+        ],
+        "ci_wilson": [
+          0.5655,
+          1.0
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 1.0,
+        "successes": 5
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 5,
+      "tp": 0
+    },
+    "sensor:sec_4688": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "sensor:sysmon": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "tier1": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 107.0,
+        "mean": 107.0,
+        "median": 107.0,
+        "min": 107.0,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "tier2": {
+      "accuracy": {
+        "ci_exact": [
+          0.212,
+          0.863
+        ],
+        "ci_wilson": [
+          0.2667,
+          0.8112
+        ],
+        "label": "accuracy",
+        "n": 9,
+        "note": "n = 9: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5556,
+        "successes": 5
+      },
+      "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+      "class_balance": {
+        "majority_class_accuracy": 0.5556,
+        "negatives": 5,
+        "positives": 4
+      },
+      "confirmed_detections": 1,
+      "detection_coverage": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "evaluable": 9,
+      "excluded": {
+        "synthetic_only": 1
+      },
+      "excluded_total": 1,
+      "executions": 10,
+      "f1": 0.3333,
+      "false_positive_rate": {
+        "ci_exact": [
+          0.0051,
+          0.7164
+        ],
+        "ci_wilson": [
+          0.0362,
+          0.6245
+        ],
+        "label": "false_positive_rate",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.2,
+        "successes": 1
+      },
+      "fn": 3,
+      "fp": 1,
+      "missed_detections": 3,
+      "n": 9,
+      "negatives": 5,
+      "positives": 4,
+      "precision": {
+        "ci_exact": [
+          0.0126,
+          0.9874
+        ],
+        "ci_wilson": [
+          0.0945,
+          0.9055
+        ],
+        "label": "precision",
+        "n": 2,
+        "note": "n = 2: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.5,
+        "successes": 1
+      },
+      "recall": {
+        "ci_exact": [
+          0.0063,
+          0.8059
+        ],
+        "ci_wilson": [
+          0.0456,
+          0.6994
+        ],
+        "label": "recall",
+        "n": 4,
+        "note": "n = 4: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.25,
+        "successes": 1
+      },
+      "specificity": {
+        "ci_exact": [
+          0.2836,
+          0.9949
+        ],
+        "ci_wilson": [
+          0.3755,
+          0.9638
+        ],
+        "label": "specificity",
+        "n": 5,
+        "note": "n = 5: the interval is wide and the point estimate should not be quoted without it.",
+        "rate": 0.8,
+        "successes": 4
+      },
+      "time_to_detect_ms": {
+        "max": 6.4,
+        "mean": 6.4,
+        "median": 6.4,
+        "min": 6.4,
+        "n": 1,
+        "sd": null
+      },
+      "tn": 4,
+      "tp": 1
+    },
+    "tier3": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    },
+    "tier4": {
+      "accuracy": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "accuracy",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "accuracy_caveat": "",
+      "class_balance": {
+        "majority_class_accuracy": null,
+        "negatives": 0,
+        "positives": 0
+      },
+      "confirmed_detections": 0,
+      "detection_coverage": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "evaluable": 0,
+      "excluded": {
+        "missing": 10
+      },
+      "excluded_total": 10,
+      "executions": 10,
+      "f1": null,
+      "false_positive_rate": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "false_positive_rate",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "fn": 0,
+      "fp": 0,
+      "missed_detections": 0,
+      "n": 0,
+      "negatives": 0,
+      "positives": 0,
+      "precision": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "precision",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "recall": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "recall",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "specificity": {
+        "ci_exact": null,
+        "ci_wilson": null,
+        "label": "specificity",
+        "n": 0,
+        "note": "Undefined: no observations in the denominator.",
+        "rate": null,
+        "successes": 0
+      },
+      "time_to_detect_ms": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "n": 0,
+        "sd": null
+      },
+      "tn": 0,
+      "tp": 0
+    }
+  },
+  "notes": [
+    "Rates are reported with exact (Clopper-Pearson) 95 % intervals.",
+    "Outcomes classified 'excluded' or 'synthetic_only' are not in any denominator.",
+    "Rules were written with this dataset in view; metrics are in-sample."
+  ]
+}

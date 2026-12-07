@@ -1,0 +1,325 @@
+# Experiment Matrix Configuration
+
+schema_version: "1.0"
+
+experiment_groups:
+  A:
+    name: "Baseline Controls"
+    description: "Benign workloads establishing normal telemetry"
+    safety_classification: "benign"
+    tests:
+      - id: "A-001"
+        name: "Harmless PowerShell command"
+        hypothesis: "Ordinary PowerShell commands produce standard 4104 events without suspicious indicators"
+        command_type: "powershell"
+        expected_telemetry:
+          - source: "PowerShell/Operational"
+            event_id: 4104
+            expected: true
+          - source: "Defender/Operational"
+            event_id: 1116
+            expected: false
+        required_sensors: ["powershell_logging"]
+        safety_classification: "benign"
+        timeout_seconds: 30
+        cleanup: "none"
+
+      - id: "A-002"
+        name: "Signed script execution"
+        hypothesis: "A trusted script produces clean telemetry without Defender alerts"
+        command_type: "powershell_script"
+        expected_telemetry:
+          - source: "PowerShell/Operational"
+            event_id: 4104
+            expected: true
+          - source: "Defender/Operational"
+            event_id: 1116
+            expected: false
+        required_sensors: ["powershell_logging"]
+        safety_classification: "benign"
+        timeout_seconds: 30
+        cleanup: "remove_temp_script"
+
+      - id: "A-003"
+        name: "Benign process launch"
+        hypothesis: "A normal process launch produces Sysmon Event 1 without suspicious parent chain"
+        command_type: "process_launch"
+        expected_telemetry:
+          - source: "Sysmon/Operational"
+            event_id: 1
+            expected: true
+        required_sensors: ["sysmon"]
+        safety_classification: "benign"
+        timeout_seconds: 30
+        cleanup: "terminate_process"
+
+      - id: "A-004"
+        name: "Benign memory allocation"
+        hypothesis: "Normal VirtualAlloc without PAGE_EXECUTE produces no suspicious memory events"
+        command_type: "native_simulation"
+        expected_telemetry:
+          - source: "Sysmon/Operational"
+            event_id: 10
+            expected: false
+        required_sensors: ["sysmon"]
+        safety_classification: "benign"
+        timeout_seconds: 30
+        cleanup: "free_memory"
+
+      - id: "A-005"
+        name: "Benign file read/write"
+        hypothesis: "File operations in the designated test directory produce no security alerts"
+        command_type: "file_operation"
+        expected_telemetry:
+          - source: "Sysmon/Operational"
+            event_id: 11
+            expected: true
+          - source: "Defender/Operational"
+            event_id: 1116
+            expected: false
+        required_sensors: ["sysmon"]
+        safety_classification: "benign"
+        timeout_seconds: 30
+        cleanup: "remove_test_files"
+
+  B:
+    name: "Suspicious-Behaviour Simulations"
+    description: "Clearly labelled simulations reproducing observable characteristics without disabling scanning"
+    safety_classification: "simulation"
+    tests:
+      - id: "B-001"
+        name: "Script containing suspicious API name as inert text"
+        hypothesis: "A script referencing 'AmsiScanBuffer' as a string literal triggers Script Block warning 4104"
+        command_type: "powershell"
+        expected_telemetry:
+          - source: "PowerShell/Operational"
+            event_id: 4104
+            expected: true
+            detail: "Warning level due to suspicious string match"
+          - source: "Defender/Operational"
+            event_id: 1116
+            expected: "indeterminate"
+        required_sensors: ["powershell_logging"]
+        safety_classification: "simulation"
+        timeout_seconds: 30
+        cleanup: "none"
+
+      - id: "B-002"
+        name: "Script with VirtualProtect reference as inert text"
+        hypothesis: "Mentioning 'VirtualProtect' in a script triggers automatic Script Block Logging warning"
+        command_type: "powershell"
+        expected_telemetry:
+          - source: "PowerShell/Operational"
+            event_id: 4104
+            expected: true
+            detail: "Warning level for suspicious keyword"
+        required_sensors: ["powershell_logging"]
+        safety_classification: "simulation"
+        timeout_seconds: 30
+        cleanup: "none"
+
+      - id: "B-003"
+        name: "VirtualProtect on harmless test process memory (RW only)"
+        hypothesis: "Changing memory permissions to PAGE_READWRITE on a test allocation is observable but not flagged"
+        command_type: "native_simulation"
+        expected_telemetry:
+          - source: "ETW/Kernel-Audit-API-Calls"
+            expected: "indeterminate"
+        required_sensors: ["etw_kernel_audit"]
+        safety_classification: "simulation"
+        timeout_seconds: 45
+        cleanup: "terminate_test_process"
+
+      - id: "B-004"
+        name: "Simulated detection event in test dataset"
+        hypothesis: "Injected synthetic events are correctly tagged and do not affect genuine event counts"
+        command_type: "synthetic_injection"
+        expected_telemetry: []
+        required_sensors: []
+        safety_classification: "synthetic"
+        timeout_seconds: 15
+        cleanup: "none"
+
+      - id: "B-005"
+        name: "Logging source outage simulation"
+        hypothesis: "A missing telemetry source is recorded as a collection gap, not treated as absence of activity"
+        command_type: "collection_test"
+        expected_telemetry: []
+        required_sensors: []
+        safety_classification: "synthetic"
+        timeout_seconds: 15
+        cleanup: "none"
+
+      - id: "B-006"
+        name: "Script with GetProcAddress and Marshal references"
+        hypothesis: "Multiple suspicious API names in a single script block produce a warning-level 4104 event"
+        command_type: "powershell"
+        expected_telemetry:
+          - source: "PowerShell/Operational"
+            event_id: 4104
+            expected: true
+        required_sensors: ["powershell_logging"]
+        safety_classification: "simulation"
+        timeout_seconds: 30
+        cleanup: "none"
+
+  C:
+    name: "Telemetry-Source Comparisons"
+    description: "Evaluate what each available sensor observes for the same test"
+    safety_classification: "simulation"
+    tests:
+      - id: "C-001"
+        name: "PowerShell logging alone"
+        hypothesis: "Script Block Logging captures keyword-based indicators but not memory-level behaviour"
+        sensor_focus: "powershell_logging"
+        run_tests: ["B-001", "B-002", "B-006"]
+        required_sensors: ["powershell_logging"]
+        safety_classification: "simulation"
+        timeout_seconds: 120
+        cleanup: "none"
+
+      - id: "C-002"
+        name: "Defender events alone"
+        hypothesis: "Defender operational events indicate scan verdicts but may not record per-API-call detail"
+        sensor_focus: "defender"
+        run_tests: ["B-001", "B-002", "B-003"]
+        required_sensors: ["defender"]
+        safety_classification: "simulation"
+        timeout_seconds: 120
+        cleanup: "none"
+
+      - id: "C-003"
+        name: "Sysmon alone"
+        hypothesis: "Sysmon records process-level and image-load events relevant to technique execution"
+        sensor_focus: "sysmon"
+        run_tests: ["B-001", "B-003"]
+        required_sensors: ["sysmon"]
+        safety_classification: "simulation"
+        timeout_seconds: 120
+        cleanup: "none"
+
+      - id: "C-004"
+        name: "ETW data alone"
+        hypothesis: "ETW traces from AMSI and Kernel-Audit providers capture scan invocations and API calls"
+        sensor_focus: "etw"
+        run_tests: ["B-001", "B-003"]
+        required_sensors: ["etw_amsi", "etw_kernel_audit"]
+        safety_classification: "simulation"
+        timeout_seconds: 120
+        cleanup: "none"
+
+      - id: "C-005"
+        name: "Combined sensor coverage"
+        hypothesis: "Multiple sensors together detect more behavioural dimensions than any single sensor"
+        sensor_focus: "all"
+        run_tests: ["B-001", "B-002", "B-003", "B-006"]
+        required_sensors: ["powershell_logging", "defender", "sysmon", "etw_amsi"]
+        safety_classification: "simulation"
+        timeout_seconds: 180
+        cleanup: "none"
+
+  D:
+    name: "Detection Logic Comparisons"
+    description: "Compare baseline, context-enriched, and multi-source correlation rules"
+    safety_classification: "analysis"
+    tests:
+      - id: "D-001"
+        name: "Simple string-match baseline rule"
+        hypothesis: "A rule matching 'AmsiScanBuffer' in 4104 events detects direct references but has false-positive risk"
+        rule_tier: "baseline"
+        evaluation_dataset: "labelled_combined"
+        required_sensors: ["powershell_logging"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "D-002"
+        name: "Context-enriched rule"
+        hypothesis: "Adding process context and co-occurrence of multiple suspicious keywords reduces false positives"
+        rule_tier: "enriched"
+        evaluation_dataset: "labelled_combined"
+        required_sensors: ["powershell_logging", "sysmon"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "D-003"
+        name: "Multi-source correlation rule"
+        hypothesis: "Correlating Script Block events with memory-protection ETW events improves detection confidence"
+        rule_tier: "correlation"
+        evaluation_dataset: "labelled_combined"
+        required_sensors: ["powershell_logging", "etw_kernel_audit", "sysmon"]
+        safety_classification: "analysis"
+        timeout_seconds: 90
+        cleanup: "none"
+
+  E:
+    name: "Ablation Analysis"
+    description: "Remove one signal or correlation feature at a time and measure impact"
+    safety_classification: "analysis"
+    tests:
+      - id: "E-001"
+        name: "Remove PowerShell Script Block Logging"
+        hypothesis: "Without 4104 events, keyword-based detection is lost"
+        ablated_source: "powershell_logging"
+        baseline_rule: "D-003"
+        metrics: ["tp", "fp", "fn", "detection_latency", "data_completeness"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "E-002"
+        name: "Remove Sysmon events"
+        hypothesis: "Without Sysmon, process-tree and image-load context is unavailable"
+        ablated_source: "sysmon"
+        baseline_rule: "D-003"
+        metrics: ["tp", "fp", "fn", "detection_latency", "data_completeness"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "E-003"
+        name: "Remove ETW Kernel-Audit events"
+        hypothesis: "Without kernel-audit ETW, memory-permission changes are invisible"
+        ablated_source: "etw_kernel_audit"
+        baseline_rule: "D-003"
+        metrics: ["tp", "fp", "fn", "detection_latency", "data_completeness"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "E-004"
+        name: "Remove Defender events"
+        hypothesis: "Without Defender operational events, scan-verdict context is lost"
+        ablated_source: "defender"
+        baseline_rule: "D-003"
+        metrics: ["tp", "fp", "fn", "detection_latency", "data_completeness"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+      - id: "E-005"
+        name: "Remove multi-keyword co-occurrence"
+        hypothesis: "Dropping the co-occurrence requirement increases recall but also increases false positives"
+        ablated_feature: "keyword_cooccurrence"
+        baseline_rule: "D-002"
+        metrics: ["tp", "fp", "fn", "precision", "recall"]
+        safety_classification: "analysis"
+        timeout_seconds: 60
+        cleanup: "none"
+
+test_defaults:
+  repeat_count: 3
+  random_seed: 42
+  evidence_hash: "sha256"
+  record_fields:
+    - start_time_utc
+    - end_time_utc
+    - environment_manifest
+    - test_version
+    - rule_version
+    - sensor_availability
+    - input_hash
+    - collection_status
+    - result_files
+    - deviations

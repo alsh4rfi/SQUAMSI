@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Statistical Analysis — AMSI Research Platform{% endblock %}
+{% block page_title %}Statistical Analysis{% endblock %}
+{% block breadcrumb %}Research / Statistics{% endblock %}
+
+{% block content %}
+{% if stats %}
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Sensor Detection Rate Comparison</h2></div>
+        <div class="card-body">
+            {% if stats.a_sensor_detection_rates %}
+            {% set sc = stats.a_sensor_detection_rates %}
+            <div class="stat-row"><span class="stat-label">Chi-squared statistic</span><span class="stat-value">{{ sc.chi_square.statistic }}</span></div>
+            <div class="stat-row"><span class="stat-label">p-value</span><span class="stat-value">{{ sc.chi_square.p_value }}</span></div>
+            <div class="stat-row"><span class="stat-label">Degrees of freedom</span><span class="stat-value">{{ sc.chi_square.df }}</span></div>
+            <div class="stat-row"><span class="stat-label">Cramer's V</span><span class="stat-value">{{ sc.chi_square.cramers_v }}</span></div>
+            <div style="margin-top:12px;font-size:12px;color:var(--text-secondary)">{{ sc.chi_square.interpretation }}</div>
+            {% if sc.confidence_intervals %}
+            <table class="data-table" style="margin-top:16px">
+                <thead><tr><th>Sensor</th><th>Rate</th><th>95% CI</th></tr></thead>
+                <tbody>
+                {% for name, ci in sc.confidence_intervals.items() %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ "%.0f"|format(ci.rate * 100) }}% ({{ ci.detections }}/{{ ci.trials }})</td>
+                    <td>[{{ "%.1f"|format(ci.ci_95_lower * 100) }}%, {{ "%.1f"|format(ci.ci_95_upper * 100) }}%]</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Ablation Analysis</h2></div>
+        <div class="card-body">
+            {% if stats.b_ablation_analysis %}
+            {% set ab = stats.b_ablation_analysis %}
+            <div class="stat-row"><span class="stat-label">Total events (all sensors)</span><span class="stat-value">{{ ab.total_events_all_sensors }}</span></div>
+            {% if ab.sensor_contributions %}
+            <table class="data-table" style="margin-top:12px">
+                <thead><tr><th>Sensor</th><th>Events</th><th>Contribution</th></tr></thead>
+                <tbody>
+                {% for name, data in ab.sensor_contributions.items() %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>{{ data.events_solo }}</td>
+                    <td>
+                        <div class="progress-bar" style="width:80px;display:inline-block;vertical-align:middle">
+                            <div class="fill blue" style="width:{{ data.relative_contribution_pct }}%"></div>
+                        </div>
+                        <span style="margin-left:4px;font-size:12px">{{ data.relative_contribution_pct }}%</span>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+            <div style="margin-top:12px;font-size:12px;color:var(--text-secondary)">{{ ab.interpretation }}</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Cross-Run Consistency</h2></div>
+        <div class="card-body">
+            {% if stats.d_cross_run_consistency %}
+            {% set cr = stats.d_cross_run_consistency %}
+            {% if cr.cochrans_q_test %}
+            <div class="stat-row"><span class="stat-label">Cochran's Q</span><span class="stat-value">{{ cr.cochrans_q_test.statistic }}</span></div>
+            <div class="stat-row"><span class="stat-label">Q p-value</span><span class="stat-value">{{ cr.cochrans_q_test.p_value }}</span></div>
+            {% endif %}
+            {% if cr.friedman_test %}
+            <div class="stat-row"><span class="stat-label">Friedman chi-squared</span><span class="stat-value">{{ cr.friedman_test.statistic }}</span></div>
+            <div class="stat-row"><span class="stat-label">Friedman p-value</span><span class="stat-value">{{ cr.friedman_test.p_value }}</span></div>
+            {% endif %}
+            {% if cr.common_test_consistency %}
+            <div class="stat-row"><span class="stat-label">Consistency rate</span><span class="stat-value">{{ "%.0f"|format(cr.common_test_consistency.consistency_rate * 100) }}%</span></div>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Multi-Source Correlation</h2></div>
+        <div class="card-body">
+            {% if stats.c_multi_source_correlation %}
+            {% set ms = stats.c_multi_source_correlation %}
+            {% if ms.detection_probability %}
+            <div class="stat-row"><span class="stat-label">P(detect | all sensors)</span><span class="stat-value">{{ "%.4f"|format(ms.detection_probability.p_at_least_one_all_sensors) }}</span></div>
+            <div class="stat-row"><span class="stat-label">P(detect | active sensors)</span><span class="stat-value">{{ "%.4f"|format(ms.detection_probability.p_at_least_one_detecting_sensors) }}</span></div>
+            {% endif %}
+            {% if ms.jaccard_similarity_pairs %}
+            <table class="data-table" style="margin-top:12px">
+                <thead><tr><th>Sensor A</th><th>Sensor B</th><th>Jaccard</th></tr></thead>
+                <tbody>
+                {% for pair in ms.jaccard_similarity_pairs[:5] %}
+                <tr><td>{{ pair.sensor_a }}</td><td>{{ pair.sensor_b }}</td><td>{{ "%.3f"|format(pair.jaccard_similarity) }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="icon">&#931;</div>
+    <p>No statistical analysis results found. Run <code>scripts/analysis/statistical_analysis.py</code> to generate them.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,591 @@
+[
+  {
+    "ref": "squ-amsi-001",
+    "title": "AMSI-Related API Names in PowerShell Script Content",
+    "id": "dfc9bd32-5412-52e7-b1f5-a506d96264bf",
+    "name": "squ_amsi_001",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "medium",
+    "description": "Matches PowerShell script-content telemetry (Script Block Logging 4104 or Module Logging 4103) that mentions AMSI function names or the memory APIs commonly named in write-ups of AmsiScanBuffer patching. Keyword presence only: the rule cannot tell an API call from a string or a comment, and it matches benign P/Invoke code that allocates memory.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001"
+    ],
+    "logsource": {
+      "product": "windows",
+      "service": "powershell"
+    },
+    "detection": {
+      "selection_scriptblock": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": [
+          "AmsiScanBuffer",
+          "AmsiInitialize",
+          "amsiInitFailed",
+          "AmsiUtils",
+          "VirtualProtect",
+          "GetProcAddress",
+          "LoadLibrary",
+          "VirtualAlloc"
+        ]
+      },
+      "selection_module": {
+        "EventID": 4103,
+        "Payload|contains": [
+          "AmsiScanBuffer",
+          "AmsiInitialize",
+          "amsiInitFailed",
+          "AmsiUtils",
+          "VirtualProtect",
+          "GetProcAddress",
+          "LoadLibrary",
+          "VirtualAlloc"
+        ]
+      },
+      "condition": "1 of selection_*"
+    },
+    "falsepositives": [
+      "Any Add-Type or P/Invoke code that allocates memory (measured - benign control A04 matches on VirtualAlloc)",
+      "Security research, training material and detection content that names these APIs",
+      "Authorised red-team activity"
+    ],
+    "platform": {
+      "ref": "squ-amsi-001",
+      "version": "2.0.0",
+      "tier": 1,
+      "confidence": "low",
+      "requires": [
+        [
+          "ps_4104",
+          "ps_4103"
+        ]
+      ],
+      "needs_content": true,
+      "changes": "v2.0.0 (2026-11-23): also evaluates Module Logging Payload (v1 named ScriptBlockText only but was validated against 4103 text by a hand-written checker); level lowered from high to medium because the rule matches a benign control; Sigma id replaced by a UUID.\n",
+      "blind_spots": [
+        "Names built at run time never appear in the logged text",
+        "A keyword assigned inside an already-compiled script block produces no new 4104",
+        "Hosts without Script Block or Module Logging"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-002",
+    "title": "Process Access With Call Trace Through amsi.dll",
+    "id": "90fc59b7-86af-5620-9285-a2b838f582eb",
+    "name": "squ_amsi_002",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "Sysmon ProcessAccess (Event ID 10) whose call trace passes through amsi.dll. No experiment in this project touches amsi.dll, and the lab Sysmon configuration did not log Event ID 10, so this rule has never been exercised against collected telemetry.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001"
+    ],
+    "logsource": {
+      "product": "windows",
+      "category": "process_access"
+    },
+    "detection": {
+      "selection": {
+        "EventID": 10,
+        "CallTrace|contains": "amsi.dll"
+      },
+      "condition": "selection"
+    },
+    "falsepositives": [
+      "Security products inspecting amsi.dll",
+      "Debuggers attached to a PowerShell process"
+    ],
+    "platform": {
+      "ref": "squ-amsi-002",
+      "version": "2.0.0",
+      "tier": 2,
+      "confidence": "medium",
+      "requires": [
+        [
+          "sysmon"
+        ]
+      ],
+      "needs_event_code": 10,
+      "changes": "v2.0.0 (2026-11-23): removed the GrantedAccess condition. v1 matched the strings '0x20' / '0x40', which are page-protection constants, against GrantedAccess, which is a process access-rights mask: the two are unrelated and a substring test cannot check mask bits anyway. logsource category corrected to process_access.\n",
+      "blind_spots": [
+        "Requires a Sysmon configuration that logs ProcessAccess",
+        "Techniques that do not open a process handle or change page protection"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-003",
+    "title": "Event Log Service Stopped or AMSI Module Fault",
+    "id": "75228967-04b6-50a9-b885-9b1ff0839615",
+    "name": "squ_amsi_003",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "medium",
+    "description": "Service Control Manager event 7036 reporting the Windows Event Log service stopped, or an Application Error naming amsi. The System and Application channels were not saved by the lab harness, and experiment B04 does not stop any service, so this rule has never been exercised against collected telemetry.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.002"
+    ],
+    "logsource": {
+      "product": "windows",
+      "service": "system"
+    },
+    "detection": {
+      "eventlog_stopped": {
+        "EventID": 7036,
+        "param1|contains": "Windows Event Log",
+        "param2": "stopped"
+      },
+      "amsi_module_fault": {
+        "EventID": [
+          1000,
+          1001
+        ],
+        "Provider_Name": "Application Error",
+        "Message|contains": "amsi"
+      },
+      "condition": "eventlog_stopped or amsi_module_fault"
+    },
+    "falsepositives": [
+      "System maintenance, upgrades and service restarts"
+    ],
+    "platform": {
+      "ref": "squ-amsi-003",
+      "version": "1.1.0",
+      "tier": 2,
+      "confidence": "medium",
+      "requires": [
+        [
+          "system"
+        ]
+      ],
+      "changes": "v1.1.0 (2026-11-23): logic unchanged; description states that no applicable telemetry exists.\n",
+      "blind_spots": [
+        "Logging disabled through the registry produces no System event"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-004",
+    "title": "Protection-Change Request Correlated With Compiler Process Chain",
+    "id": "9b0d0de4-7cd0-5df3-bdfe-757ecb38139b",
+    "name": "squ_amsi_004",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "Two independent kinds of evidence from the same PowerShell host within 30 seconds: script content requesting a protection change to executable (squ_amsi_005) and the C# compiler started by that host (squ_amsi_007). Neither is conclusive alone; together they show the P/Invoke was compiled and loaded, not merely written.\n",
+    "references": [
+      "https://sigmahq.io/docs/meta/correlations.html"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001",
+      "attack.execution",
+      "attack.t1059.001"
+    ],
+    "correlation": {
+      "type": "temporal",
+      "rules": [
+        "squ_amsi_005",
+        "squ_amsi_007"
+      ],
+      "group-by": [
+        "Computer"
+      ],
+      "timespan": "30s"
+    },
+    "falsepositives": [
+      "Legitimate native-interop tooling compiled at run time"
+    ],
+    "platform": {
+      "ref": "squ-amsi-004",
+      "version": "2.0.0",
+      "tier": 3,
+      "confidence": "high",
+      "changes": "v2.0.0 (2026-11-23): rewritten as a Sigma temporal correlation over two base rules. v1 put fields from different events in one selection (never satisfiable per event) and used 'Image ends with powershell.exe' as context, which is true of every PowerShell event. Level lowered from critical to high: the evidence is content plus a benign process chain, not an observed patch.\n",
+      "platform_grouping": "In the platform both pieces of evidence must belong to the same host PowerShell process (PID lineage), which is stricter than grouping by Computer. The standard strategy accepts process evidence from Sysmon only; the enhanced strategy also accepts Security 4688.\n",
+      "blind_spots": [
+        "Either sensor missing makes the rule unevaluable (reported as missing, not as no detection)",
+        "Evidence further apart than the timespan"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-005",
+    "title": "Memory Protection Change to Executable Requested From PowerShell P/Invoke",
+    "id": "df31370a-0b5a-567b-93df-9087608270ff",
+    "name": "squ_amsi_005",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "PowerShell script content that defines a VirtualProtect P/Invoke and calls it with an executable page-protection constant (0x10, 0x20, 0x40, 0x80). Adds context to the keyword rule: a read-write allocation does not match, a protection change to executable does. Content-based - it describes what the script asks for, not which address is affected.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001"
+    ],
+    "logsource": {
+      "product": "windows",
+      "service": "powershell"
+    },
+    "detection": {
+      "selection_scriptblock": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": "DllImport",
+        "ScriptBlockText|re": "VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,"
+      },
+      "selection_module": {
+        "EventID": 4103,
+        "Payload|contains": "DllImport",
+        "Payload|re": "VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,"
+      },
+      "condition": "1 of selection_*"
+    },
+    "falsepositives": [
+      "Legitimate native-interop tooling that changes page protection (JIT helpers, hooking frameworks, some installers)",
+      "Security research and training scripts"
+    ],
+    "platform": {
+      "ref": "squ-amsi-005",
+      "version": "1.0.0",
+      "tier": 2,
+      "confidence": "medium",
+      "requires": [
+        [
+          "ps_4104",
+          "ps_4103"
+        ]
+      ],
+      "needs_content": true,
+      "changes": "v1.0.0 (2026-11-23): new rule.",
+      "blind_spots": [
+        "Protection constant held in a variable or computed at run time",
+        "Protection change made through a different API",
+        "Content cut by log truncation before the call site"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-006",
+    "title": "AMSI Internals Referenced Together With Reflection Access",
+    "id": "ee847ad0-7d76-5bb9-a74a-708d4d0ea17e",
+    "name": "squ_amsi_006",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "PowerShell script content that names AMSI internal members together with reflection calls that read or set non-public fields. No collected experiment produces such content in a logged script block; the rule is validated against labelled fixtures only.\n",
+    "references": [
+      "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_amsi_bypass_powershell"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001"
+    ],
+    "logsource": {
+      "product": "windows",
+      "category": "ps_script"
+    },
+    "detection": {
+      "amsi_member": {
+        "ScriptBlockText|contains": [
+          "AmsiUtils",
+          "amsiInitFailed",
+          "amsiContext"
+        ]
+      },
+      "reflection": {
+        "ScriptBlockText|contains": [
+          "NonPublic",
+          "GetField",
+          "SetValue"
+        ]
+      },
+      "condition": "amsi_member and reflection"
+    },
+    "falsepositives": [
+      "Detection content and documentation that quote the pattern",
+      "Authorised red-team activity"
+    ],
+    "platform": {
+      "ref": "squ-amsi-006",
+      "version": "1.0.0",
+      "tier": 2,
+      "confidence": "medium",
+      "requires": [
+        [
+          "ps_4104"
+        ]
+      ],
+      "needs_content": true,
+      "changes": "v1.0.0 (2026-11-23): new rule.",
+      "blind_spots": [
+        "Member names assembled at run time"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-007",
+    "title": "PowerShell Spawning the C# Compiler",
+    "id": "de3a6a3a-98a4-5b7a-a37e-8b1b07ed1fde",
+    "name": "squ_amsi_007",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/add-type"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1027.004"
+    ],
+    "logsource": {
+      "product": "windows",
+      "category": "process_creation"
+    },
+    "detection": {
+      "selection": {
+        "Image|endswith": "\\csc.exe",
+        "ParentImage|endswith": [
+          "\\powershell.exe",
+          "\\pwsh.exe"
+        ]
+      },
+      "condition": "selection"
+    },
+    "falsepositives": [
+      "Every use of Add-Type with C# source (measured - benign control A04 matches)",
+      "Administrative and developer scripts"
+    ],
+    "platform": {
+      "ref": "squ-amsi-007",
+      "version": "1.0.0",
+      "tier": 2,
+      "confidence": "low",
+      "requires": [
+        [
+          "sysmon",
+          "sec_4688"
+        ]
+      ],
+      "changes": "v1.0.0 (2026-11-23): new rule.",
+      "blind_spots": [
+        "Pre-compiled assemblies loaded without invoking the compiler"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-008",
+    "title": "C# Compiler Spawning the Resource Converter",
+    "id": "4210f2d5-01ee-59cb-bfb4-b831c51334fb",
+    "name": "squ_amsi_008",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "informational",
+    "description": "cvtres.exe created by csc.exe: the second step of an in-memory C# compilation. Benign on its own. Used as a step in the behavioural sequence rule.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1027.004"
+    ],
+    "logsource": {
+      "product": "windows",
+      "category": "process_creation"
+    },
+    "detection": {
+      "selection": {
+        "Image|endswith": "\\cvtres.exe",
+        "ParentImage|endswith": "\\csc.exe"
+      },
+      "condition": "selection"
+    },
+    "falsepositives": [
+      "Every C# compilation"
+    ],
+    "platform": {
+      "ref": "squ-amsi-008",
+      "version": "1.0.0",
+      "tier": 2,
+      "confidence": "low",
+      "requires": [
+        [
+          "sysmon",
+          "sec_4688"
+        ]
+      ],
+      "building_block": true,
+      "changes": "v1.0.0 (2026-11-23): new rule."
+    }
+  },
+  {
+    "ref": "squ-amsi-009",
+    "title": "Ordered Sequence - Compile, Convert Resources, Protection-Change Content Logged",
+    "id": "269cf7e0-3ae1-54fc-8b47-23a8cd044a9d",
+    "name": "squ_amsi_009",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-10-26",
+    "modified": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "The full ordered chain within five seconds on one PowerShell host: csc.exe started by PowerShell, cvtres.exe started by that csc.exe, then the Add-Type module-logging record carrying a protection change to executable (Module Logging writes its record when the command completes, so it follows the compiler processes).\n",
+    "references": [
+      "https://sigmahq.io/docs/meta/correlations.html"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001"
+    ],
+    "correlation": {
+      "type": "temporal_ordered",
+      "rules": [
+        "squ_amsi_007",
+        "squ_amsi_008",
+        "squ_amsi_005"
+      ],
+      "group-by": [
+        "Computer"
+      ],
+      "timespan": "5s"
+    },
+    "falsepositives": [
+      "Legitimate native-interop tooling compiled at run time"
+    ],
+    "platform": {
+      "ref": "squ-amsi-009",
+      "version": "1.0.0",
+      "tier": 4,
+      "confidence": "very_high",
+      "changes": "v1.0.0 (2026-11-23): new rule.",
+      "platform_grouping": "Same host PowerShell process by PID lineage. Standard strategy: Sysmon process events only; enhanced: Sysmon or Security 4688.\n",
+      "blind_spots": [
+        "Any step unobserved, reordered or outside the timespan"
+      ]
+    }
+  },
+  {
+    "ref": "squ-amsi-010",
+    "title": "Enhanced SQUAMSI Bypass Indicators in PowerShell Script Content",
+    "id": "7a3e1f90-8b2c-4d5e-a6f1-c9d2e3f4a5b6",
+    "name": "squ_amsi_010",
+    "author": "SQU FYP Team (COMP5900)",
+    "date": "2026-11-23",
+    "status": "experimental",
+    "level": "high",
+    "description": "Detects the SQUAMSI enhanced bypass variant by matching indicators of its four evasion layers in PowerShell Script Block Logging (4104) or Module Logging (4103): XOR string decryption, manual PE export table walking, direct syscalls via NtProtectVirtualMemory, and arithmetic patch byte construction. Two or more layer indicators in the same script block strongly suggest the enhanced variant.\n",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/amsi/nf-amsi-amsiscanbuffer",
+      "https://rastamouse.me/memory-patching-amsi-bypass/"
+    ],
+    "tags": [
+      "attack.defense-evasion",
+      "attack.t1562.001",
+      "attack.t1140",
+      "attack.t1027"
+    ],
+    "logsource": {
+      "product": "windows",
+      "service": "powershell"
+    },
+    "detection": {
+      "selection_sultan_class": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": [
+          "SQUBypass"
+        ]
+      },
+      "selection_xor_layer": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": [
+          "XorDecrypt",
+          "EncryptString"
+        ]
+      },
+      "selection_pe_walk_layer": {
+        "EventID": 4104,
+        "ScriptBlockText|contains|all": [
+          "e_lfanew",
+          "ReadInt32"
+        ]
+      },
+      "selection_syscall_layer": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": [
+          "NtProtectVirtualMemory"
+        ]
+      },
+      "selection_arithmetic_layer": {
+        "EventID": 4104,
+        "ScriptBlockText|contains": [
+          "BuildPatchArithmetic"
+        ]
+      },
+      "selection_module_sultan": {
+        "EventID": 4103,
+        "Payload|contains": [
+          "SQUBypass",
+          "XorDecrypt",
+          "ManualGetExport",
+          "NtProtectVirtualMemory",
+          "BuildPatchArithmetic"
+        ]
+      },
+      "condition": "selection_sultan_class or selection_module_sultan or (selection_xor_layer and selection_pe_walk_layer) or (selection_xor_layer and selection_syscall_layer) or (selection_xor_layer and selection_arithmetic_layer) or (selection_pe_walk_layer and selection_syscall_layer) or (selection_pe_walk_layer and selection_arithmetic_layer) or (selection_syscall_layer and selection_arithmetic_layer)"
+    },
+    "falsepositives": [
+      "Security research tools that implement similar PE parsing or XOR patterns",
+      "Legitimate use of NtProtectVirtualMemory in system administration scripts",
+      "Red team tools with matching class or function names"
+    ],
+    "platform": {
+      "ref": "squ-amsi-010",
+      "version": "1.0.1",
+      "tier": 2,
+      "confidence": "high",
+      "requires": [
+        [
+          "ps_4104",
+          "ps_4103"
+        ]
+      ],
+      "needs_content": true,
+      "changes": "v1.0.0 (2026-11-23): Initial rule targeting SQUAMSI enhanced variant. Uses layer-combination logic: any two of four evasion layers, or the SQUBypass class name directly, triggers the rule.\n",
+      "blind_spots": [
+        "If all strings are XOR-encrypted AND Script Block Logging captures only the encrypted form, no layer keyword appears in the logged text",
+        "Renaming class and function names defeats direct name matching",
+        "Hosts without Script Block or Module Logging enabled"
+      ]
+    }
+  }
+]

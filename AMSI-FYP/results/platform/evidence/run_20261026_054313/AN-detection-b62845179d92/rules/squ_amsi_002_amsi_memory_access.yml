@@ -1,0 +1,42 @@
+title: Process Access With Call Trace Through amsi.dll
+id: 90fc59b7-86af-5620-9285-a2b838f582eb
+name: squ_amsi_002
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: high
+description: >
+  Sysmon ProcessAccess (Event ID 10) whose call trace passes through amsi.dll. No experiment in
+  this project touches amsi.dll, and the lab Sysmon configuration did not log
+  Event ID 10, so this rule has never been exercised against collected telemetry.
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    EventID: 10
+    CallTrace|contains: 'amsi.dll'
+  condition: selection
+falsepositives:
+  - Security products inspecting amsi.dll
+  - Debuggers attached to a PowerShell process
+platform:
+  ref: squ-amsi-002
+  version: "2.0.0"
+  tier: 2
+  confidence: medium
+  requires: [[sysmon]]
+  needs_event_code: 10
+  changes: >
+    v2.0.0 (2026-11-23): removed the GrantedAccess condition. v1 matched the strings '0x20' / '0x40', which are
+    page-protection constants, against GrantedAccess, which is a process access-rights mask: the two are unrelated
+    and a substring test cannot check mask bits anyway. logsource category corrected to process_access.
+  blind_spots:
+    - Requires a Sysmon configuration that logs ProcessAccess
+    - Techniques that do not open a process handle or change page protection

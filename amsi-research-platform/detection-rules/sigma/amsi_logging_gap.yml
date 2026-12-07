@@ -1,0 +1,60 @@
+title: AMSI Provider or Logging Service Disruption
+id: squ-amsi-003
+status: experimental
+level: medium
+description: >
+  Detects events indicating that the AMSI provider failed to load, the
+  Windows Event Log service was stopped, or PowerShell Script Block Logging
+  was disabled. An attacker may attempt to disrupt defensive telemetry before
+  executing an AMSI bypass.
+author: SQU FYP Team
+date: 2026/10/26
+references:
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/
+tags:
+  - attack.defense_evasion
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: system
+detection:
+  eventlog_stopped:
+    EventID: 7036
+    param1|contains: 'Windows Event Log'
+    param2: 'stopped'
+  amsi_provider_error:
+    EventID:
+      - 1000
+      - 1001
+    Provider_Name: 'Application Error'
+    Message|contains: 'amsi'
+  condition: eventlog_stopped or amsi_provider_error
+falsepositives:
+  - Legitimate system maintenance or Windows Update operations
+  - Group Policy changes that modify logging configuration
+  - Service restarts during OS upgrades
+investigation_guidance: >
+  1. Check the timeline: did the event log stoppage coincide with suspicious
+     process activity?
+  2. Verify whether Group Policy or an administrator action caused the change.
+  3. Look for corresponding Script Block Logging gaps in the PowerShell
+     Operational log.
+  4. Check whether the AMSI provider (MpOav.dll) is still registered under
+     HKLM\SOFTWARE\Microsoft\AMSI\Providers.
+recommended_response: >
+  Restore the stopped service immediately. Investigate any commands or
+  processes executed during the logging gap. Treat any gap in AMSI or event
+  log telemetry as a potential indicator of tampering until cleared.
+known_blind_spots:
+  - If the attacker can disable logging without generating a Service Control
+    Manager event (e.g. by patching the service in memory), this rule will
+    not fire.
+  - Registry-based disabling of Script Block Logging does not produce a
+    System event.
+expected_matches:
+  - B04
+known_limitations:
+  - Event 7036 is a standard service state-change event; correlation with
+    timing and other indicators is required to distinguish attacks from
+    maintenance.
+  - AMSI provider errors may not always appear in the Application Error log.

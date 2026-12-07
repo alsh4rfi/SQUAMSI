@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ablation Study — AMSI Research Platform{% endblock %}
+{% block page_title %}Ablation Study{% endblock %}
+{% block breadcrumb %}Telemetry / Ablation Study{% endblock %}
+
+{% block content %}
+{% if runs %}
+{% for run_id, tests in runs.items() %}
+<div class="card mb-24">
+    <div class="card-header"><h2>{{ run_id }}</h2></div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead><tr><th>Test Case</th><th>Sensor Results</th><th>Notes</th></tr></thead>
+            <tbody>
+            {% for tid in all_test_ids %}
+            {% if tid in tests %}
+            <tr>
+                <td><strong>{{ tid }}</strong></td>
+                <td>
+                    {% for r in tests[tid].results %}
+                    <span class="badge {% if r.detected %}badge-success{% else %}badge-muted{% endif %}" style="margin-right:4px">
+                        {{ r.sensor }}: {% if r.detected %}Detected{% else %}Missed{% endif %}
+                    </span>
+                    {% endfor %}
+                </td>
+                <td style="color:var(--text-secondary);font-size:12px;max-width:300px;overflow:hidden;text-overflow:ellipsis">{{ tests[tid].notes }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state"><p>No Group E ablation data available</p></div>
+{% endif %}
+{% endblock %}

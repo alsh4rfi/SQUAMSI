@@ -1,0 +1,9 @@
+﻿{
+    "test_id":  "B03",
+    "event_code":  4104,
+    "source":  "synthetic_injection",
+    "timestamp_utc":  "2026-10-26T12:35:30.4520712Z",
+    "description":  "Simulated script block with suspicious content: [SYNTHETIC] AmsiScanBuffer reference",
+    "event_id":  "synthetic_fde07271-942b-4e35-a54f-1769c6c908ac",
+    "is_synthetic":  true
+}

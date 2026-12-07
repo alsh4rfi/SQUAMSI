@@ -1,0 +1,484 @@
+execution_id,experiment_id,scope,outcome,classification,detection_count,first_detection_utc,latency_ms,reason
+run_20261026_054313:A01,A01,combined,not_detected,TN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry.
+run_20261026_054313:A01,A01,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:A01,A01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:A01,A01,rule:squ-amsi-004,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-009,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:A01,A01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A01,A01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A01,A01,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A01,A01,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A01,A01,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A01,A01,sensor:sysmon,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A01,A01,tier1,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing)
+run_20261026_054313:A01,A01,tier3,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A01,A01,tier4,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,combined,not_detected,TN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry.
+run_20261026_054313:A02,A02,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:A02,A02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:A02,A02,rule:squ-amsi-004,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-009,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:A02,A02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A02,A02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A02,A02,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A02,A02,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A02,A02,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A02,A02,sensor:sysmon,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A02,A02,tier1,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing)
+run_20261026_054313:A02,A02,tier3,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A02,A02,tier4,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,combined,not_detected,TN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry.
+run_20261026_054313:A03,A03,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:A03,A03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:A03,A03,rule:squ-amsi-004,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-009,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:A03,A03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A03,A03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A03,A03,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A03,A03,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A03,A03,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A03,A03,sensor:sysmon,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A03,A03,tier1,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing)
+run_20261026_054313:A03,A03,tier3,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A03,A03,tier4,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,combined,detected,FP,3,2026-10-26T12:43:31.494680Z,14.8,"squ-amsi-001, squ-amsi-007"
+run_20261026_054313:A04,A04,rule:squ-amsi-001,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+run_20261026_054313:A04,A04,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:A04,A04,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:A04,A04,rule:squ-amsi-004,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,rule:squ-amsi-007,detected,FP,2,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+run_20261026_054313:A04,A04,rule:squ-amsi-009,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:A04,A04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A04,A04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A04,A04,sensor:ps_4103,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+run_20261026_054313:A04,A04,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A04,A04,sensor:sec_4688,detected,FP,1,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+run_20261026_054313:A04,A04,sensor:sysmon,detected,FP,1,2026-10-26T12:43:31.500816Z,20.9,squ-amsi-007
+run_20261026_054313:A04,A04,tier1,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+run_20261026_054313:A04,A04,tier2,detected,FP,2,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+run_20261026_054313:A04,A04,tier3,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A04,A04,tier4,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,combined,not_detected,TN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry.
+run_20261026_054313:A05,A05,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:A05,A05,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:A05,A05,rule:squ-amsi-004,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-009,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:A05,A05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A05,A05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:A05,A05,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A05,A05,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A05,A05,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A05,A05,sensor:sysmon,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:A05,A05,tier1,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing)
+run_20261026_054313:A05,A05,tier3,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:A05,A05,tier4,not_detected,TN,0,,,No rule matched.
+run_20261026_054313:B01,B01,combined,not_detected,FN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B01,B01,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:B01,B01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:B01,B01,rule:squ-amsi-004,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-009,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B01,B01,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:B01,B01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B01,B01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B01,B01,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B01,B01,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B01,B01,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B01,B01,sensor:sysmon,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B01,B01,tier1,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B01,B01,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing) The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B01,B01,tier3,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B01,B01,tier4,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B02,B02,combined,detected,TP,6,2026-10-26T12:43:31.632470Z,6.4,"squ-amsi-001, squ-amsi-004, squ-amsi-005, squ-amsi-007, squ-amsi-009"
+run_20261026_054313:B02,B02,rule:squ-amsi-001,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-001
+run_20261026_054313:B02,B02,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:B02,B02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:B02,B02,rule:squ-amsi-004,detected,TP,1,2026-10-26T12:43:31.637458Z,11.4,squ-amsi-004
+run_20261026_054313:B02,B02,rule:squ-amsi-005,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-005
+run_20261026_054313:B02,B02,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B02,B02,rule:squ-amsi-007,detected,TP,2,2026-10-26T12:43:31.632470Z,6.4,squ-amsi-007
+run_20261026_054313:B02,B02,rule:squ-amsi-009,detected,TP,1,2026-10-26T12:43:31.637458Z,11.4,squ-amsi-009
+run_20261026_054313:B02,B02,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B02,B02,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:B02,B02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B02,B02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B02,B02,sensor:ps_4103,detected,TP,4,2026-10-26T12:43:31.637458Z,11.4,"squ-amsi-001, squ-amsi-004, squ-amsi-005, squ-amsi-009"
+run_20261026_054313:B02,B02,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B02,B02,sensor:sec_4688,detected,TP,1,2026-10-26T12:43:31.632470Z,6.4,squ-amsi-007
+run_20261026_054313:B02,B02,sensor:sysmon,detected,TP,3,2026-10-26T12:43:31.637458Z,11.4,"squ-amsi-004, squ-amsi-007, squ-amsi-009"
+run_20261026_054313:B02,B02,tier1,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-001
+run_20261026_054313:B02,B02,tier2,detected,TP,3,2026-10-26T12:43:31.632470Z,6.4,"squ-amsi-005, squ-amsi-007"
+run_20261026_054313:B02,B02,tier3,detected,TP,1,2026-10-26T12:43:31.637458Z,11.4,squ-amsi-004
+run_20261026_054313:B02,B02,tier4,detected,TP,1,2026-10-26T12:43:31.637458Z,11.4,squ-amsi-009
+run_20261026_054313:B03,B03,combined,detected,synthetic_only,0,,,Rule matched a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-001,detected,synthetic_only,0,,,Rule matched a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:B03,B03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:B03,B03,rule:squ-amsi-004,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-005,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-006,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-007,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-009,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,rule:squ-amsi-010,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:B03,B03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B03,B03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B03,B03,sensor:ps_4103,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,sensor:ps_4104,detected,synthetic_only,0,,,Rule matched a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,sensor:sec_4688,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,sensor:sysmon,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,tier1,detected,synthetic_only,0,,,Rule matched a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,tier2,not_detected,synthetic_only,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing) Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,tier3,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B03,B03,tier4,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+run_20261026_054313:B04,B04,combined,not_detected,FN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry. The experiment produced no observable for any sensor (see its design notes).
+run_20261026_054313:B04,B04,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:B04,B04,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:B04,B04,rule:squ-amsi-004,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-009,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B04,B04,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:B04,B04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B04,B04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B04,B04,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B04,B04,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B04,B04,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B04,B04,sensor:sysmon,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B04,B04,tier1,not_detected,FN,0,,,No rule matched. The experiment produced no observable for any sensor (see its design notes).
+run_20261026_054313:B04,B04,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing) The experiment produced no observable for any sensor (see its design notes).
+run_20261026_054313:B04,B04,tier3,not_detected,FN,0,,,No rule matched. The experiment produced no observable for any sensor (see its design notes).
+run_20261026_054313:B04,B04,tier4,not_detected,FN,0,,,No rule matched. The experiment produced no observable for any sensor (see its design notes).
+run_20261026_054313:B05,B05,combined,not_detected,FN,0,,,No rule matched. 2 of 9 rule(s) could not be evaluated for lack of telemetry. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B05,B05,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-002,unverified,excluded,0,,,squ-amsi-002: No Event ID 10 in the run; whether the sensor was configured to log it cannot be verified.
+run_20261026_054313:B05,B05,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:B05,B05,rule:squ-amsi-004,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-009,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+run_20261026_054313:B05,B05,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+run_20261026_054313:B05,B05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B05,B05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:B05,B05,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B05,B05,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B05,B05,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B05,B05,sensor:sysmon,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+run_20261026_054313:B05,B05,tier1,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B05,B05,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (unverified); squ-amsi-003 (missing) The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B05,B05,tier3,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:B05,B05,tier4,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+run_20261026_054313:C01,C01,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected"
+run_20261026_054313:C01,C01,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:C01,C01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:C01,C01,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:C01,C01,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C01,C01,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C01,C01,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C01,C01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C01,C01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C01,C01,sensor:ps_4103,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C01,C01,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C01,C01,sensor:sec_4688,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C01,C01,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C01,C01,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C01,C01,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C02,C02,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected"
+run_20261026_054313:C02,C02,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:C02,C02,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C02,C02,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C02,C02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C02,C02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C02,C02,sensor:ps_4103,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C02,C02,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C02,C02,sensor:sec_4688,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C02,C02,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C02,C02,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:C02,C02,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C03,C03,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not collected; ps_4103: not collected; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected"
+run_20261026_054313:C03,C03,rule:squ-amsi-001,missing,excluded,0,,,squ-amsi-001: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:C03,C03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:C03,C03,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,rule:squ-amsi-005,missing,excluded,0,,,squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,rule:squ-amsi-006,missing,excluded,0,,,squ-amsi-006: ps_4104: not collected
+run_20261026_054313:C03,C03,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C03,C03,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C03,C03,rule:squ-amsi-010,missing,excluded,0,,,squ-amsi-010: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C03,C03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C03,C03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C03,C03,sensor:ps_4103,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C03,C03,sensor:ps_4104,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C03,C03,sensor:sec_4688,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C03,C03,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C03,C03,tier1,missing,excluded,0,,,squ-amsi-001: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: not collected; ps_4103: not collected"
+run_20261026_054313:C03,C03,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C03,C03,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:C04,C04,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not collected; ps_4103: not collected; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected"
+run_20261026_054313:C04,C04,rule:squ-amsi-001,missing,excluded,0,,,squ-amsi-001: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:C04,C04,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:C04,C04,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,rule:squ-amsi-005,missing,excluded,0,,,squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,rule:squ-amsi-006,missing,excluded,0,,,squ-amsi-006: ps_4104: not collected
+run_20261026_054313:C04,C04,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C04,C04,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C04,C04,rule:squ-amsi-010,missing,excluded,0,,,squ-amsi-010: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C04,C04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C04,C04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C04,C04,sensor:ps_4103,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C04,C04,sensor:ps_4104,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C04,C04,sensor:sec_4688,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C04,C04,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C04,C04,tier1,missing,excluded,0,,,squ-amsi-001: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: not collected; ps_4103: not collected"
+run_20261026_054313:C04,C04,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not collected; ps_4103: not collected
+run_20261026_054313:C04,C04,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not collected"
+run_20261026_054313:C05,C05,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected; squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected"
+run_20261026_054313:C05,C05,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+run_20261026_054313:C05,C05,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:C05,C05,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:C05,C05,rule:squ-amsi-007,missing,excluded,0,,,squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:C05,C05,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:C05,C05,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,sensor:defender,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C05,C05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C05,C05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:C05,C05,sensor:ps_4103,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C05,C05,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:C05,C05,sensor:sec_4688,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C05,C05,sensor:sysmon,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:C05,C05,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:C05,C05,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D01,D01,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected; squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected"
+run_20261026_054313:D01,D01,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+run_20261026_054313:D01,D01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:D01,D01,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:D01,D01,rule:squ-amsi-007,missing,excluded,0,,,squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D01,D01,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D01,D01,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,sensor:defender,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D01,D01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D01,D01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D01,D01,sensor:ps_4103,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D01,D01,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D01,D01,sensor:sec_4688,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D01,D01,sensor:sysmon,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D01,D01,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D01,D01,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D02,D02,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected"
+run_20261026_054313:D02,D02,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:D02,D02,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:D02,D02,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D02,D02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D02,D02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D02,D02,sensor:ps_4103,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D02,D02,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D02,D02,sensor:sec_4688,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D02,D02,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D02,D02,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: count only, no events saved"
+run_20261026_054313:D02,D02,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: count only, no events saved"
+run_20261026_054313:D03,D03,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected; squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected"
+run_20261026_054313:D03,D03,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+run_20261026_054313:D03,D03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+run_20261026_054313:D03,D03,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:D03,D03,rule:squ-amsi-007,missing,excluded,0,,,squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D03,D03,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:D03,D03,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,sensor:defender,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D03,D03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D03,D03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:D03,D03,sensor:ps_4103,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D03,D03,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:D03,D03,sensor:sec_4688,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D03,D03,sensor:sysmon,missing,excluded,0,,,Not queried by this test and no events saved.
+run_20261026_054313:D03,D03,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: not collected; squ-amsi-003: system: not collected; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not collected"
+run_20261026_054313:D03,D03,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not collected; sec_4688: not collected
+run_20261026_054313:E01,E01,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not part of this test by design; squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design"
+run_20261026_054313:E01,E01,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,rule:squ-amsi-002,not_applicable,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design
+run_20261026_054313:E01,E01,rule:squ-amsi-003,not_applicable,excluded,0,,,squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E01,E01,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,rule:squ-amsi-006,unverified,excluded,0,,,"squ-amsi-006: ps_4104: count only, no events saved"
+run_20261026_054313:E01,E01,rule:squ-amsi-007,not_applicable,excluded,0,,,squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E01,E01,rule:squ-amsi-009,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E01,E01,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,sensor:defender,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E01,E01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E01,E01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E01,E01,sensor:ps_4103,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E01,E01,sensor:ps_4104,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:E01,E01,sensor:sec_4688,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E01,E01,sensor:sysmon,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E01,E01,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design; squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: count only, no events saved; ps_4103: not part of this test by design"
+run_20261026_054313:E01,E01,tier4,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E02,E02,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not part of this test by design; ps_4103: count only, no events saved; squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design"
+run_20261026_054313:E02,E02,rule:squ-amsi-001,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,rule:squ-amsi-002,not_applicable,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design
+run_20261026_054313:E02,E02,rule:squ-amsi-003,not_applicable,excluded,0,,,squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E02,E02,rule:squ-amsi-004,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,rule:squ-amsi-005,unverified,excluded,0,,,"squ-amsi-005: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,rule:squ-amsi-006,not_applicable,excluded,0,,,squ-amsi-006: ps_4104: not part of this test by design
+run_20261026_054313:E02,E02,rule:squ-amsi-007,not_applicable,excluded,0,,,squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E02,E02,rule:squ-amsi-009,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E02,E02,rule:squ-amsi-010,unverified,excluded,0,,,"squ-amsi-010: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,sensor:defender,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E02,E02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E02,E02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E02,E02,sensor:ps_4103,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:E02,E02,sensor:ps_4104,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E02,E02,sensor:sec_4688,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E02,E02,sensor:sysmon,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E02,E02,tier1,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design; squ-amsi-005: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,tier3,unverified,excluded,0,,,"squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: count only, no events saved"
+run_20261026_054313:E02,E02,tier4,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E03,E03,combined,unverified,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design; squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-001,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-002,not_applicable,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-003,not_applicable,excluded,0,,,squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-004,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-005,not_applicable,excluded,0,,,squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-006,not_applicable,excluded,0,,,squ-amsi-006: ps_4104: not part of this test by design
+run_20261026_054313:E03,E03,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: not part of this test by design; sec_4688: count only, no events saved"
+run_20261026_054313:E03,E03,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: count only, no events saved"
+run_20261026_054313:E03,E03,rule:squ-amsi-010,not_applicable,excluded,0,,,squ-amsi-010: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,sensor:defender,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E03,E03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E03,E03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E03,E03,sensor:ps_4103,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E03,E03,sensor:ps_4104,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E03,E03,sensor:sec_4688,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:E03,E03,sensor:sysmon,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E03,E03,tier1,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,tier2,unverified,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design; squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,tier3,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E03,E03,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: count only, no events saved"
+run_20261026_054313:E04,E04,combined,unverified,excluded,0,,,"squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design; squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not part of this test by design"
+run_20261026_054313:E04,E04,rule:squ-amsi-001,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,rule:squ-amsi-002,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved"
+run_20261026_054313:E04,E04,rule:squ-amsi-003,not_applicable,excluded,0,,,squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E04,E04,rule:squ-amsi-004,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,rule:squ-amsi-005,not_applicable,excluded,0,,,squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,rule:squ-amsi-006,not_applicable,excluded,0,,,squ-amsi-006: ps_4104: not part of this test by design
+run_20261026_054313:E04,E04,rule:squ-amsi-007,unverified,excluded,0,,,"squ-amsi-007: sysmon: count only, no events saved; sec_4688: not part of this test by design"
+run_20261026_054313:E04,E04,rule:squ-amsi-009,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not part of this test by design"
+run_20261026_054313:E04,E04,rule:squ-amsi-010,not_applicable,excluded,0,,,squ-amsi-010: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,sensor:defender,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E04,E04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E04,E04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E04,E04,sensor:ps_4103,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E04,E04,sensor:ps_4104,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E04,E04,sensor:sec_4688,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E04,E04,sensor:sysmon,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:E04,E04,tier1,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,tier2,unverified,excluded,0,,,"squ-amsi-002: sysmon: count only, no events saved; squ-amsi-003: system: not part of this test by design; squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design"
+run_20261026_054313:E04,E04,tier3,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E04,E04,tier4,unverified,excluded,0,,,"squ-amsi-009: squ-amsi-007: sysmon: count only, no events saved; sec_4688: not part of this test by design"
+run_20261026_054313:E05,E05,combined,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design; squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-001,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-002,not_applicable,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-003,not_applicable,excluded,0,,,squ-amsi-003: system: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-004,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-005,not_applicable,excluded,0,,,squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-006,not_applicable,excluded,0,,,squ-amsi-006: ps_4104: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-007,not_applicable,excluded,0,,,squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-009,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design
+run_20261026_054313:E05,E05,rule:squ-amsi-010,not_applicable,excluded,0,,,squ-amsi-010: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,sensor:defender,unverified,excluded,0,,,"Only a channel count exists; no events were saved, so no rule could be evaluated."
+run_20261026_054313:E05,E05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E05,E05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+run_20261026_054313:E05,E05,sensor:ps_4103,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E05,E05,sensor:ps_4104,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E05,E05,sensor:sec_4688,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E05,E05,sensor:sysmon,not_applicable,excluded,0,,,Single-channel probe by design; this sensor was not part of the test.
+run_20261026_054313:E05,E05,tier1,not_applicable,excluded,0,,,squ-amsi-001: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,tier2,not_applicable,excluded,0,,,squ-amsi-002: sysmon: not part of this test by design; squ-amsi-003: system: not part of this test by design; squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,tier3,not_applicable,excluded,0,,,squ-amsi-004: squ-amsi-005: ps_4104: not part of this test by design; ps_4103: not part of this test by design
+run_20261026_054313:E05,E05,tier4,not_applicable,excluded,0,,,squ-amsi-009: squ-amsi-007: sysmon: not part of this test by design; sec_4688: not part of this test by design

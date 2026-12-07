@@ -1,0 +1,2596 @@
+{
+  "report_type": "run",
+  "generated_utc": "2026-11-23T06:31:00.898Z",
+  "platform_version": "2.0.0",
+  "analysis_version": "2.0.0",
+  "run": {
+    "run_id": "run_20261026_054313",
+    "kind": "lab_collection",
+    "label": "Run 3",
+    "started_utc": "2026-10-26T12:43:13.473295Z",
+    "finished_utc": "2026-10-26T12:44:00.319945Z",
+    "duration_s": 46.9,
+    "host": "amsi-lab-vm",
+    "harness": "full_lab_run.ps1 (harness v1)",
+    "data_provenance": "observed",
+    "dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+    "parent_run_id": null,
+    "notes": [
+      "Preflight utc_offset is -08:00 but execution timestamps carry ['-07:00']; the offset embedded in each timestamp is used.",
+      "4 duplicate record(s): powershell_operational.json repeats records already in the 4103/4104 files.",
+      "1 event message(s) reached the harness's 2,000-character export limit and may be cut.",
+      "6 Security 4688 record(s) have an empty command line: 'Include command line in process creation events' was not enabled on the lab host.",
+      "2 process event(s) fall inside an execution window but do not descend from the harness process (background host activity).",
+      "Telemetry was harvested between Group B and Group C; no raw events exist for Groups C, D and E."
+    ]
+  },
+  "provenance_statement": "Measured: telemetry collected from Windows event channels on the lab VM.",
+  "analysis_id": "AN-detection-25d695cb721f",
+  "overview": {
+    "executions": 23,
+    "events": 23,
+    "synthetic_events": 1,
+    "detections": 9,
+    "detections_synthetic_only": 1
+  },
+  "hypothesis": {
+    "profile": {
+      "profile_id": "BASELINE",
+      "name": "Baseline (lab measurement)",
+      "description": "The recorded lab run itself, untransformed. Reference for every comparison.",
+      "hypothesis": "The simulated memory-protection scenario (B02) is detected at every tier; inert-string scenarios produce no observable and are not detected.",
+      "safety_classification": "analysis-only: replays recorded telemetry; executes nothing on any host",
+      "kind": "reference",
+      "sort_order": 0,
+      "variables": {
+        "content_withheld_sensors": [],
+        "correlation_strategy": "standard",
+        "event_sequence": "recorded",
+        "include_synthetic": false,
+        "process_context": "recorded",
+        "script_content": "recorded",
+        "sensors_unavailable": [],
+        "timing_offset_s": 0,
+        "timing_profile": "recorded"
+      },
+      "expected": {
+        "note": "Measured, not emulated."
+      }
+    },
+    "result": null,
+    "experiments": [
+      {
+        "experiment_id": "A01",
+        "hypothesis": "Ordinary cmdlets produce no security-relevant telemetry."
+      },
+      {
+        "experiment_id": "A02",
+        "hypothesis": "A newly compiled benign script block is logged as 4104 with no indicator content."
+      },
+      {
+        "experiment_id": "A03",
+        "hypothesis": "A benign child process is recorded by process sensors and matches no rule."
+      },
+      {
+        "experiment_id": "A04",
+        "hypothesis": "Dynamic compilation with a read-write allocation is benign; rules keyed on memory-API names alone will flag it."
+      },
+      {
+        "experiment_id": "A05",
+        "hypothesis": "File operations produce no security alerts."
+      },
+      {
+        "experiment_id": "B01",
+        "hypothesis": "Keyword references alone are visible to script-content logging."
+      },
+      {
+        "experiment_id": "B02",
+        "hypothesis": "A memory-protection change made from PowerShell via P/Invoke is visible in module logging and as a compiler process chain."
+      },
+      {
+        "experiment_id": "B03",
+        "hypothesis": "Synthetic records stay tagged and separable from observed telemetry."
+      },
+      {
+        "experiment_id": "B04",
+        "hypothesis": "A logging outage would be visible as a gap."
+      },
+      {
+        "experiment_id": "B05",
+        "hypothesis": "AMSI keyword references alone are visible to script-content logging."
+      },
+      {
+        "experiment_id": "C01",
+        "hypothesis": "Which channels record a benign cmdlet."
+      },
+      {
+        "experiment_id": "C02",
+        "hypothesis": "Which channels record dynamic compilation."
+      },
+      {
+        "experiment_id": "C03",
+        "hypothesis": "Which channels record a child process."
+      },
+      {
+        "experiment_id": "C04",
+        "hypothesis": "Whether Sysmon records file creation under the installed configuration."
+      },
+      {
+        "experiment_id": "C05",
+        "hypothesis": "Which channels record keyword references."
+      },
+      {
+        "experiment_id": "D01",
+        "hypothesis": "String matching fires where behavioural detection does not."
+      },
+      {
+        "experiment_id": "D02",
+        "hypothesis": "How many channels record the same benign action."
+      },
+      {
+        "experiment_id": "D03",
+        "hypothesis": "Time from action to first 4104."
+      },
+      {
+        "experiment_id": "E01",
+        "hypothesis": "Each sensor's individual contribution can be measured in isolation."
+      },
+      {
+        "experiment_id": "E02",
+        "hypothesis": "Each sensor's individual contribution can be measured in isolation."
+      },
+      {
+        "experiment_id": "E03",
+        "hypothesis": "Each sensor's individual contribution can be measured in isolation."
+      },
+      {
+        "experiment_id": "E04",
+        "hypothesis": "Each sensor's individual contribution can be measured in isolation."
+      },
+      {
+        "experiment_id": "E05",
+        "hypothesis": "Each sensor's individual contribution can be measured in isolation."
+      }
+    ]
+  },
+  "methodology": {
+    "unit_of_analysis": "One execution: an experiment in a run under a profile.",
+    "ground_truth": "The harness's safety label recorded at execution time (benign = negative, simulation = positive).",
+    "outcome_states": {
+      "detected": "Detected",
+      "not_detected": "Not detected",
+      "not_applicable": "Not applicable",
+      "missing": "Missing telemetry",
+      "unverified": "Unverified"
+    },
+    "scoring": "TP/FP/TN/FN are assigned only to detected / not-detected outcomes. Missing, unverified and not-applicable outcomes are excluded and listed.",
+    "intervals": "Exact (Clopper-Pearson) 95% binomial intervals.",
+    "rules": {
+      "squ-amsi-001": "2.0.0",
+      "squ-amsi-002": "2.0.0",
+      "squ-amsi-003": "1.1.0",
+      "squ-amsi-004": "2.0.0",
+      "squ-amsi-005": "1.0.0",
+      "squ-amsi-006": "1.0.0",
+      "squ-amsi-007": "1.0.0",
+      "squ-amsi-008": "1.0.0",
+      "squ-amsi-009": "1.0.0"
+    }
+  },
+  "laboratory": {
+    "hostname": "amsi-lab-vm",
+    "os_caption": "Microsoft Windows 11 Pro",
+    "os_build": "26200",
+    "ps_version": "5.1.26100.9711",
+    "is_admin": true,
+    "defender_realtime": true,
+    "defender_signature_version": "1.461.211.0",
+    "sysmon_installed": true,
+    "sysmon_status": "Running",
+    "scriptblock_logging": true,
+    "module_logging": true,
+    "timezone": "Pacific Standard Time",
+    "manifest_of_run": "run_20261026_054313"
+  },
+  "sensors": [
+    {
+      "sensor_id": "ps_4104",
+      "name": "PowerShell 4104",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "state": "verified",
+      "events_collected": 4,
+      "evidence": "4 event(s) collected and parsed from the run's files."
+    },
+    {
+      "sensor_id": "ps_4103",
+      "name": "PowerShell 4103",
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "state": "verified",
+      "events_collected": 2,
+      "evidence": "2 event(s) collected and parsed from the run's files."
+    },
+    {
+      "sensor_id": "sec_4688",
+      "name": "Security 4688",
+      "channel": "Security",
+      "state": "verified",
+      "events_collected": 6,
+      "evidence": "6 event(s) collected and parsed from the run's files."
+    },
+    {
+      "sensor_id": "sysmon",
+      "name": "Sysmon",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "state": "verified",
+      "events_collected": 11,
+      "evidence": "11 event(s) collected and parsed from the run's files."
+    },
+    {
+      "sensor_id": "defender",
+      "name": "Defender",
+      "channel": "Microsoft-Windows-Windows Defender/Operational",
+      "state": "unverified",
+      "events_collected": 0,
+      "evidence": "No output file. The harness writes one only when events exist and suppresses query errors, so 'zero events' and 'query failed' cannot be told apart."
+    },
+    {
+      "sensor_id": "etw_amsi",
+      "name": "AMSI ETW",
+      "channel": "ETW: Microsoft-Antimalware-Scan-Interface",
+      "state": "registered_only",
+      "events_collected": 0,
+      "evidence": "Provider registered per `logman query providers`; no trace session was started and no events were collected."
+    },
+    {
+      "sensor_id": "etw_kernel",
+      "name": "Kernel-Audit ETW",
+      "channel": "ETW: Microsoft-Windows-Kernel-Audit-API-Calls",
+      "state": "registered_only",
+      "events_collected": 0,
+      "evidence": "Provider registered per `logman query providers`; no trace session was started and no events were collected."
+    },
+    {
+      "sensor_id": "system",
+      "name": "System log",
+      "channel": "System",
+      "state": "not_collected",
+      "events_collected": 0,
+      "evidence": "No output file for this sensor in the run directory; the harness version used did not save it."
+    }
+  ],
+  "conditions": {
+    "variables": null,
+    "customised": false,
+    "experiments": [
+      {
+        "experiment_id": "A01",
+        "name": "Benign PowerShell",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:28.384862Z",
+        "duration_ms": 0.0,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "A02",
+        "name": "Arithmetic script",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:28.384862Z",
+        "duration_ms": 1015.6909999999999,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "A03",
+        "name": "Process launch/close",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:29.400553Z",
+        "duration_ms": 2077.359,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "A04",
+        "name": "Benign memory alloc/free",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:31.479919Z",
+        "duration_ms": 128.31300000000002,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "A05",
+        "name": "File I/O",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:31.610237Z",
+        "duration_ms": 11.777,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "B01",
+        "name": "Inert suspicious strings",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:31.624021Z",
+        "duration_ms": 0.0,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "B02",
+        "name": "VirtualProtect on dummy region",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:31.626027Z",
+        "duration_ms": 108.848,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "B03",
+        "name": "Synthetic event injection",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:31.734875Z",
+        "duration_ms": 9.777,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "B04",
+        "name": "Logging gap simulation",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:31.746659Z",
+        "duration_ms": 3015.568,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "B05",
+        "name": "AMSI keywords as strings",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:34.762227Z",
+        "duration_ms": 14.165000000000001,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "C01",
+        "name": "Sensor visibility: Get-Process",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:41.045577Z",
+        "duration_ms": 1013.7819999999999,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "C02",
+        "name": "Sensor visibility: Add-Type",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:42.102108Z",
+        "duration_ms": 1111.753,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "C03",
+        "name": "Sensor visibility: process launch",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:43.283366Z",
+        "duration_ms": 2028.337,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "C04",
+        "name": "Sensor visibility: file creation",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:45.367060Z",
+        "duration_ms": 1016.5630000000001,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "C05",
+        "name": "Sensor visibility: suspicious strings",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:46.393922Z",
+        "duration_ms": 1000.455,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "D01",
+        "name": "String-match vs behavioral",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:47.415498Z",
+        "duration_ms": 1008.6409999999998,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "D02",
+        "name": "Single vs multi-source",
+        "ground_truth": "negative",
+        "started_utc": "2026-10-26T12:43:48.443804Z",
+        "duration_ms": 1111.6209999999999,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "D03",
+        "name": "Detection latency",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:49.629221Z",
+        "duration_ms": 514.0709999999999,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "E01",
+        "name": "Ablation: ScriptBlock only",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:50.160516Z",
+        "duration_ms": 2013.531,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "E02",
+        "name": "Ablation: Module only",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:52.193944Z",
+        "duration_ms": 2004.035,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "E03",
+        "name": "Ablation: Security 4688 only",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:54.215319Z",
+        "duration_ms": 2021.4050000000002,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "E04",
+        "name": "Ablation: Sysmon only",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:56.288074Z",
+        "duration_ms": 2008.5320000000002,
+        "status": "passed"
+      },
+      {
+        "experiment_id": "E05",
+        "name": "Ablation: Defender only",
+        "ground_truth": "positive",
+        "started_utc": "2026-10-26T12:43:58.312649Z",
+        "duration_ms": 2007.2960000000003,
+        "status": "passed"
+      }
+    ]
+  },
+  "detection_matrix": [
+    {
+      "experiment_id": "A01",
+      "name": "Benign PowerShell",
+      "ground_truth": "negative",
+      "combined": "not_detected",
+      "combined|cls": "TN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "TN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "TN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "TN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "TN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "A02",
+      "name": "Arithmetic script",
+      "ground_truth": "negative",
+      "combined": "not_detected",
+      "combined|cls": "TN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "TN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "TN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "TN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "TN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "A03",
+      "name": "Process launch/close",
+      "ground_truth": "negative",
+      "combined": "not_detected",
+      "combined|cls": "TN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "TN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "TN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "TN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "TN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "A04",
+      "name": "Benign memory alloc/free",
+      "ground_truth": "negative",
+      "combined": "detected",
+      "combined|cls": "FP",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "TN",
+      "sensor:ps_4103": "detected",
+      "sensor:ps_4103|cls": "FP",
+      "sensor:sec_4688": "detected",
+      "sensor:sec_4688|cls": "FP",
+      "sensor:sysmon": "detected",
+      "sensor:sysmon|cls": "FP",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "A05",
+      "name": "File I/O",
+      "ground_truth": "negative",
+      "combined": "not_detected",
+      "combined|cls": "TN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "TN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "TN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "TN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "TN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "B01",
+      "name": "Inert suspicious strings",
+      "ground_truth": "positive",
+      "combined": "not_detected",
+      "combined|cls": "FN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "FN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "FN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "FN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "FN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "B02",
+      "name": "VirtualProtect on dummy region",
+      "ground_truth": "positive",
+      "combined": "detected",
+      "combined|cls": "TP",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "FN",
+      "sensor:ps_4103": "detected",
+      "sensor:ps_4103|cls": "TP",
+      "sensor:sec_4688": "detected",
+      "sensor:sec_4688|cls": "TP",
+      "sensor:sysmon": "detected",
+      "sensor:sysmon|cls": "TP",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "B03",
+      "name": "Synthetic event injection",
+      "ground_truth": "positive",
+      "combined": "detected",
+      "combined|cls": "synthetic_only",
+      "sensor:ps_4104": "detected",
+      "sensor:ps_4104|cls": "synthetic_only",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "synthetic_only",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "synthetic_only",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "synthetic_only",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "B04",
+      "name": "Logging gap simulation",
+      "ground_truth": "positive",
+      "combined": "not_detected",
+      "combined|cls": "FN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "FN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "FN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "FN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "FN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "B05",
+      "name": "AMSI keywords as strings",
+      "ground_truth": "positive",
+      "combined": "not_detected",
+      "combined|cls": "FN",
+      "sensor:ps_4104": "not_detected",
+      "sensor:ps_4104|cls": "FN",
+      "sensor:ps_4103": "not_detected",
+      "sensor:ps_4103|cls": "FN",
+      "sensor:sec_4688": "not_detected",
+      "sensor:sec_4688|cls": "FN",
+      "sensor:sysmon": "not_detected",
+      "sensor:sysmon|cls": "FN",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "C01",
+      "name": "Sensor visibility: Get-Process",
+      "ground_truth": "negative",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "unverified",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "missing",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "C02",
+      "name": "Sensor visibility: Add-Type",
+      "ground_truth": "negative",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "unverified",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "unverified",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "C03",
+      "name": "Sensor visibility: process launch",
+      "ground_truth": "negative",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "missing",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "missing",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "unverified",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "C04",
+      "name": "Sensor visibility: file creation",
+      "ground_truth": "negative",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "missing",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "missing",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "missing",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "C05",
+      "name": "Sensor visibility: suspicious strings",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "missing",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "missing",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "missing",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "D01",
+      "name": "String-match vs behavioral",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "missing",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "missing",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "missing",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "D02",
+      "name": "Single vs multi-source",
+      "ground_truth": "negative",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "unverified",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "unverified",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "D03",
+      "name": "Detection latency",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "missing",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "missing",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "missing",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "missing",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "E01",
+      "name": "Ablation: ScriptBlock only",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "unverified",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "not_applicable",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "not_applicable",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "not_applicable",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "not_applicable",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "E02",
+      "name": "Ablation: Module only",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "not_applicable",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "unverified",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "not_applicable",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "not_applicable",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "not_applicable",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "E03",
+      "name": "Ablation: Security 4688 only",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "not_applicable",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "not_applicable",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "unverified",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "not_applicable",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "not_applicable",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "E04",
+      "name": "Ablation: Sysmon only",
+      "ground_truth": "positive",
+      "combined": "unverified",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "not_applicable",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "not_applicable",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "not_applicable",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "unverified",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "not_applicable",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    },
+    {
+      "experiment_id": "E05",
+      "name": "Ablation: Defender only",
+      "ground_truth": "positive",
+      "combined": "not_applicable",
+      "combined|cls": "excluded",
+      "sensor:ps_4104": "not_applicable",
+      "sensor:ps_4104|cls": "excluded",
+      "sensor:ps_4103": "not_applicable",
+      "sensor:ps_4103|cls": "excluded",
+      "sensor:sec_4688": "not_applicable",
+      "sensor:sec_4688|cls": "excluded",
+      "sensor:sysmon": "not_applicable",
+      "sensor:sysmon|cls": "excluded",
+      "sensor:defender": "unverified",
+      "sensor:defender|cls": "excluded",
+      "sensor:etw_amsi": "missing",
+      "sensor:etw_amsi|cls": "excluded",
+      "sensor:etw_kernel": "missing",
+      "sensor:etw_kernel|cls": "excluded"
+    }
+  ],
+  "detections": [
+    {
+      "detection_id": "AN-detection-25d695cb721f:D005",
+      "rule_id": "squ-amsi-007",
+      "rule_version": "1.0.0",
+      "name": "PowerShell Spawning the C# Compiler",
+      "tier": 2,
+      "severity": "low",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:A04",
+      "ts_utc": "2026-10-26T12:43:31.494680Z",
+      "sensors": [
+        "sec_4688"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sec:348134"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection: \\csc.exe",
+          "selection: \\powershell.exe"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D006",
+      "rule_id": "squ-amsi-007",
+      "rule_version": "1.0.0",
+      "name": "PowerShell Spawning the C# Compiler",
+      "tier": 2,
+      "severity": "low",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:A04",
+      "ts_utc": "2026-10-26T12:43:31.500816Z",
+      "sensors": [
+        "sysmon"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sysmon:60"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection: \\csc.exe",
+          "selection: \\powershell.exe"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D001",
+      "rule_id": "squ-amsi-001",
+      "rule_version": "2.0.0",
+      "name": "AMSI-Related API Names in PowerShell Script Content",
+      "tier": 1,
+      "severity": "medium",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:A04",
+      "ts_utc": "2026-10-26T12:43:31.606355Z",
+      "sensors": [
+        "ps_4103"
+      ],
+      "event_uids": [
+        "run_20261026_054313:psop:1053"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection_module: VirtualAlloc"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D007",
+      "rule_id": "squ-amsi-007",
+      "rule_version": "1.0.0",
+      "name": "PowerShell Spawning the C# Compiler",
+      "tier": 2,
+      "severity": "low",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.632470Z",
+      "sensors": [
+        "sec_4688"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sec:348136"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection: \\csc.exe",
+          "selection: \\powershell.exe"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D008",
+      "rule_id": "squ-amsi-007",
+      "rule_version": "1.0.0",
+      "name": "PowerShell Spawning the C# Compiler",
+      "tier": 2,
+      "severity": "low",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.637458Z",
+      "sensors": [
+        "sysmon"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sysmon:64"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection: \\csc.exe",
+          "selection: \\powershell.exe"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D009",
+      "rule_id": "squ-amsi-004",
+      "rule_version": "2.0.0",
+      "name": "Protection-Change Request Correlated With Compiler Process Chain",
+      "tier": 3,
+      "severity": "high",
+      "confidence_class": "high",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.637458Z",
+      "sensors": [
+        "ps_4103",
+        "sysmon"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sysmon:64",
+        "run_20261026_054313:psop:1054"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "host_pid": 11752,
+        "indicators": [
+          "squ_amsi_005: selection_module: DllImport; selection_module: VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,",
+          "squ_amsi_007: selection: \\csc.exe; selection: \\powershell.exe"
+        ],
+        "sequence": [
+          "create:csc.exe",
+          "module:Add-Type"
+        ],
+        "span_ms": 95.6,
+        "strategy": "standard",
+        "timespan_s": 30
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D010",
+      "rule_id": "squ-amsi-009",
+      "rule_version": "1.0.0",
+      "name": "Ordered Sequence - Compile, Convert Resources, Protection-Change Content Logged",
+      "tier": 4,
+      "severity": "high",
+      "confidence_class": "very_high",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.637458Z",
+      "sensors": [
+        "ps_4103",
+        "sysmon"
+      ],
+      "event_uids": [
+        "run_20261026_054313:sysmon:64",
+        "run_20261026_054313:sysmon:65",
+        "run_20261026_054313:psop:1054"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "host_pid": 11752,
+        "indicators": [
+          "squ_amsi_007: selection: \\csc.exe; selection: \\powershell.exe",
+          "squ_amsi_008: selection: \\cvtres.exe; selection: \\csc.exe",
+          "squ_amsi_005: selection_module: DllImport; selection_module: VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,"
+        ],
+        "sequence": [
+          "create:csc.exe",
+          "create:cvtres.exe",
+          "module:Add-Type"
+        ],
+        "span_ms": 95.6,
+        "strategy": "standard",
+        "timespan_s": 5
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D002",
+      "rule_id": "squ-amsi-001",
+      "rule_version": "2.0.0",
+      "name": "AMSI-Related API Names in PowerShell Script Content",
+      "tier": 1,
+      "severity": "medium",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.733040Z",
+      "sensors": [
+        "ps_4103"
+      ],
+      "event_uids": [
+        "run_20261026_054313:psop:1054"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection_module: VirtualProtect",
+          "selection_module: VirtualAlloc"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D004",
+      "rule_id": "squ-amsi-005",
+      "rule_version": "1.0.0",
+      "name": "Memory Protection Change to Executable Requested From PowerShell P/Invoke",
+      "tier": 2,
+      "severity": "high",
+      "confidence_class": "medium",
+      "execution_id": "run_20261026_054313:B02",
+      "ts_utc": "2026-10-26T12:43:31.733040Z",
+      "sensors": [
+        "ps_4103"
+      ],
+      "event_uids": [
+        "run_20261026_054313:psop:1054"
+      ],
+      "evidence_provenance": "observed",
+      "matched": {
+        "indicators": [
+          "selection_module: DllImport",
+          "selection_module: VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,"
+        ]
+      }
+    },
+    {
+      "detection_id": "AN-detection-25d695cb721f:D003",
+      "rule_id": "squ-amsi-001",
+      "rule_version": "2.0.0",
+      "name": "AMSI-Related API Names in PowerShell Script Content",
+      "tier": 1,
+      "severity": "medium",
+      "confidence_class": "low",
+      "execution_id": "run_20261026_054313:B03",
+      "ts_utc": "2026-10-26T12:43:31.744652Z",
+      "sensors": [
+        "ps_4104"
+      ],
+      "event_uids": [
+        "run_20261026_054313:syn:synthetic_8efac58f-bf66-420a-babc-cbd7c9141600"
+      ],
+      "evidence_provenance": "synthetic",
+      "matched": {
+        "indicators": [
+          "selection_scriptblock: AmsiScanBuffer"
+        ]
+      }
+    }
+  ],
+  "statistics": {
+    "metrics": {
+      "combined": {
+        "tp": 1,
+        "fp": 1,
+        "tn": 4,
+        "fn": 3,
+        "positives": 4,
+        "negatives": 5,
+        "n": 9,
+        "precision": {
+          "label": "precision",
+          "successes": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci_exact": [
+            0.0126,
+            0.9874
+          ],
+          "ci_wilson": [
+            0.0945,
+            0.9055
+          ],
+          "note": "n = 2: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "recall": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "specificity": {
+          "label": "specificity",
+          "successes": 4,
+          "n": 5,
+          "rate": 0.8,
+          "ci_exact": [
+            0.2836,
+            0.9949
+          ],
+          "ci_wilson": [
+            0.3755,
+            0.9638
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "false_positive_rate": {
+          "label": "false_positive_rate",
+          "successes": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci_exact": [
+            0.0051,
+            0.7164
+          ],
+          "ci_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "f1": 0.3333,
+        "accuracy": {
+          "label": "accuracy",
+          "successes": 5,
+          "n": 9,
+          "rate": 0.5556,
+          "ci_exact": [
+            0.212,
+            0.863
+          ],
+          "ci_wilson": [
+            0.2667,
+            0.8112
+          ],
+          "note": "n = 9: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "detection_coverage": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "class_balance": {
+          "positives": 4,
+          "negatives": 5,
+          "majority_class_accuracy": 0.5556
+        },
+        "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+        "executions": 23,
+        "evaluable": 9,
+        "excluded": {
+          "synthetic_only": 1,
+          "unverified": 12,
+          "not_applicable": 1
+        },
+        "excluded_total": 14,
+        "missed_detections": 3,
+        "confirmed_detections": 1,
+        "time_to_detect_ms": {
+          "n": 1,
+          "mean": 6.4,
+          "median": 6.4,
+          "min": 6.4,
+          "max": 6.4,
+          "sd": null
+        }
+      },
+      "tier1": {
+        "tp": 1,
+        "fp": 1,
+        "tn": 4,
+        "fn": 3,
+        "positives": 4,
+        "negatives": 5,
+        "n": 9,
+        "precision": {
+          "label": "precision",
+          "successes": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci_exact": [
+            0.0126,
+            0.9874
+          ],
+          "ci_wilson": [
+            0.0945,
+            0.9055
+          ],
+          "note": "n = 2: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "recall": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "specificity": {
+          "label": "specificity",
+          "successes": 4,
+          "n": 5,
+          "rate": 0.8,
+          "ci_exact": [
+            0.2836,
+            0.9949
+          ],
+          "ci_wilson": [
+            0.3755,
+            0.9638
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "false_positive_rate": {
+          "label": "false_positive_rate",
+          "successes": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci_exact": [
+            0.0051,
+            0.7164
+          ],
+          "ci_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "f1": 0.3333,
+        "accuracy": {
+          "label": "accuracy",
+          "successes": 5,
+          "n": 9,
+          "rate": 0.5556,
+          "ci_exact": [
+            0.212,
+            0.863
+          ],
+          "ci_wilson": [
+            0.2667,
+            0.8112
+          ],
+          "note": "n = 9: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "detection_coverage": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "class_balance": {
+          "positives": 4,
+          "negatives": 5,
+          "majority_class_accuracy": 0.5556
+        },
+        "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+        "executions": 23,
+        "evaluable": 9,
+        "excluded": {
+          "synthetic_only": 1,
+          "unverified": 8,
+          "missing": 2,
+          "not_applicable": 3
+        },
+        "excluded_total": 14,
+        "missed_detections": 3,
+        "confirmed_detections": 1,
+        "time_to_detect_ms": {
+          "n": 1,
+          "mean": 107.0,
+          "median": 107.0,
+          "min": 107.0,
+          "max": 107.0,
+          "sd": null
+        }
+      },
+      "tier2": {
+        "tp": 1,
+        "fp": 1,
+        "tn": 4,
+        "fn": 3,
+        "positives": 4,
+        "negatives": 5,
+        "n": 9,
+        "precision": {
+          "label": "precision",
+          "successes": 1,
+          "n": 2,
+          "rate": 0.5,
+          "ci_exact": [
+            0.0126,
+            0.9874
+          ],
+          "ci_wilson": [
+            0.0945,
+            0.9055
+          ],
+          "note": "n = 2: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "recall": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "specificity": {
+          "label": "specificity",
+          "successes": 4,
+          "n": 5,
+          "rate": 0.8,
+          "ci_exact": [
+            0.2836,
+            0.9949
+          ],
+          "ci_wilson": [
+            0.3755,
+            0.9638
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "false_positive_rate": {
+          "label": "false_positive_rate",
+          "successes": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci_exact": [
+            0.0051,
+            0.7164
+          ],
+          "ci_wilson": [
+            0.0362,
+            0.6245
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "f1": 0.3333,
+        "accuracy": {
+          "label": "accuracy",
+          "successes": 5,
+          "n": 9,
+          "rate": 0.5556,
+          "ci_exact": [
+            0.212,
+            0.863
+          ],
+          "ci_wilson": [
+            0.2667,
+            0.8112
+          ],
+          "note": "n = 9: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "detection_coverage": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "class_balance": {
+          "positives": 4,
+          "negatives": 5,
+          "majority_class_accuracy": 0.5556
+        },
+        "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+        "executions": 23,
+        "evaluable": 9,
+        "excluded": {
+          "synthetic_only": 1,
+          "unverified": 12,
+          "not_applicable": 1
+        },
+        "excluded_total": 14,
+        "missed_detections": 3,
+        "confirmed_detections": 1,
+        "time_to_detect_ms": {
+          "n": 1,
+          "mean": 6.4,
+          "median": 6.4,
+          "min": 6.4,
+          "max": 6.4,
+          "sd": null
+        }
+      },
+      "tier3": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 5,
+        "fn": 3,
+        "positives": 4,
+        "negatives": 5,
+        "n": 9,
+        "precision": {
+          "label": "precision",
+          "successes": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_exact": [
+            0.025,
+            1.0
+          ],
+          "ci_wilson": [
+            0.2065,
+            1.0
+          ],
+          "note": "n = 1: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "recall": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "specificity": {
+          "label": "specificity",
+          "successes": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci_exact": [
+            0.4782,
+            1.0
+          ],
+          "ci_wilson": [
+            0.5655,
+            1.0
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "false_positive_rate": {
+          "label": "false_positive_rate",
+          "successes": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci_exact": [
+            0.0,
+            0.5218
+          ],
+          "ci_wilson": [
+            0.0,
+            0.4345
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "f1": 0.4,
+        "accuracy": {
+          "label": "accuracy",
+          "successes": 6,
+          "n": 9,
+          "rate": 0.6667,
+          "ci_exact": [
+            0.2993,
+            0.9251
+          ],
+          "ci_wilson": [
+            0.3542,
+            0.8794
+          ],
+          "note": "n = 9: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "detection_coverage": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "class_balance": {
+          "positives": 4,
+          "negatives": 5,
+          "majority_class_accuracy": 0.5556
+        },
+        "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+        "executions": 23,
+        "evaluable": 9,
+        "excluded": {
+          "synthetic_only": 1,
+          "unverified": 8,
+          "missing": 2,
+          "not_applicable": 3
+        },
+        "excluded_total": 14,
+        "missed_detections": 3,
+        "confirmed_detections": 1,
+        "time_to_detect_ms": {
+          "n": 1,
+          "mean": 11.4,
+          "median": 11.4,
+          "min": 11.4,
+          "max": 11.4,
+          "sd": null
+        }
+      },
+      "tier4": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 5,
+        "fn": 3,
+        "positives": 4,
+        "negatives": 5,
+        "n": 9,
+        "precision": {
+          "label": "precision",
+          "successes": 1,
+          "n": 1,
+          "rate": 1.0,
+          "ci_exact": [
+            0.025,
+            1.0
+          ],
+          "ci_wilson": [
+            0.2065,
+            1.0
+          ],
+          "note": "n = 1: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "recall": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "specificity": {
+          "label": "specificity",
+          "successes": 5,
+          "n": 5,
+          "rate": 1.0,
+          "ci_exact": [
+            0.4782,
+            1.0
+          ],
+          "ci_wilson": [
+            0.5655,
+            1.0
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "false_positive_rate": {
+          "label": "false_positive_rate",
+          "successes": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci_exact": [
+            0.0,
+            0.5218
+          ],
+          "ci_wilson": [
+            0.0,
+            0.4345
+          ],
+          "note": "n = 5: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "f1": 0.4,
+        "accuracy": {
+          "label": "accuracy",
+          "successes": 6,
+          "n": 9,
+          "rate": 0.6667,
+          "ci_exact": [
+            0.2993,
+            0.9251
+          ],
+          "ci_wilson": [
+            0.3542,
+            0.8794
+          ],
+          "note": "n = 9: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "detection_coverage": {
+          "label": "recall",
+          "successes": 1,
+          "n": 4,
+          "rate": 0.25,
+          "ci_exact": [
+            0.0063,
+            0.8059
+          ],
+          "ci_wilson": [
+            0.0456,
+            0.6994
+          ],
+          "note": "n = 4: the interval is wide and the point estimate should not be quoted without it."
+        },
+        "class_balance": {
+          "positives": 4,
+          "negatives": 5,
+          "majority_class_accuracy": 0.5556
+        },
+        "accuracy_caveat": "Accuracy is reported last. A detector that never fires would score 0.5556 on this sample.",
+        "executions": 23,
+        "evaluable": 9,
+        "excluded": {
+          "synthetic_only": 1,
+          "unverified": 7,
+          "missing": 3,
+          "not_applicable": 3
+        },
+        "excluded_total": 14,
+        "missed_detections": 3,
+        "confirmed_detections": 1,
+        "time_to_detect_ms": {
+          "n": 1,
+          "mean": 11.4,
+          "median": 11.4,
+          "min": 11.4,
+          "max": 11.4,
+          "sd": null
+        }
+      }
+    },
+    "sensors": {
+      "ps_4104": {
+        "state": "not_detected",
+        "detected": 0,
+        "evaluable": 4,
+        "positives": 13,
+        "counts": {
+          "detected": 1,
+          "not_detected": 4,
+          "unverified": 4,
+          "missing": 0,
+          "not_applicable": 4
+        },
+        "false_positives": 0,
+        "synthetic_only": 1
+      },
+      "ps_4103": {
+        "state": "detected",
+        "detected": 1,
+        "evaluable": 4,
+        "positives": 13,
+        "counts": {
+          "detected": 1,
+          "not_detected": 4,
+          "unverified": 1,
+          "missing": 3,
+          "not_applicable": 4
+        },
+        "false_positives": 1,
+        "synthetic_only": 1
+      },
+      "sec_4688": {
+        "state": "detected",
+        "detected": 1,
+        "evaluable": 4,
+        "positives": 13,
+        "counts": {
+          "detected": 1,
+          "not_detected": 4,
+          "unverified": 1,
+          "missing": 3,
+          "not_applicable": 4
+        },
+        "false_positives": 1,
+        "synthetic_only": 1
+      },
+      "sysmon": {
+        "state": "detected",
+        "detected": 1,
+        "evaluable": 4,
+        "positives": 13,
+        "counts": {
+          "detected": 1,
+          "not_detected": 4,
+          "unverified": 1,
+          "missing": 3,
+          "not_applicable": 4
+        },
+        "false_positives": 1,
+        "synthetic_only": 1
+      },
+      "defender": {
+        "state": "unverified",
+        "detected": 0,
+        "evaluable": 0,
+        "positives": 13,
+        "counts": {
+          "detected": 0,
+          "not_detected": 0,
+          "unverified": 8,
+          "missing": 1,
+          "not_applicable": 4
+        },
+        "false_positives": 0,
+        "synthetic_only": 0
+      },
+      "etw_amsi": {
+        "state": "missing",
+        "detected": 0,
+        "evaluable": 0,
+        "positives": 13,
+        "counts": {
+          "detected": 0,
+          "not_detected": 0,
+          "unverified": 0,
+          "missing": 13,
+          "not_applicable": 0
+        },
+        "false_positives": 0,
+        "synthetic_only": 0
+      },
+      "etw_kernel": {
+        "state": "missing",
+        "detected": 0,
+        "evaluable": 0,
+        "positives": 13,
+        "counts": {
+          "detected": 0,
+          "not_detected": 0,
+          "unverified": 0,
+          "missing": 13,
+          "not_applicable": 0
+        },
+        "false_positives": 0,
+        "synthetic_only": 0
+      }
+    },
+    "ablation": {
+      "baseline_detections": 9,
+      "run_id": "run_20261026_054313",
+      "sensors": {
+        "ps_4103": {
+          "became_not_detected": 4,
+          "became_unevaluable": 12,
+          "combined_changes": 2,
+          "detections_lost": 5,
+          "detections_with": 9,
+          "detections_without": 4,
+          "evidence_contributed_to": 5,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "detected",
+              "scope": "tier1",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier1",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier3",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier4",
+              "to": "not_detected"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": [
+            "squ-amsi-001",
+            "squ-amsi-004",
+            "squ-amsi-005",
+            "squ-amsi-009"
+          ]
+        },
+        "ps_4104": {
+          "became_not_detected": 0,
+          "became_unevaluable": 24,
+          "combined_changes": 5,
+          "detections_lost": 0,
+          "detections_with": 9,
+          "detections_without": 9,
+          "evidence_contributed_to": 0,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C05",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D01",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:D03",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "unverified",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier1",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier3",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": []
+        },
+        "sec_4688": {
+          "became_not_detected": 0,
+          "became_unevaluable": 8,
+          "combined_changes": 2,
+          "detections_lost": 2,
+          "detections_with": 9,
+          "detections_without": 7,
+          "evidence_contributed_to": 2,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E03",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": []
+        },
+        "sysmon": {
+          "became_not_detected": 0,
+          "became_unevaluable": 32,
+          "combined_changes": 3,
+          "detections_lost": 4,
+          "detections_with": 9,
+          "detections_without": 5,
+          "evidence_contributed_to": 4,
+          "outcome_changes": [
+            {
+              "execution_id": "run_20261026_054313:A01",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A01",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A02",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A02",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A03",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A03",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A04",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A05",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:A05",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B01",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B01",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B02",
+              "from": "detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B03",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B03",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B04",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B04",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B05",
+              "from": "not_detected",
+              "scope": "tier3",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:B05",
+              "from": "not_detected",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C01",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:C04",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E01",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E02",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E04",
+              "from": "unverified",
+              "scope": "tier4",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "combined",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier2",
+              "to": "missing"
+            },
+            {
+              "execution_id": "run_20261026_054313:E05",
+              "from": "not_applicable",
+              "scope": "tier4",
+              "to": "missing"
+            }
+          ],
+          "rules_lost_entirely": [
+            "squ-amsi-004",
+            "squ-amsi-009"
+          ]
+        }
+      },
+      "strategy": "standard"
+    }
+  },
+  "limitations": [
+    "Sample: 9 of 23 execution(s) could be scored at the combined scope (4 positive, 5 negative); 14 excluded (synthetic_only: 1, unverified: 12, not_applicable: 1).",
+    "No AMSI bypass was executed. Experiments are harmless simulations of adjacent behaviour; results describe detection of those simulations only.",
+    "Rules were written with this dataset in view. There is no held-out data, so reported rates are in-sample and optimistic.",
+    "All lab runs were taken on one host in one session. They are repeated measures, not independent samples.",
+    "Microsoft Defender and ETW (AMSI, Kernel-Audit) were not exercised: Defender results are unverified and ETW was never collected.",
+    "Event messages were truncated to 2,000 characters by the collection harness."
+  ],
+  "interpretation": {
+    "text": "",
+    "author": "",
+    "updated_utc": null
+  },
+  "evidence": [
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/module_4103.json",
+      "kind": "raw_telemetry",
+      "sha256": "6d7e4ed621ec4b8ba06eba935e35ca964e8ac7c317fcdc84c9f6095bf442c383",
+      "size": 4370,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/powershell_classic.json",
+      "kind": "raw_telemetry",
+      "sha256": "d2d9d841fc558ec26a743c2074e57edcb65fa9f94749ecad44e46410b84c6917",
+      "size": 4231,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/powershell_operational.json",
+      "kind": "raw_telemetry",
+      "sha256": "7005075d8ec85504c71a7daa548f3ba1b21348f403d8f7f4add28ad19e0ee1f0",
+      "size": 6892,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/preflight.json",
+      "kind": "environment_manifest",
+      "sha256": "21777e7db6b0f0650ef8591ecf40c210d8f576fb62966ea327e50248d1c794c0",
+      "size": 3287,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/run_summary.json",
+      "kind": "run_summary",
+      "sha256": "308e858926c6b07789fe3ae2de0d375c7a8ca9e8800f56a99bed4f11822e5d60",
+      "size": 14059,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/scriptblock_4104.json",
+      "kind": "raw_telemetry",
+      "sha256": "a696c7768890d1687305e04e401085b12ef1ed7dc03868816783c400c732227b",
+      "size": 2638,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/security_4688.json",
+      "kind": "raw_telemetry",
+      "sha256": "e36e771eede79c3e74266a09ae852e6f562fd2d91fa12ca2634361f6e12bcd39",
+      "size": 11983,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/sigma_validation_report.json",
+      "kind": "legacy_analysis_output",
+      "sha256": "bb174090d2cd4593f8d7e7f233d46d2f5c4618d570cbd59ecdc1c525ce2c9ee7",
+      "size": 3898,
+      "provenance": "derived"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/synthetic_events.json",
+      "kind": "synthetic",
+      "sha256": "2cb280e3e32fa1fe3e3b4249a6f9eb5f637d6895716b7d95b8cceaefd2648f38",
+      "size": 357,
+      "provenance": "synthetic"
+    },
+    {
+      "rel_path": "results/amsi-research-output/run_20261026_054313/sysmon.json",
+      "kind": "raw_telemetry",
+      "sha256": "994b63b61689fd1e4f1f00c9d2df2296b6e0974db70960b1fc61e35f16a477dc",
+      "size": 11229,
+      "provenance": "observed"
+    },
+    {
+      "rel_path": "results/platform/evidence/run_20261026_054313/AN-detection-25d695cb721f.zip",
+      "kind": "evidence_package_zip",
+      "sha256": "3ef2b1bbb713928de9fd226eb666f7d49fcceec6cd916ca58d9895fe7a3ef518",
+      "size": 45920,
+      "provenance": "derived"
+    },
+    {
+      "rel_path": "results/platform/evidence/run_20261026_054313/AN-detection-25d695cb721f/manifest.json",
+      "kind": "evidence_manifest",
+      "sha256": "c3b0f2148b81cee8d4e6c09c40f833b4e8751a00faa9bc1b307449ce6957135b",
+      "size": 5180,
+      "provenance": "derived"
+    },
+    {
+      "rel_path": "results/platform/reports/run_20261026_054313/report_run_20261026_054313.csv",
+      "kind": "report_csv",
+      "sha256": "bab110477fe20eb3b7f06f69303c205a4852f8aea6b537e8556665c81a26e8ac",
+      "size": 3818,
+      "provenance": "derived"
+    },
+    {
+      "rel_path": "results/platform/reports/run_20261026_054313/report_run_20261026_054313.html",
+      "kind": "report_html",
+      "sha256": "79be720cd0e651582725898f9168b87f47cfb242710d4269335eae44644dae22",
+      "size": 32951,
+      "provenance": "derived"
+    },
+    {
+      "rel_path": "results/platform/reports/run_20261026_054313/report_run_20261026_054313.pdf",
+      "kind": "report_pdf",
+      "sha256": "4950876bbb337c32d857e19f8edbb291de73f3750da068713ffc711d145e4b9f",
+      "size": 15670,
+      "provenance": "derived"
+    }
+  ]
+}

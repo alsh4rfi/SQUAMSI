@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Live Monitoring — AMSI Research Platform{% endblock %}
+{% block page_title %}Live Monitoring{% endblock %}
+
+{% block content %}
+<div class="placeholder-page">
+    <div class="placeholder-icon">&#9673;</div>
+    <h2>Live Monitoring</h2>
+    <p>Real-time telemetry monitoring is available during active experiment runs. Connect to the lab environment and start an experiment to see live event streams.</p>
+</div>
+
+<div class="grid-2">
+    <div class="panel">
+        <div class="panel-header"><h3>Monitoring Capabilities</h3></div>
+        <div class="panel-body">
+            <table>
+                <tbody>
+                    <tr><td>PowerShell ScriptBlock Logging (4104)</td><td><span class="badge badge-ok">Supported</span></td></tr>
+                    <tr><td>PowerShell Module Logging (4103)</td><td><span class="badge badge-ok">Supported</span></td></tr>
+                    <tr><td>Process Creation (4688)</td><td><span class="badge badge-ok">Supported</span></td></tr>
+                    <tr><td>Sysmon Events</td><td><span class="badge badge-ok">Supported</span></td></tr>
+                    <tr><td>Defender Operational</td><td><span class="badge badge-ok">Supported</span></td></tr>
+                    <tr><td>ETW AMSI Scan Content</td><td><span class="badge badge-warn">Limited</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-header"><h3>Connection Status</h3></div>
+        <div class="panel-body">
+            <p class="text-muted">No active lab connection. Live monitoring requires the experiment runner to be active on the Windows lab environment.</p>
+            <div class="mt-2">
+                <span class="badge badge-neutral">Disconnected</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

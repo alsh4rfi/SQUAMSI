@@ -1,0 +1,86 @@
+# Telemetry Collector Configuration
+
+collection:
+  output_format: "jsonl"        # jsonl | csv | sqlite
+  output_dir: "data"
+  timestamp_format: "iso8601"   # All timestamps normalised to UTC ISO 8601
+  preserve_raw: true            # Keep original event XML alongside normalised records
+  hash_evidence: true           # SHA-256 hash for each evidence file
+  max_events_per_query: 10000
+
+event_logs:
+  channels:
+    - name: "Microsoft-Windows-PowerShell/Operational"
+      description: "PowerShell Script Block and Module logging"
+      event_ids:
+        - 4103   # Module logging
+        - 4104   # Script Block Logging
+      enabled: true
+
+    - name: "Microsoft-Windows-Windows Defender/Operational"
+      description: "Defender detections and operational events"
+      event_ids:
+        - 1006   # Malware or unwanted software detected (action failed)
+        - 1007   # Action taken against malware
+        - 1008   # Action to address malware failed
+        - 1116   # Detected malware or unwanted software
+        - 1117   # Took action to protect from malware
+        - 5001   # Real-time protection disabled
+        - 5007   # Configuration changed
+      enabled: true
+
+    - name: "Security"
+      description: "Windows Security audit log"
+      event_ids: []              # Collect all; filter in analysis
+      enabled: true
+
+    - name: "Microsoft-Windows-Sysmon/Operational"
+      description: "Sysmon process, network, and file events"
+      event_ids:
+        - 1     # Process creation
+        - 7     # Image loaded
+        - 8     # CreateRemoteThread
+        - 10    # ProcessAccess
+        - 11    # FileCreate
+        - 13    # RegistryEvent (value set)
+        - 22    # DNSEvent
+      enabled: true
+      requires: "sysmon"
+
+etw:
+  providers:
+    - name: "Microsoft-Antimalware-Scan-Interface"
+      guid: "{2A576B87-09A7-520E-C21A-4942F0271D67}"
+      keywords: "0xFFFFFFFFFFFFFFFF"
+      level: 5               # Verbose
+      description: "AMSI scan events including content, result, and app name"
+      enabled: true
+
+    - name: "Microsoft-Windows-PowerShell"
+      guid: "{A0C1853B-5C40-4B15-8766-3CF1C58F985A}"
+      keywords: "0x0000000000000001"
+      level: 5
+      description: "PowerShell engine events"
+      enabled: true
+
+    - name: "Microsoft-Windows-Kernel-Audit-API-Calls"
+      guid: "{E02A841C-75A3-4FA7-AFC8-AE09CF9B7F23}"
+      keywords: "0xFFFFFFFFFFFFFFFF"
+      level: 4               # Informational
+      description: "Kernel API audit (NtProtectVirtualMemory, NtSetContextThread)"
+      enabled: true
+
+  session:
+    name: "AMSIResearchTrace"
+    buffer_size_kb: 256
+    flush_interval_seconds: 5
+
+collection_intervals:
+  event_log_poll_seconds: 5
+  etw_flush_seconds: 5
+
+failure_handling:
+  on_channel_unavailable: "log_and_continue"
+  on_permission_denied: "log_and_abort_channel"
+  on_malformed_event: "log_and_skip"
+  record_collection_gaps: true

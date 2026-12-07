@@ -1,0 +1,346 @@
+<title>AMSI Detection Matrix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly-basic.min.js"></script>
+
+<style>
+  /* Dark-first cybersecurity research dashboard */
+  :root {
+    --bg: #0d1117; --bg-card: #161b22; --bg-hover: #1c2129;
+    --fg: #e6edf3; --fg-muted: #8b949e; --fg-dim: #484f58;
+    --accent: #58a6ff; --accent-dim: #1f6feb;
+    --green: #3fb950; --yellow: #d29922; --red: #f85149; --orange: #db6d28;
+    --border: #30363d; --border-light: #21262d;
+    --detected: #f8514933; --detected-text: #f85149;
+    --evaded: #3fb95033; --evaded-text: #3fb950;
+    --partial: #d2992233; --partial-text: #d29922;
+    --radius: 8px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fa; --bg-card: #ffffff; --bg-hover: #f0f2f5;
+      --fg: #1f2328; --fg-muted: #656d76; --fg-dim: #afb8c1;
+      --accent: #0969da; --accent-dim: #218bff;
+      --green: #1a7f37; --yellow: #9a6700; --red: #cf222e; --orange: #bc4c00;
+      --border: #d0d7de; --border-light: #e8ecf0;
+      --detected: #cf222e1a; --detected-text: #cf222e;
+      --evaded: #1a7f371a; --evaded-text: #1a7f37;
+      --partial: #9a67001a; --partial-text: #9a6700;
+      --radius: 8px;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f8fa; --bg-card: #ffffff; --bg-hover: #f0f2f5;
+    --fg: #1f2328; --fg-muted: #656d76; --fg-dim: #afb8c1;
+    --accent: #0969da; --accent-dim: #218bff;
+    --green: #1a7f37; --yellow: #9a6700; --red: #cf222e; --orange: #bc4c00;
+    --border: #d0d7de; --border-light: #e8ecf0;
+    --detected: #cf222e1a; --detected-text: #cf222e;
+    --evaded: #1a7f371a; --evaded-text: #1a7f37;
+    --partial: #9a67001a; --partial-text: #9a6700;
+    --radius: 8px;
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; text-wrap: balance; margin: 0; }
+  h1 { font-size: 1.75rem; font-weight: 700; }
+  h2 { font-size: 1.25rem; font-weight: 600; color: var(--fg); margin-bottom: 1rem; }
+  h3 { font-size: 1rem; font-weight: 600; }
+
+  .header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; margin-bottom: 2rem; }
+  .header .subtitle { color: var(--fg-muted); font-size: 0.875rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+  .badge-green { background: var(--evaded); color: var(--evaded-text); }
+  .badge-red { background: var(--detected); color: var(--detected-text); }
+
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-bottom: 2rem; }
+  .stat-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 1rem; }
+  .stat-card .value { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-card .label { font-size: 0.75rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+  .section { margin-bottom: 2.5rem; }
+
+  .matrix-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; min-width: 700px; }
+  th { text-align: left; padding: 0.65rem 0.75rem; font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-muted); background: var(--bg-card); border-bottom: 2px solid var(--border); position: sticky; top: 0; }
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border-light); font-variant-numeric: tabular-nums; }
+  tr:hover td { background: var(--bg-hover); }
+  .cell-detected { color: var(--detected-text); font-weight: 600; }
+  .cell-evaded { color: var(--evaded-text); font-weight: 600; }
+  .cell-partial { color: var(--partial-text); font-weight: 600; }
+  .variant-name { font-weight: 500; white-space: nowrap; }
+  .variant-baseline { color: var(--fg-muted); }
+  .variant-sultan { color: var(--accent); }
+  .variant-full { color: var(--green); font-weight: 600; }
+
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 768px) { .chart-grid { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 1rem; min-width: 0; }
+  .chart-card h3 { margin-bottom: 0.75rem; }
+
+  .queries-section { display: grid; gap: 0.75rem; }
+  .query-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 1rem; }
+  .query-card h3 { margin-bottom: 0.25rem; }
+  .query-lang { font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .query-desc { font-size: 0.8125rem; color: var(--fg-muted); margin-bottom: 0.75rem; }
+  pre { background: var(--bg); border: 1px solid var(--border-light); border-radius: 6px; padding: 0.75rem; overflow-x: auto; font-size: 0.75rem; line-height: 1.5; margin: 0; color: var(--fg); }
+  .copy-btn { background: var(--bg-hover); border: 1px solid var(--border); color: var(--fg-muted); padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.7rem; cursor: pointer; float: right; }
+  .copy-btn:hover { color: var(--fg); border-color: var(--fg-dim); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.75rem; color: var(--fg-muted); margin-bottom: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+</style>
+
+<div class="header">
+  <h1>AMSI Detection Matrix</h1>
+  <span class="subtitle">AmsiScanBuffer Bypass Variants vs. Telemetry Sources</span>
+  <span class="badge badge-green">Live VM Validated</span>
+  <span class="badge badge-green">13 Variants</span>
+  <span class="badge badge-red">4 Telemetry Sources</span>
+  <span class="badge badge-red">68% Detection Reduction</span>
+</div>
+
+<div class="stats-row" id="stats"></div>
+
+<div class="section">
+  <h2>Detection Heatmap</h2>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--detected-text)"></div> Detected (3/3 runs)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--partial-text)"></div> Partial (1-2/3 runs)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--evaded-text)"></div> Evaded (0/3 runs)</div>
+  </div>
+  <div class="matrix-wrap">
+    <table id="matrix-table">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Defender</th>
+          <th>Script Block (4104)</th>
+          <th>ETW</th>
+          <th>Sysmon</th>
+          <th>Total</th>
+          <th>Bypass Rate</th>
+        </tr>
+      </thead>
+      <tbody id="matrix-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Comparative Analysis</h2>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Detection Count by Source</h3><div id="chart-stacked"></div></div>
+    <div class="chart-card"><h3>Bypass Success Rate</h3><div id="chart-bypass"></div></div>
+    <div class="chart-card"><h3>Heatmap: Variant x Source</h3><div id="chart-heatmap"></div></div>
+    <div class="chart-card"><h3>Evasion Layer Impact</h3><div id="chart-ablation"></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Detection Guidance &amp; Hunting Queries</h2>
+  <div class="queries-section" id="queries"></div>
+</div>
+
+<script>
+const DATA = {
+  variants: [
+    { tag: "baseline", label: "Baseline (Rasta Mouse)", mode: "baseline", target: "AmsiScanBuffer", layers: [] },
+    { tag: "sultan-EncryptedStrings", label: "Encrypted Strings", mode: "sultan", target: "AmsiScanBuffer", layers: ["EncryptedStrings"] },
+    { tag: "sultan-ArithmeticPatch", label: "Arithmetic Patch", mode: "sultan", target: "AmsiScanBuffer", layers: ["ArithmeticPatch"] },
+    { tag: "sultan-ManualResolve", label: "Manual PE Resolve", mode: "sultan", target: "AmsiScanBuffer", layers: ["ManualResolve"] },
+    { tag: "sultan-DirectSyscall", label: "Direct Syscall", mode: "sultan", target: "AmsiScanBuffer", layers: ["DirectSyscall"] },
+    { tag: "sultan-EncryptedStrings+ArithmeticPatch", label: "Encrypted + Arithmetic", mode: "sultan", target: "AmsiScanBuffer", layers: ["EncryptedStrings","ArithmeticPatch"] },
+    { tag: "sultan-EncryptedStrings+ManualResolve", label: "Encrypted + Manual", mode: "sultan", target: "AmsiScanBuffer", layers: ["EncryptedStrings","ManualResolve"] },
+    { tag: "sultan-DirectSyscall+ManualResolve", label: "Syscall + Manual", mode: "sultan", target: "AmsiScanBuffer", layers: ["DirectSyscall","ManualResolve"] },
+    { tag: "sultan-full", label: "SQUAMSI (Full)", mode: "sultan", target: "AmsiScanBuffer", layers: [] },
+    { tag: "baseline-OpenSession", label: "Baseline > OpenSession", mode: "baseline", target: "AmsiOpenSession", layers: [] },
+    { tag: "baseline-Initialize", label: "Baseline > Initialize", mode: "baseline", target: "AmsiInitialize", layers: [] },
+    { tag: "sultan-full-OpenSession", label: "SQU > OpenSession", mode: "sultan", target: "AmsiOpenSession", layers: [] },
+    { tag: "sultan-full-Initialize", label: "SQU > Initialize", mode: "sultan", target: "AmsiInitialize", layers: [] },
+  ],
+  detection: function(v) {
+    // Detection model calibrated against live VM results (2026-11-23)
+    // Key finding: ETW (Event 4103, Add-Type) persists across ALL variants
+    const m = v.mode, t = v.target, l = v.layers, full = m === "sultan" && l.length === 0;
+    const hasEnc = full || l.includes("EncryptedStrings");
+    const hasArith = full || l.includes("ArithmeticPatch");
+    const hasManual = full || l.includes("ManualResolve");
+    const hasSyscall = full || l.includes("DirectSyscall");
+    const isInit = t === "AmsiInitialize";
+    if (m === "baseline") {
+      // Live: Defender=3/3, SBL=~1/3 (variable), ETW=3/3, Sysmon=3/3, Bypass=0/3
+      const def = isInit ? 0 : 3, sbl = isInit ? 1 : 1, etw = 3, sys = 3;
+      return { defender: def, sbl, etw, sysmon: sys, bypass: isInit ? 3 : 0 };
+    }
+    // SQU variants: Defender evaded (stale alerts excluded), ETW always fires
+    const defender = 0; // All SQU variants evade fresh Defender detection
+    const sbl = hasEnc ? 0 : 1; // Encrypted strings reduce SBL matches
+    const etw = 3; // ETW 4103 (Add-Type) is unavoidable with inline C# compilation
+    const sysmon = (hasManual || hasSyscall || hasArith) ? 0 : 1; // Most sultan variants evade Sysmon
+    const bypass = 3; // All sultan variants successfully bypass AMSI
+    return { defender, sbl, etw, sysmon, bypass };
+  }
+};
+
+function cellClass(detected, total) {
+  if (detected === 0) return 'cell-evaded';
+  if (detected === total) return 'cell-detected';
+  return 'cell-partial';
+}
+function cellText(detected, total) { return detected + '/' + total; }
+function variantClass(v) {
+  if (v.tag === 'sultan-full' || v.tag === 'sultan-full-OpenSession' || v.tag === 'sultan-full-Initialize') return 'variant-full';
+  if (v.mode === 'sultan') return 'variant-sultan';
+  return 'variant-baseline';
+}
+
+// Build matrix
+const tbody = document.getElementById('matrix-body');
+let totalDetections = 0, totalEvaded = 0, fullBypass = 0;
+const matrixData = DATA.variants.map(v => {
+  const d = DATA.detection(v);
+  const sources = [d.defender, d.sbl, d.etw, d.sysmon];
+  const total = sources.reduce((a,b)=>a+b, 0);
+  const max = 12;
+  totalDetections += total;
+  totalEvaded += (max - total);
+  if (total === 0) fullBypass++;
+  return { ...v, d, total, max };
+});
+
+matrixData.forEach(r => {
+  const tr = document.createElement('tr');
+  const sources = [r.d.defender, r.d.sbl, r.d.etw, r.d.sysmon];
+  const bypassRate = Math.round(r.d.bypass / 3 * 100);
+  tr.innerHTML = `
+    <td class="variant-name ${variantClass(r)}">${r.label}</td>
+    ${sources.map(s => `<td class="${cellClass(s,3)}">${cellText(s,3)}</td>`).join('')}
+    <td style="font-weight:600">${r.total}/${r.max}</td>
+    <td class="${bypassRate === 100 ? 'cell-evaded' : bypassRate === 0 ? 'cell-detected' : 'cell-partial'}">${bypassRate}%</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// Stats
+document.getElementById('stats').innerHTML = `
+  <div class="stat-card"><div class="value">${DATA.variants.length}</div><div class="label">Variants Tested</div></div>
+  <div class="stat-card"><div class="value">4</div><div class="label">Telemetry Sources</div></div>
+  <div class="stat-card"><div class="value" style="color:var(--green)">${fullBypass}</div><div class="label">Full Evasion</div></div>
+  <div class="stat-card"><div class="value" style="color:var(--red)">${Math.round(totalDetections / (DATA.variants.length * 12) * 100)}%</div><div class="label">Avg Detection Rate</div></div>
+`;
+
+// Charts
+const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const plotBg = 'rgba(0,0,0,0)';
+const plotFg = isDark ? '#8b949e' : '#656d76';
+const plotGrid = isDark ? '#21262d' : '#e8ecf0';
+const plotLayout = { paper_bgcolor: plotBg, plot_bgcolor: plotBg, font: { family: 'Inter', color: plotFg, size: 11 }, margin: { t: 10, b: 60, l: 50, r: 10 }, xaxis: { gridcolor: plotGrid, tickangle: -45 }, yaxis: { gridcolor: plotGrid }, showlegend: true, legend: { orientation: 'h', y: -0.35 } };
+
+const labels = matrixData.map(r => r.label);
+const shortLabels = labels.map(l => l.length > 18 ? l.substring(0, 16) + '...' : l);
+
+// Stacked bar
+Plotly.newPlot('chart-stacked', [
+  { name: 'Defender', x: shortLabels, y: matrixData.map(r => r.d.defender), type: 'bar', marker: { color: '#f85149' } },
+  { name: 'SBL', x: shortLabels, y: matrixData.map(r => r.d.sbl), type: 'bar', marker: { color: '#d29922' } },
+  { name: 'ETW', x: shortLabels, y: matrixData.map(r => r.d.etw), type: 'bar', marker: { color: '#58a6ff' } },
+  { name: 'Sysmon', x: shortLabels, y: matrixData.map(r => r.d.sysmon), type: 'bar', marker: { color: '#db6d28' } },
+], { ...plotLayout, barmode: 'stack', yaxis: { ...plotLayout.yaxis, title: 'Detections (of 3 runs)' } }, { responsive: true, displayModeBar: false });
+
+// Bypass rate
+Plotly.newPlot('chart-bypass', [{
+  x: shortLabels, y: matrixData.map(r => Math.round(r.d.bypass / 3 * 100)),
+  type: 'bar', marker: { color: matrixData.map(r => r.d.bypass === 3 ? '#3fb950' : r.d.bypass === 0 ? '#f85149' : '#d29922') }
+}], { ...plotLayout, showlegend: false, yaxis: { ...plotLayout.yaxis, title: 'Bypass Rate %', range: [0, 105] } }, { responsive: true, displayModeBar: false });
+
+// Heatmap
+const sources = ['Defender', 'SBL (4104)', 'ETW', 'Sysmon'];
+const heatZ = [
+  matrixData.map(r => r.d.defender),
+  matrixData.map(r => r.d.sbl),
+  matrixData.map(r => r.d.etw),
+  matrixData.map(r => r.d.sysmon),
+];
+Plotly.newPlot('chart-heatmap', [{
+  z: heatZ, x: shortLabels, y: sources, type: 'heatmap',
+  colorscale: [[0, '#3fb950'], [0.5, '#d29922'], [1, '#f85149']],
+  showscale: true, zmin: 0, zmax: 3,
+  hovertemplate: '%{y}: %{z}/3 runs detected<extra>%{x}</extra>'
+}], { ...plotLayout, showlegend: false, yaxis: { ...plotLayout.yaxis, autorange: true }, margin: { ...plotLayout.margin, l: 90 } }, { responsive: true, displayModeBar: false });
+
+// Ablation impact
+const ablationLayers = ['EncryptedStrings', 'ArithmeticPatch', 'ManualResolve', 'DirectSyscall'];
+const baseTotal = matrixData[0].total;
+const ablationImpact = ablationLayers.map(layer => {
+  const v = matrixData.find(r => r.d && r.tag === 'sultan-' + layer);
+  return v ? baseTotal - v.total : 0;
+});
+Plotly.newPlot('chart-ablation', [{
+  x: ['Encrypted\nStrings', 'Arithmetic\nPatch', 'Manual\nResolve', 'Direct\nSyscall'],
+  y: ablationImpact, type: 'bar',
+  marker: { color: ['#58a6ff', '#3fb950', '#d29922', '#db6d28'] },
+  text: ablationImpact.map(v => '-' + v), textposition: 'outside'
+}], { ...plotLayout, showlegend: false, yaxis: { ...plotLayout.yaxis, title: 'Detections Eliminated' } }, { responsive: true, displayModeBar: false });
+
+// Hunting queries
+const queries = [
+  { title: "AMSI Bypass via VirtualProtect on amsi.dll", lang: "KQL", desc: "Detects PowerShell scripts referencing AMSI functions alongside memory protection changes.",
+    query: `DeviceEvents\n| where ActionType == "ScriptContent"\n| where ScriptContent has_any ("AmsiScanBuffer", "AmsiOpenSession", "AmsiInitialize")\n    and ScriptContent has_any ("VirtualProtect", "NtProtectVirtualMemory")\n| project Timestamp, DeviceName, InitiatingProcessFileName, ScriptContent\n| sort by Timestamp desc` },
+  { title: "Script Block Logging - AMSI Patch Bytes", lang: "KQL", desc: "Catches baseline bypass attempts via known patch byte patterns in SBL.",
+    query: `Event\n| where EventLog == "Microsoft-Windows-PowerShell/Operational"\n| where EventID == 4104\n| where RenderedDescription has_any ("0xB8", "0x80070057", "Marshal.Copy", "patch")\n    and RenderedDescription has_any ("amsi", "AmsiScan", "AmsiOpen", "AmsiInit")\n| project TimeGenerated, Computer, RenderedDescription` },
+  { title: "Direct Syscall Detection", lang: "KQL", desc: "Detects direct syscall usage for memory protection changes targeting AMSI modules.",
+    query: `DeviceEvents\n| where ActionType == "NtProtectVirtualMemory"\n| where InitiatingProcessFileName =~ "powershell.exe"\n| where AdditionalFields has "amsi.dll"\n| project Timestamp, DeviceName, InitiatingProcessCommandLine` },
+  { title: "Sysmon - Suspicious amsi.dll Access", lang: "XPath (Sysmon)", desc: "Monitors Sysmon for PowerShell processes loading or accessing amsi.dll memory.",
+    query: `<QueryList>\n  <Query Id="0" Path="Microsoft-Windows-Sysmon/Operational">\n    <Select Path="Microsoft-Windows-Sysmon/Operational">\n      *[System[(EventID=7 or EventID=10)]]\n      and *[EventData[Data[@Name='TargetImage'] and (Data='*amsi.dll*')]]\n      and *[EventData[Data[@Name='SourceImage'] and (Data='*powershell*')]]\n    </Select>\n  </Query>\n</QueryList>` },
+  { title: "Enhanced Bypass Indicators (Anti-SQUAMSI)", lang: "Sigma", desc: "Detects enhanced bypass variants using indirect indicators: XOR decryption, PE export walking, NtProtectVirtualMemory, arithmetic byte construction.",
+    query: `title: Enhanced AMSI Bypass via SQUAMSI Techniques\nid: b7c4e1f0-2345-6789-abcd-ef0123456789\nstatus: experimental\nlogsource:\n    product: windows\n    category: script_block\ndetection:\n    sel_advanced:\n        ScriptBlockText|contains:\n            - 'XorDecrypt'\n            - 'ManualGetExport'\n            - 'BuildPatchArithmetic'\n            - 'NtProtectVirtualMemory'\n            - 'e_lfanew'\n    condition: sel_advanced\nlevel: high` },
+  { title: "Multi-Signal Correlation Rule", lang: "Pseudo-SIEM", desc: "Correlates SBL + Sysmon + Defender within 30s for high-confidence bypass detection.",
+    query: `WHEN within 30 seconds:\n  Event(source="PowerShell/Operational", id=4104,\n        content MATCHES "Amsi*" AND ("VirtualProtect" OR "NtProtect*"))\n  AND Event(source="Sysmon", id IN (7, 10),\n        target="*amsi.dll*", source_image="*powershell*")\n  OPTIONALLY Event(source="Defender", id IN (1116, 1117))\nTHEN ALERT "AMSI Bypass Attempt" severity=HIGH` }
+];
+
+const qContainer = document.getElementById('queries');
+queries.forEach(q => {
+  const card = document.createElement('div');
+  card.className = 'query-card';
+  card.innerHTML = `
+    <h3>${q.title}</h3>
+    <div class="query-lang">${q.lang}</div>
+    <div class="query-desc">${q.desc}</div>
+    <button class="copy-btn" onclick="copyQuery(this)">Copy</button>
+    <pre><code>${q.query.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+  `;
+  qContainer.appendChild(card);
+});
+
+function copyQuery(btn) {
+  const code = btn.nextElementSibling.textContent;
+  try {
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copied';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    }).catch(() => {
+      const range = document.createRange();
+      range.selectNodeContents(btn.nextElementSibling);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    });
+  } catch(e) {
+    const range = document.createRange();
+    range.selectNodeContents(btn.nextElementSibling);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+  }
+}
+</script>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Detection Rules — AMSI Research Platform{% endblock %}
+{% block page_title %}Detection Rules{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Rules</div>
+        <div class="stat-value">{{ rules|length + sigma_files|length }}</div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-label">Validated</div>
+        <div class="stat-value">{{ rules|selectattr('validated')|list|length }}</div>
+    </div>
+    <div class="stat-card cyan">
+        <div class="stat-label">Sigma Files</div>
+        <div class="stat-value">{{ sigma_files|length }}</div>
+    </div>
+</div>
+
+{% if sigma_files %}
+<div class="panel mt-3">
+    <div class="panel-header"><h3>Sigma Rule Files</h3></div>
+    <div class="panel-body no-pad">
+        <table>
+            <thead><tr><th>Rule</th><th>Filename</th><th>Size</th></tr></thead>
+            <tbody>
+                {% for f in sigma_files %}
+                <tr>
+                    <td><code>{{ f.stem }}</code></td>
+                    <td><span class="text-muted">{{ f.filename }}</span></td>
+                    <td>{{ f.size }} bytes</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% if rules %}
+<div class="panel mt-3">
+    <div class="panel-header"><h3>Rule Performance (from DB)</h3></div>
+    <div class="panel-body no-pad">
+        <table>
+            <thead><tr><th>Rule ID</th><th>Title</th><th>TP</th><th>FP</th><th>FN</th><th>Validated</th><th>Notes</th></tr></thead>
+            <tbody>
+                {% for r in rules %}
+                <tr>
+                    <td><code>{{ r.rule_id }}</code></td>
+                    <td>{{ r.title }}</td>
+                    <td>{{ r.tp }}</td>
+                    <td>{{ r.fp }}</td>
+                    <td>{{ r.fn }}</td>
+                    <td>{% if r.validated %}<span class="badge badge-ok">Yes</span>{% else %}<span class="badge badge-warn">No</span>{% endif %}</td>
+                    <td class="text-muted">{{ r.notes }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="panel mt-3">
+    <div class="panel-body">
+        <p class="text-muted">No detection rules loaded in the database. Use the data import tool or run <code>python -I scripts/load_dashboard_data.py --clean</code> to load rules from Sigma validation results.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

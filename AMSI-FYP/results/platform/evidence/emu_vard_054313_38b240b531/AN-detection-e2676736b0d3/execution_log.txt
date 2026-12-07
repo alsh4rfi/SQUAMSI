@@ -1,0 +1,9 @@
+run emu_vard_054313_38b240b531 (variant_emulation)
+ingested 2026-11-23T06:30:55.035Z
+analysis AN-detection-e2676736b0d3 created 2026-11-23T06:30:55.102Z
+
+Data-quality notes recorded at ingestion:
+  - process-sensor events shifted by +45 s
+  - host process label 'powershell.exe' replaced by 'research-host.exe' on derived process events
+  - 1 labelled synthetic record added to B01 (detections resting on it are reported separately)
+  - Emulated run: derived from recorded telemetry. Not a lab measurement.

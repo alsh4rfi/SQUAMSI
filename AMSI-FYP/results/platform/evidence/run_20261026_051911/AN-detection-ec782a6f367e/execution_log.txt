@@ -1,0 +1,8 @@
+run run_20261026_051911 (lab_collection)
+ingested 2026-11-23T06:30:54.733Z
+analysis AN-detection-ec782a6f367e created 2026-11-23T06:30:54.787Z
+
+Data-quality notes recorded at ingestion:
+  - Preflight utc_offset is -08:00 but execution timestamps carry ['-07:00']; the offset embedded in each timestamp is used.
+  - 4 duplicate record(s): powershell_operational.json repeats records already in the 4103/4104 files.
+  - 1 event message(s) reached the harness's 2,000-character export limit and may be cut.

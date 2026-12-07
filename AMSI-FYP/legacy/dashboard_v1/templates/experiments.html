@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Experiments — AMSI Research Platform{% endblock %}
+{% block page_title %}Experiments{% endblock %}
+{% block breadcrumb %}Research / Experiments{% endblock %}
+
+{% block content %}
+<div class="card mb-24">
+    <div class="card-header"><h2>All Experiment Runs</h2></div>
+    <div class="card-body">
+        {% if experiments %}
+        <table class="data-table">
+            <thead><tr><th>Run ID</th><th>Started</th><th>Finished</th><th>Status</th><th>Tests</th><th>Events</th><th>Notes</th></tr></thead>
+            <tbody>
+            {% for exp in experiments %}
+            <tr>
+                <td><a href="{{ url_for('experiment_detail', run_id=exp.run_id) }}">{{ exp.run_id }}</a></td>
+                <td>{{ exp.started_utc }}</td>
+                <td>{{ exp.finished_utc }}</td>
+                <td><span class="badge {% if exp.status == 'completed' %}badge-success{% elif exp.status == 'partial' %}badge-warning{% else %}badge-muted{% endif %}">{{ exp.status }}</span></td>
+                <td>{{ exp.test_count }}</td>
+                <td>{{ exp.events_collected }}</td>
+                <td style="color:var(--text-secondary)">{{ exp.notes }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No experiments found. Run the experiment pipeline to generate data.</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

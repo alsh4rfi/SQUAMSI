@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMSI Detection Lab</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a1f2e;
+            --bg-card-hover: #1f2537;
+            --border: #2a3041;
+            --border-glow: #3b82f6;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-amber: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --detected: #ef4444;
+            --undetected: #10b981;
+            --partial: #f59e0b;
+            --glow-blue: 0 0 20px rgba(59, 130, 246, 0.15);
+            --glow-green: 0 0 20px rgba(16, 185, 129, 0.15);
+            --glow-red: 0 0 20px rgba(239, 68, 68, 0.15);
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, #0f1724 0%, var(--bg-primary) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            font-family: var(--font-mono);
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .data-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-sample {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.75rem 2rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--accent-blue);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Main content */
+        .main { padding: 1.5rem 2rem; max-width: 1600px; margin: 0 auto; }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover { border-color: rgba(59, 130, 246, 0.3); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* Heatmap */
+        .heatmap-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+
+        .heatmap-table th {
+            padding: 0.75rem 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-align: center;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .heatmap-table th:first-child {
+            text-align: left;
+            min-width: 220px;
+        }
+
+        .heatmap-table td {
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .heatmap-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-primary);
+            background: transparent !important;
+        }
+
+        .cell-detected {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--detected);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .cell-detected:hover {
+            background: rgba(239, 68, 68, 0.3);
+            box-shadow: var(--glow-red);
+        }
+
+        .cell-undetected {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--undetected);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .cell-undetected:hover {
+            background: rgba(16, 185, 129, 0.25);
+            box-shadow: var(--glow-green);
+        }
+
+        .cell-partial {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--partial);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .cell-bypass-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+        }
+
+        .cell-bypass-fail {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 0;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 3px solid var(--bg-card);
+            flex-shrink: 0;
+            margin-top: 4px;
+            position: relative;
+            z-index: 1;
+            margin-left: 19px;
+        }
+
+        .timeline-dot.active {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+        }
+
+        .timeline-step-name {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .timeline-step-detail {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .timeline-detections {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .detection-tag {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        .tag-detected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--detected);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .tag-clean {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--undetected);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Timeline controls */
+        .timeline-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .timeline-controls select, .timeline-controls button {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .timeline-controls button {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border-color: rgba(59, 130, 246, 0.3);
+            font-weight: 500;
+        }
+
+        .timeline-controls button:hover {
+            background: rgba(59, 130, 246, 0.25);
+        }
+
+        /* Guidance */
+        .query-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .query-header {
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .query-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .query-lang {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--accent-purple);
+            background: rgba(139, 92, 246, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .query-body {
+            padding: 1rem;
+        }
+
+        .query-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .query-code {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #e6edf3;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.65rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Export buttons */
+        .export-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .export-btn:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Chart containers */
+        .chart-container { width: 100%; min-height: 400px; }
+
+        /* Correlation rules */
+        .correlation-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .correlation-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .correlation-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .signal-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .signal-list li {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            padding: 0.2rem 0;
+        }
+
+        .signal-list li::before {
+            content: "\25B8 ";
+            color: var(--accent-cyan);
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+        }
+
+        .meta-row span {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            display: none;
+            position: fixed;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            max-width: 350px;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .tooltip.show { display: block; }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .loading::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Grid layouts */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+            .nav { padding: 0.75rem 1rem; }
+            .main { padding: 1rem; }
+        }
+
+        /* Plotly overrides */
+        .js-plotly-plot .plotly .modebar { right: 10px !important; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">S</div>
+            <div>
+                <h1>AMSI Detection Lab</h1>
+                <div class="header-subtitle">Sultan Qaboos University &middot; COMP5900 Final Year Project</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <span id="dataBadge" class="data-badge badge-sample">SAMPLE DATA</span>
+            <span id="resultCount" class="data-badge" style="background:rgba(59,130,246,0.1);color:var(--accent-blue);border:1px solid rgba(59,130,246,0.3);">0 results</span>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <button class="nav-btn active" onclick="showPanel('matrix')">Detection Matrix</button>
+        <button class="nav-btn" onclick="showPanel('timeline')">Execution Timeline</button>
+        <button class="nav-btn" onclick="showPanel('comparison')">Comparison Charts</button>
+        <button class="nav-btn" onclick="showPanel('guidance')">Detection Guidance</button>
+        <button class="nav-btn" onclick="showPanel('export')">Export &amp; Reports</button>
+    </nav>
+
+    <main class="main">
+        <!-- Panel 1: Detection Matrix Heatmap -->
+        <div id="panel-matrix" class="panel active">
+            <div class="stats-row" id="statsRow"></div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Detection Matrix Heatmap</div>
+                        <div class="card-subtitle">Variants &times; Telemetry Sources &mdash; click any cell for details</div>
+                    </div>
+                </div>
+                <div id="heatmapContainer" class="loading">Loading detection matrix</div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Execution Timeline -->
+        <div id="panel-timeline" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Execution Timeline</div>
+                        <div class="card-subtitle">Step-by-step bypass execution with telemetry annotations</div>
+                    </div>
+                </div>
+                <div class="timeline-controls">
+                    <select id="timelineVariant" onchange="loadTimeline()">
+                        <option value="">Select a variant...</option>
+                    </select>
+                    <button onclick="animateTimeline()">Replay Animation</button>
+                </div>
+                <div id="timelineContainer">
+                    <p style="color:var(--text-muted);font-size:0.85rem;">Select a variant above to view its execution timeline.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Comparison Charts -->
+        <div id="panel-comparison" class="panel">
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Total Detections by Variant</div>
+                            <div class="card-subtitle">Stacked by telemetry source</div>
+                        </div>
+                    </div>
+                    <div id="chartDetections" class="chart-container"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Bypass Success Rate</div>
+                            <div class="card-subtitle">Percentage of runs where AMSI was neutralized</div>
+                        </div>
+                    </div>
+                    <div id="chartBypass" class="chart-container"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Detection Source Breakdown</div>
+                        <div class="card-subtitle">Heatmap view of detection rates across all telemetry layers</div>
+                    </div>
+                </div>
+                <div id="chartHeatmapPlotly" class="chart-container"></div>
+            </div>
+        </div>
+
+        <!-- Panel 4: Detection Guidance -->
+        <div id="panel-guidance" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Hunting Queries &amp; Detection Rules</div>
+                        <div class="card-subtitle">Ready-to-deploy detection content for security teams</div>
+                    </div>
+                </div>
+                <div id="guidanceQueries" class="loading">Loading detection guidance</div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">SIEM Correlation Rules</div>
+                        <div class="card-subtitle">Multi-signal detection strategies</div>
+                    </div>
+                </div>
+                <div id="guidanceCorrelation"></div>
+            </div>
+        </div>
+
+        <!-- Panel 5: Export -->
+        <div id="panel-export" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Export Detection Matrix</div>
+                        <div class="card-subtitle">Download for use in reports and presentations</div>
+                    </div>
+                </div>
+                <div class="export-row">
+                    <button class="export-btn" onclick="window.open('/api/export/csv')">
+                        <span>&#128196;</span> Download CSV
+                    </button>
+                    <button class="export-btn" onclick="window.open('/api/export/markdown')">
+                        <span>&#128221;</span> Download Markdown Table
+                    </button>
+                    <button class="export-btn" onclick="exportCharts()">
+                        <span>&#128247;</span> Export Charts as PNG
+                    </button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Markdown Preview</div>
+                        <div class="card-subtitle">Copy-paste ready for LaTeX / report</div>
+                    </div>
+                </div>
+                <div id="markdownPreview" class="query-code" style="font-size:0.7rem;"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const API = '';
+        let matrixData = null;
+        let comparisonData = null;
+        let guidanceData = null;
+
+        // ---- Navigation ----
+        function showPanel(name) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + name).classList.add('active');
+            event.target.classList.add('active');
+
+            if (name === 'comparison' && !comparisonData) loadComparison();
+            if (name === 'guidance' && !guidanceData) loadGuidance();
+            if (name === 'export') loadMarkdownPreview();
+        }
+
+        // ---- Fetch helpers ----
+        async function fetchJSON(url) {
+            const res = await fetch(API + url);
+            if (!res.ok) throw new Error(`API error: ${res.status}`);
+            return res.json();
+        }
+
+        // ---- Matrix ----
+        async function loadMatrix() {
+            try {
+                matrixData = await fetchJSON('/api/matrix');
+                renderMatrix(matrixData);
+                renderStats(matrixData);
+                populateTimelineSelect(matrixData);
+
+                const hasSample = matrixData.matrix.some(m => m.isSample);
+                const hasLive = matrixData.matrix.some(m => !m.isSample);
+                const badge = document.getElementById('dataBadge');
+                if (hasLive && !hasSample) {
+                    badge.className = 'data-badge badge-live';
+                    badge.textContent = 'LIVE DATA';
+                } else if (hasLive && hasSample) {
+                    badge.className = 'data-badge badge-live';
+                    badge.textContent = 'LIVE + SAMPLE';
+                }
+                document.getElementById('resultCount').textContent = matrixData.totalResults + ' results';
+            } catch (e) {
+                document.getElementById('heatmapContainer').innerHTML =
+                    '<p style="color:var(--accent-red)">Failed to load data. Is the API running?</p>';
+            }
+        }
+
+        function renderStats(data) {
+            const m = data.matrix;
+            const totalRuns = m.reduce((s, r) => s + r.runs, 0);
+            const variants = m.length;
+            const baselineDet = m.find(r => r.variant === 'baseline');
+            const sultanFull = m.find(r => r.variant === 'sultan-full');
+
+            const baselineTotal = baselineDet ?
+                (baselineDet.defender.detected + baselineDet.scriptBlock.detected +
+                 baselineDet.etw.detected + baselineDet.sysmon.detected) : '?';
+            const sultanTotal = sultanFull ?
+                (sultanFull.defender.detected + sultanFull.scriptBlock.detected +
+                 sultanFull.etw.detected + sultanFull.sysmon.detected) : '?';
+
+            document.getElementById('statsRow').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value" style="color:var(--accent-blue)">${totalRuns}</div>
+                    <div class="stat-label">Total Test Runs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color:var(--accent-purple)">${variants}</div>
+                    <div class="stat-label">Variants Tested</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color:var(--accent-red)">${baselineTotal}</div>
+                    <div class="stat-label">Baseline Detections</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color:var(--accent-green)">${sultanTotal}</div>
+                    <div class="stat-label">SultanAMSI Detections</div>
+                </div>
+            `;
+        }
+
+        function renderMatrix(data) {
+            const sources = ['defender', 'scriptBlock', 'etw', 'sysmon', 'bypassSuccess'];
+            const labels = {
+                defender: 'Windows Defender',
+                scriptBlock: 'Script Block Log',
+                etw: 'ETW / PS Operational',
+                sysmon: 'Sysmon',
+                bypassSuccess: 'Bypass Success'
+            };
+
+            let html = '<table class="heatmap-table"><thead><tr><th>Variant</th>';
+            sources.forEach(s => html += `<th>${labels[s]}</th>`);
+            html += '</tr></thead><tbody>';
+
+            data.matrix.forEach(row => {
+                html += `<tr><td>${row.label}</td>`;
+                sources.forEach(s => {
+                    if (s === 'bypassSuccess') {
+                        const rate = row[s].total > 0 ?
+                            Math.round(row[s].succeeded / row[s].total * 100) : 0;
+                        const cls = rate > 50 ? 'cell-bypass-success' : 'cell-bypass-fail';
+                        html += `<td class="${cls}">${rate}%</td>`;
+                    } else {
+                        const d = row[s];
+                        const rate = d.total > 0 ? d.detected / d.total : 0;
+                        let cls;
+                        if (rate === 0) cls = 'cell-undetected';
+                        else if (rate >= 1) cls = 'cell-detected';
+                        else cls = 'cell-partial';
+
+                        const text = `${d.detected}/${d.total}`;
+                        html += `<td class="${cls}" data-variant="${row.variant}" data-source="${s}"
+                                     onmouseenter="showTooltip(event, '${row.label}', '${labels[s]}', ${d.detected}, ${d.total})"
+                                     onmouseleave="hideTooltip()">${text}</td>`;
+                    }
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('heatmapContainer').innerHTML = html;
+        }
+
+        // ---- Tooltip ----
+        function showTooltip(e, variant, source, detected, total) {
+            const tt = document.getElementById('tooltip');
+            const rate = total > 0 ? Math.round(detected / total * 100) : 0;
+            const status = detected === 0 ? 'Undetected' :
+                          (detected === total ? 'Detected' : 'Partial');
+            const color = detected === 0 ? 'var(--undetected)' :
+                         (detected === total ? 'var(--detected)' : 'var(--partial)');
+
+            tt.innerHTML = `
+                <div style="font-weight:600;margin-bottom:0.3rem;">${variant}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.5rem;">${source}</div>
+                <div style="color:${color};font-family:var(--font-mono);font-weight:600;">
+                    ${status} &mdash; ${detected}/${total} runs (${rate}%)
+                </div>
+            `;
+            tt.classList.add('show');
+            tt.style.left = (e.clientX + 12) + 'px';
+            tt.style.top = (e.clientY + 12) + 'px';
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltip').classList.remove('show');
+        }
+
+        // ---- Timeline ----
+        function populateTimelineSelect(data) {
+            const sel = document.getElementById('timelineVariant');
+            data.matrix.forEach(row => {
+                const opt = document.createElement('option');
+                opt.value = row.variant;
+                opt.textContent = row.label;
+                sel.appendChild(opt);
+            });
+        }
+
+        async function loadTimeline() {
+            const variant = document.getElementById('timelineVariant').value;
+            if (!variant) return;
+
+            try {
+                const data = await fetchJSON(`/api/timeline/${encodeURIComponent(variant)}`);
+                renderTimeline(data);
+                setTimeout(animateTimeline, 100);
+            } catch (e) {
+                document.getElementById('timelineContainer').innerHTML =
+                    '<p style="color:var(--accent-red)">Failed to load timeline data.</p>';
+            }
+        }
+
+        function renderTimeline(data) {
+            const steps = data.steps || [];
+            const detections = data.detections || {};
+            const summary = detections.summary || {};
+
+            const stepDetectionMap = {
+                'LoadLibrary': [],
+                'GetProcAddress': [],
+                'VirtualProtect': ['etw', 'sysmon'],
+                'PatchWrite': ['defender', 'scriptBlock'],
+                'StaticPatch': ['defender', 'scriptBlock'],
+                'RestoreProtect': [],
+                'Init': [],
+                'EncryptStrings': [],
+                'ManualPEResolve': [],
+                'DirectSyscall': [],
+                'ArithmeticPatch': [],
+                'Complete': [],
+                'FunctionalTest': [],
+                'FunctionalResult': [],
+                'CompileCSHarp': ['scriptBlock'],
+            };
+
+            const detLabels = {
+                defender: 'Defender',
+                scriptBlock: 'SBL 4104',
+                etw: 'ETW',
+                sysmon: 'Sysmon',
+            };
+
+            let html = '<div class="timeline-container"><div class="timeline-line"></div>';
+
+            steps.forEach((step, i) => {
+                const relatedSources = stepDetectionMap[step.Step] || [];
+                let tags = '';
+                relatedSources.forEach(src => {
+                    const detected = summary[src + 'Detected'];
+                    tags += `<span class="detection-tag ${detected ? 'tag-detected' : 'tag-clean'}">
+                        ${detLabels[src]}: ${detected ? 'DETECTED' : 'CLEAN'}
+                    </span>`;
+                });
+
+                html += `
+                    <div class="timeline-step" style="transition-delay:${i * 0.15}s">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-step-name">${step.Step}</div>
+                            <div class="timeline-step-detail">${step.Detail}</div>
+                            ${tags ? '<div class="timeline-detections">' + tags + '</div>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            document.getElementById('timelineContainer').innerHTML = html;
+        }
+
+        function animateTimeline() {
+            const steps = document.querySelectorAll('.timeline-step');
+            steps.forEach(s => s.classList.remove('visible'));
+
+            steps.forEach((step, i) => {
+                setTimeout(() => {
+                    step.classList.add('visible');
+                    step.querySelector('.timeline-dot').classList.add('active');
+                    if (i > 0) {
+                        steps[i - 1].querySelector('.timeline-dot').classList.remove('active');
+                    }
+                }, i * 400);
+            });
+        }
+
+        // ---- Comparison Charts ----
+        async function loadComparison() {
+            try {
+                comparisonData = await fetchJSON('/api/comparison');
+                renderDetectionChart(comparisonData);
+                renderBypassChart(comparisonData);
+                renderPlotlyHeatmap();
+            } catch (e) {
+                console.error('Comparison load failed:', e);
+            }
+        }
+
+        const plotlyLayout = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { family: 'Inter, sans-serif', color: '#94a3b8', size: 12 },
+            margin: { l: 60, r: 30, t: 40, b: 120 },
+            legend: {
+                bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#94a3b8' }
+            },
+            xaxis: {
+                gridcolor: 'rgba(42, 48, 65, 0.5)',
+                tickangle: -35,
+            },
+            yaxis: {
+                gridcolor: 'rgba(42, 48, 65, 0.5)',
+            }
+        };
+
+        function renderDetectionChart(data) {
+            const d = data.detectionCounts;
+            const variants = d.map(r => r.variant);
+
+            const traces = [
+                { name: 'Defender', y: d.map(r => r.defender), marker: { color: '#ef4444' } },
+                { name: 'Script Block', y: d.map(r => r.scriptBlock), marker: { color: '#f59e0b' } },
+                { name: 'ETW', y: d.map(r => r.etw), marker: { color: '#8b5cf6' } },
+                { name: 'Sysmon', y: d.map(r => r.sysmon), marker: { color: '#06b6d4' } },
+            ].map(t => ({
+                ...t,
+                x: variants,
+                type: 'bar',
+            }));
+
+            Plotly.newPlot('chartDetections', traces, {
+                ...plotlyLayout,
+                barmode: 'stack',
+                title: { text: '', font: { size: 1 } },
+                yaxis: { ...plotlyLayout.yaxis, title: 'Detection Count (across runs)' },
+            }, { responsive: true, displaylogo: false });
+        }
+
+        function renderBypassChart(data) {
+            const d = data.bypassRates;
+
+            const colors = d.map(r => r.rate > 50 ? '#10b981' : '#ef4444');
+
+            Plotly.newPlot('chartBypass', [{
+                x: d.map(r => r.variant),
+                y: d.map(r => r.rate),
+                type: 'bar',
+                marker: { color: colors, opacity: 0.85 },
+                text: d.map(r => r.rate + '%'),
+                textposition: 'outside',
+                textfont: { family: 'JetBrains Mono', size: 11, color: '#94a3b8' },
+            }], {
+                ...plotlyLayout,
+                yaxis: { ...plotlyLayout.yaxis, title: 'Success Rate (%)', range: [0, 110] },
+            }, { responsive: true, displaylogo: false });
+        }
+
+        async function renderPlotlyHeatmap() {
+            if (!matrixData) return;
+
+            const m = matrixData.matrix;
+            const variants = m.map(r => r.label);
+            const sources = ['Defender', 'Script Block', 'ETW', 'Sysmon'];
+
+            const z = m.map(row => {
+                const total = row.runs || 1;
+                return [
+                    row.defender.detected / total,
+                    row.scriptBlock.detected / total,
+                    row.etw.detected / total,
+                    row.sysmon.detected / total,
+                ];
+            });
+
+            const text = m.map(row => {
+                return [
+                    `${row.defender.detected}/${row.defender.total}`,
+                    `${row.scriptBlock.detected}/${row.scriptBlock.total}`,
+                    `${row.etw.detected}/${row.etw.total}`,
+                    `${row.sysmon.detected}/${row.sysmon.total}`,
+                ];
+            });
+
+            Plotly.newPlot('chartHeatmapPlotly', [{
+                z: z,
+                x: sources,
+                y: variants,
+                text: text,
+                texttemplate: '%{text}',
+                type: 'heatmap',
+                colorscale: [[0, '#064e3b'], [0.5, '#78350f'], [1, '#7f1d1d']],
+                showscale: true,
+                colorbar: {
+                    title: 'Detection Rate',
+                    titlefont: { color: '#94a3b8' },
+                    tickfont: { color: '#94a3b8' },
+                },
+                hovertemplate: '%{y}<br>%{x}: %{text}<extra></extra>',
+            }], {
+                ...plotlyLayout,
+                margin: { l: 240, r: 80, t: 20, b: 60 },
+                yaxis: { ...plotlyLayout.yaxis, autorange: 'reversed' },
+            }, { responsive: true, displaylogo: false });
+        }
+
+        // ---- Guidance ----
+        async function loadGuidance() {
+            try {
+                guidanceData = await fetchJSON('/api/guidance');
+                renderGuidance(guidanceData);
+            } catch (e) {
+                document.getElementById('guidanceQueries').innerHTML =
+                    '<p style="color:var(--accent-red)">Failed to load guidance data.</p>';
+            }
+        }
+
+        function renderGuidance(data) {
+            let html = '';
+            data.huntingQueries.forEach(q => {
+                html += `
+                    <div class="query-block">
+                        <div class="query-header">
+                            <span class="query-title">${q.title}</span>
+                            <span class="query-lang">${q.language}</span>
+                        </div>
+                        <div class="query-body">
+                            <div class="query-desc">${q.description}</div>
+                            <div class="query-code"><button class="copy-btn" onclick="copyQuery(this)">COPY</button>${escapeHtml(q.query)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('guidanceQueries').innerHTML = html;
+
+            let corrHtml = '';
+            data.correlationRules.forEach(r => {
+                corrHtml += `
+                    <div class="correlation-card">
+                        <div class="correlation-title">${r.title}</div>
+                        <div class="correlation-desc">${r.description}</div>
+                        <ul class="signal-list">
+                            ${r.signals.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                        <div class="meta-row">
+                            <span>Window: ${r.timeWindow}</span>
+                            <span>Confidence: ${r.confidence}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('guidanceCorrelation').innerHTML = corrHtml;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function copyQuery(btn) {
+            const code = btn.parentElement.textContent.replace('COPY', '').trim();
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'COPIED';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'COPY';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // ---- Export ----
+        async function loadMarkdownPreview() {
+            try {
+                const res = await fetch(API + '/api/export/markdown');
+                const text = await res.text();
+                document.getElementById('markdownPreview').textContent = text;
+            } catch (e) {
+                document.getElementById('markdownPreview').textContent = 'Failed to load preview.';
+            }
+        }
+
+        function exportCharts() {
+            ['chartDetections', 'chartBypass', 'chartHeatmapPlotly'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.data) {
+                    Plotly.downloadImage(el, {
+                        format: 'png', width: 1200, height: 600,
+                        filename: id.replace('chart', 'amsi_')
+                    });
+                }
+            });
+        }
+
+        // ---- Init ----
+        loadMatrix();
+    </script>
+</body>
+</html>

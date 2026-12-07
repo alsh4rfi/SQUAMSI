@@ -1,0 +1,6 @@
+run emu_vara_054313_b20df67c25 (variant_emulation)
+ingested 2026-11-23T06:30:54.833Z
+analysis AN-detection-b046022f62c4 created 2026-11-23T06:30:54.899Z
+
+Data-quality notes recorded at ingestion:
+  - Emulated run: derived from recorded telemetry. Not a lab measurement.

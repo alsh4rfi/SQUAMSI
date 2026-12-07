@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Sensors — AMSI Research Platform{% endblock %}
+{% block page_title %}Sensor Management{% endblock %}
+{% block breadcrumb %}Telemetry / Sensors{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card blue">
+        <div class="kpi-label">Configured Sensors</div>
+        <div class="kpi-value blue">{{ available|length }}</div>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">Active Sensors</div>
+        <div class="kpi-value green">{{ available|selectattr('available')|list|length }}</div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Sensor Performance</h2></div>
+    <div class="card-body">
+        {% if sensor_stats %}
+        <table class="data-table">
+            <thead><tr><th>Sensor</th><th>Total</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Detection Rate</th><th>95% CI</th></tr></thead>
+            <tbody>
+            {% for s in sensor_stats %}
+            {% set rate = (s.tp / (s.tp + s.fn) * 100) if (s.tp + s.fn) > 0 else 0 %}
+            {% set ci = wilson_ci(s.tp, s.tp + s.fn) %}
+            <tr>
+                <td><strong>{{ s.sensor }}</strong></td>
+                <td>{{ s.total }}</td>
+                <td style="color:var(--accent-green)">{{ s.tp }}</td>
+                <td style="color:var(--accent-red)">{{ s.fp }}</td>
+                <td style="color:var(--accent-orange)">{{ s.fn }}</td>
+                <td style="color:var(--accent-blue)">{{ s.tn }}</td>
+                <td>
+                    <div class="progress-bar" style="width:100px;display:inline-block;vertical-align:middle">
+                        <div class="fill {% if rate > 50 %}green{% elif rate > 0 %}orange{% else %}red{% endif %}" style="width:{{ rate }}%"></div>
+                    </div>
+                    <span style="margin-left:6px;font-size:12px">{{ "%.0f"|format(rate) }}%</span>
+                </td>
+                <td style="font-size:12px;color:var(--text-muted)">[{{ "%.1f"|format(ci[0]*100) }}%, {{ "%.1f"|format(ci[1]*100) }}%]</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No sensor data available</p></div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Sensor Availability</h2></div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead><tr><th>Sensor</th><th>Status</th><th>Description</th></tr></thead>
+            <tbody>
+            {% for s in available %}
+            <tr>
+                <td><strong>{{ s.name }}</strong></td>
+                <td><span class="badge {% if s.available %}badge-success{% else %}badge-muted{% endif %}">{% if s.available %}Active{% else %}Inactive{% endif %}</span></td>
+                <td style="color:var(--text-secondary)">{{ s.notes }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

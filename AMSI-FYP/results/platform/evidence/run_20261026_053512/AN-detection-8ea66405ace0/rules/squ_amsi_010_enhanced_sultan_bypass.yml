@@ -1,0 +1,84 @@
+title: Enhanced SQUAMSI Bypass Indicators in PowerShell Script Content
+id: 7a3e1f90-8b2c-4d5e-a6f1-c9d2e3f4a5b6
+name: squ_amsi_010
+author: SQU FYP Team (COMP5900)
+date: 2026-11-23
+status: experimental
+level: high
+description: >
+  Detects the SQUAMSI enhanced bypass variant by matching indicators of its
+  four evasion layers in PowerShell Script Block Logging (4104) or Module Logging
+  (4103): XOR string decryption, manual PE export table walking, direct syscalls
+  via NtProtectVirtualMemory, and arithmetic patch byte construction. Two or more
+  layer indicators in the same script block strongly suggest the enhanced variant.
+references:
+  - https://learn.microsoft.com/en-us/windows/win32/api/amsi/nf-amsi-amsiscanbuffer
+  - https://rastamouse.me/memory-patching-amsi-bypass/
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.t1140
+  - attack.t1027
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection_sultan_class:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'SQUBypass'
+
+  selection_xor_layer:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'XorDecrypt'
+      - 'EncryptString'
+
+  selection_pe_walk_layer:
+    EventID: 4104
+    ScriptBlockText|contains|all:
+      - 'e_lfanew'
+      - 'ReadInt32'
+
+  selection_syscall_layer:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'NtProtectVirtualMemory'
+
+  selection_arithmetic_layer:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'BuildPatchArithmetic'
+
+  selection_module_sultan:
+    EventID: 4103
+    Payload|contains:
+      - 'SQUBypass'
+      - 'XorDecrypt'
+      - 'ManualGetExport'
+      - 'NtProtectVirtualMemory'
+      - 'BuildPatchArithmetic'
+
+  condition: selection_sultan_class or selection_module_sultan or (selection_xor_layer and selection_pe_walk_layer) or (selection_xor_layer and selection_syscall_layer) or (selection_xor_layer and selection_arithmetic_layer) or (selection_pe_walk_layer and selection_syscall_layer) or (selection_pe_walk_layer and selection_arithmetic_layer) or (selection_syscall_layer and selection_arithmetic_layer)
+
+falsepositives:
+  - Security research tools that implement similar PE parsing or XOR patterns
+  - Legitimate use of NtProtectVirtualMemory in system administration scripts
+  - Red team tools with matching class or function names
+
+platform:
+  ref: squ-amsi-010
+  version: "1.0.1"
+  tier: 2
+  confidence: high
+  requires: [[ps_4104, ps_4103]]
+  needs_content: true
+  changes: >
+    v1.0.0 (2026-11-23): Initial rule targeting SQUAMSI enhanced variant.
+    Uses layer-combination logic: any two of four evasion layers, or the
+    SQUBypass class name directly, triggers the rule.
+  blind_spots:
+    - If all strings are XOR-encrypted AND Script Block Logging captures only
+      the encrypted form, no layer keyword appears in the logged text
+    - Renaming class and function names defeats direct name matching
+    - Hosts without Script Block or Module Logging enabled

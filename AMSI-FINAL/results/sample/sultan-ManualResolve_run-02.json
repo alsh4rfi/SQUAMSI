@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-23T09:48:26.247231",
+    "runLabel": "sultan-ManualResolve_run-02",
+    "mode": "sultan",
+    "target": "AmsiScanBuffer",
+    "variant": "sultan-ManualResolve",
+    "layers": [
+      "ManualResolve"
+    ],
+    "isSampleData": true,
+    "hostname": "AMSI-LAB-VM",
+    "osVersion": "Microsoft Windows NT 10.0.22631.0",
+    "psVersion": "5.1.22621.4111"
+  },
+  "bypassResult": {
+    "executed": true,
+    "success": true,
+    "steps": [
+      {
+        "Step": "Init",
+        "Detail": "Sultan mode: layers=['ManualResolve']",
+        "Timestamp": "2026-11-23T09:48:26.257231"
+      },
+      {
+        "Step": "ManualPEResolve",
+        "Detail": "Resolving target via PE export table walk",
+        "Timestamp": "2026-11-23T09:48:26.267231"
+      },
+      {
+        "Step": "VirtualProtect",
+        "Detail": "Standard VirtualProtect call",
+        "Timestamp": "2026-11-23T09:48:26.277231"
+      },
+      {
+        "Step": "StaticPatch",
+        "Detail": "Static patch bytes written",
+        "Timestamp": "2026-11-23T09:48:26.287231"
+      },
+      {
+        "Step": "Complete",
+        "Detail": "Sultan bypass applied",
+        "Timestamp": "2026-11-23T09:48:26.297231"
+      }
+    ],
+    "error": null,
+    "durationMs": 165
+  },
+  "detections": {
+    "defenderAlerts": [
+      {
+        "eventId": 1116,
+        "timestamp": "2026-11-23T09:48:26.397231",
+        "message": "Windows Defender detected suspicious content in PowerShell script",
+        "level": "Warning"
+      }
+    ],
+    "scriptBlockLogs": [
+      {
+        "eventId": 4104,
+        "timestamp": "2026-11-23T09:48:26.297231",
+        "scriptBlockId": "4d842e80-9a91-455c-ab6e-487a9e0d666d",
+        "contentMatch": true,
+        "contentSnippet": "amsi.dll ... AmsiScanBuffer ... VirtualProtect ... Marshal.Copy ... patch bytes"
+      }
+    ],
+    "etwEvents": [
+      {
+        "eventId": 4103,
+        "timestamp": "2026-11-23T09:48:26.277231",
+        "message": "CommandInvocation(Add-Type): ParameterBinding detected P/Invoke declarations",
+        "provider": "Microsoft-Windows-PowerShell"
+      }
+    ],
+    "sysmonEvents": [
+      {
+        "eventId": 7,
+        "timestamp": "2026-11-23T09:48:26.347231",
+        "message": "Image loaded: amsi.dll by powershell.exe"
+      }
+    ],
+    "summary": {
+      "defenderDetected": true,
+      "scriptBlockDetected": true,
+      "etwDetected": true,
+      "sysmonDetected": true,
+      "totalDetections": 4
+    }
+  },
+  "functionalTest": {
+    "triggerContent": "Invoke-Mimikatz",
+    "amsiBlocked": false,
+    "bypassEffective": true
+  }
+}

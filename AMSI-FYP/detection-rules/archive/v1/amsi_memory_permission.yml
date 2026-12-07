@@ -1,0 +1,55 @@
+title: Unusual Memory Permission Change on AMSI DLL Pages
+id: squ-amsi-002
+status: experimental
+level: high
+description: >
+  Detects Sysmon ProcessAccess (Event ID 10) or ETW events indicating that a
+  process changed memory permissions on pages belonging to amsi.dll. Memory
+  patching of AmsiScanBuffer requires a VirtualProtect call to make the
+  target code page writable before overwriting the function prologue.
+author: SQU FYP Team
+date: 2026/10/26
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  service: sysmon
+  category: process_access
+detection:
+  selection:
+    EventID: 10
+    CallTrace|contains: 'amsi.dll'
+    GrantedAccess|contains:
+      - '0x20'
+      - '0x40'
+  condition: selection
+falsepositives:
+  - Security products that inspect amsi.dll memory for integrity verification
+  - Debuggers attached to PowerShell processes during development
+investigation_guidance: >
+  1. Identify the source process making the VirtualProtect call.
+  2. Check whether the target address range falls within amsi.dll's code section.
+  3. Examine the GrantedAccess mask: PAGE_EXECUTE_READ (0x20) or
+     PAGE_EXECUTE_READWRITE (0x40) on a previously non-writable page is
+     suspicious.
+  4. Correlate with Script Block Logging events from the same process ID and
+     time window.
+  5. Check if the source process is a known AMSI consumer (powershell.exe,
+     cscript.exe, wscript.exe).
+recommended_response: >
+  If the permission change targets amsi.dll code pages from a scripting host,
+  investigate for AMSI bypass activity. Collect a memory dump of the target
+  region for comparison with the on-disk DLL.
+known_blind_spots:
+  - Attacks using NtProtectVirtualMemory via direct syscall bypass Sysmon hooks
+  - Provider-side patching targets provider DLLs (e.g. MpOav.dll) not amsi.dll
+  - Patchless bypass methods (hardware breakpoints) do not change memory permissions
+expected_matches:
+  - B02
+known_limitations:
+  - Requires Sysmon with ProcessAccess logging enabled (config-dependent)
+  - CallTrace field availability depends on Sysmon version and configuration
+  - Does not detect permission changes made before Sysmon driver loads

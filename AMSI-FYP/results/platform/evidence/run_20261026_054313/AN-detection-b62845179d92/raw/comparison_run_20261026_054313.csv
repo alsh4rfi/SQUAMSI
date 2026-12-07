@@ -1,0 +1,7 @@
+profile_id,run_id,data_provenance,ps_4104_state,ps_4103_state,sec_4688_state,sysmon_state,defender_state,etw_amsi_state,etw_kernel_state,ps_4104_detected_of_evaluable,ps_4103_detected_of_evaluable,sec_4688_detected_of_evaluable,sysmon_detected_of_evaluable,defender_detected_of_evaluable,etw_amsi_detected_of_evaluable,etw_kernel_detected_of_evaluable
+BASELINE,run_20261026_054313,observed,not_detected,detected,detected,detected,unverified,missing,missing,0/4,1/4,1/4,1/4,0/0,0/0,0/0
+VAR-A,emu_vara_054313_b20df67c25,derived,not_detected,detected,detected,detected,unverified,missing,missing,0/4,1/4,1/4,1/4,0/0,0/0,0/0
+VAR-B,emu_varb_054313_177033c11d,derived,missing,missing,detected,detected,unverified,missing,missing,0/0,0/0,1/4,1/4,0/0,0/0,0/0
+VAR-C,emu_varc_054313_9f46bac650,derived,not_detected,detected,detected,missing,unverified,missing,missing,0/4,1/4,1/4,0/0,0/0,0/0,0/0
+VAR-D,emu_vard_054313_38b240b531,derived+synthetic,not_detected,detected,not_detected,not_detected,unverified,missing,missing,0/3,1/4,0/4,0/4,0/0,0/0,0/0
+VAR-E,emu_vare_054313_710bc4faed,derived,not_detected,detected,detected,missing,unverified,missing,missing,0/4,1/4,1/4,0/0,0/0,0/0,0/0

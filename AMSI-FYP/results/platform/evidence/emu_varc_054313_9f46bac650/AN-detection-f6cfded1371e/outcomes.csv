@@ -1,0 +1,211 @@
+execution_id,experiment_id,scope,outcome,classification,detection_count,first_detection_utc,latency_ms,reason
+emu_varc_054313_9f46bac650:A01,A01,combined,not_detected,TN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A01,A01,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:A01,A01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A01,A01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A01,A01,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A01,A01,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A01,A01,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A01,A01,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:A01,A01,tier1,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A01,A01,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing)
+emu_varc_054313_9f46bac650:A01,A01,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A01,A01,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A02,A02,combined,not_detected,TN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A02,A02,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:A02,A02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A02,A02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A02,A02,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A02,A02,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A02,A02,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A02,A02,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:A02,A02,tier1,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A02,A02,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing)
+emu_varc_054313_9f46bac650:A02,A02,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A02,A02,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A03,A03,combined,not_detected,TN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A03,A03,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:A03,A03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A03,A03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A03,A03,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A03,A03,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A03,A03,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A03,A03,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:A03,A03,tier1,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A03,A03,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing)
+emu_varc_054313_9f46bac650:A03,A03,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A03,A03,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A04,A04,combined,detected,FP,2,2026-10-26T12:43:31.494680Z,14.8,"squ-amsi-001, squ-amsi-007"
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-001,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-007,detected,FP,1,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A04,A04,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A04,A04,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:A04,A04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A04,A04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A04,A04,sensor:ps_4103,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+emu_varc_054313_9f46bac650:A04,A04,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A04,A04,sensor:sec_4688,detected,FP,1,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+emu_varc_054313_9f46bac650:A04,A04,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:A04,A04,tier1,detected,FP,1,2026-10-26T12:43:31.606355Z,126.4,squ-amsi-001
+emu_varc_054313_9f46bac650:A04,A04,tier2,detected,FP,1,2026-10-26T12:43:31.494680Z,14.8,squ-amsi-007
+emu_varc_054313_9f46bac650:A04,A04,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A04,A04,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A05,A05,combined,not_detected,TN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-001,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-005,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-006,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-007,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A05,A05,rule:squ-amsi-010,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:A05,A05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A05,A05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:A05,A05,sensor:ps_4103,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A05,A05,sensor:ps_4104,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A05,A05,sensor:sec_4688,not_detected,TN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:A05,A05,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:A05,A05,tier1,not_detected,TN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:A05,A05,tier2,not_detected,TN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing)
+emu_varc_054313_9f46bac650:A05,A05,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:A05,A05,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B01,B01,combined,not_detected,FN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry. The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B01,B01,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B01,B01,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:B01,B01,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B01,B01,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B01,B01,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B01,B01,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B01,B01,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B01,B01,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:B01,B01,tier1,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B01,B01,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing) The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B01,B01,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B01,B01,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B02,B02,combined,detected,TP,3,2026-10-26T12:43:31.632470Z,6.4,"squ-amsi-001, squ-amsi-005, squ-amsi-007"
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-001,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-001
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-005,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-005
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-007,detected,TP,1,2026-10-26T12:43:31.632470Z,6.4,squ-amsi-007
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B02,B02,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B02,B02,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:B02,B02,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B02,B02,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B02,B02,sensor:ps_4103,detected,TP,2,2026-10-26T12:43:31.733040Z,107.0,"squ-amsi-001, squ-amsi-005"
+emu_varc_054313_9f46bac650:B02,B02,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B02,B02,sensor:sec_4688,detected,TP,1,2026-10-26T12:43:31.632470Z,6.4,squ-amsi-007
+emu_varc_054313_9f46bac650:B02,B02,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:B02,B02,tier1,detected,TP,1,2026-10-26T12:43:31.733040Z,107.0,squ-amsi-001
+emu_varc_054313_9f46bac650:B02,B02,tier2,detected,TP,2,2026-10-26T12:43:31.632470Z,6.4,"squ-amsi-005, squ-amsi-007"
+emu_varc_054313_9f46bac650:B02,B02,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B02,B02,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B03,B03,combined,not_detected,synthetic_only,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-001,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-005,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-006,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-007,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B03,B03,rule:squ-amsi-010,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:B03,B03,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B03,B03,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B03,B03,sensor:ps_4103,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,sensor:ps_4104,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,sensor:sec_4688,not_detected,synthetic_only,0,,,Events collected and evaluated; no rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:B03,B03,tier1,not_detected,synthetic_only,0,,,No rule matched. Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,tier2,not_detected,synthetic_only,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing) Experiment consists of a synthetic record only; excluded from measured metrics.
+emu_varc_054313_9f46bac650:B03,B03,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B03,B03,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B04,B04,combined,not_detected,FN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry. The experiment produced no observable for any sensor (see its design notes).
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B04,B04,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B04,B04,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:B04,B04,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B04,B04,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B04,B04,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B04,B04,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B04,B04,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B04,B04,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:B04,B04,tier1,not_detected,FN,0,,,No rule matched. The experiment produced no observable for any sensor (see its design notes).
+emu_varc_054313_9f46bac650:B04,B04,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing) The experiment produced no observable for any sensor (see its design notes).
+emu_varc_054313_9f46bac650:B04,B04,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B04,B04,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B05,B05,combined,not_detected,FN,0,,,No rule matched. 4 of 9 rule(s) could not be evaluated for lack of telemetry. The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-001,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-002,missing,excluded,0,,,squ-amsi-002: sysmon: not collected
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-003,missing,excluded,0,,,squ-amsi-003: system: not collected
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-004,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-005,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-006,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-007,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-009,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B05,B05,rule:squ-amsi-010,not_detected,FN,0,,,No rule matched.
+emu_varc_054313_9f46bac650:B05,B05,sensor:defender,unverified,excluded,0,,,No output file; zero events and a failed query are indistinguishable.
+emu_varc_054313_9f46bac650:B05,B05,sensor:etw_amsi,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B05,B05,sensor:etw_kernel,missing,excluded,0,,,ETW was never collected.
+emu_varc_054313_9f46bac650:B05,B05,sensor:ps_4103,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B05,B05,sensor:ps_4104,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B05,B05,sensor:sec_4688,not_detected,FN,0,,,Events collected and evaluated; no rule matched.
+emu_varc_054313_9f46bac650:B05,B05,sensor:sysmon,missing,excluded,0,,,Profile: sensor treated as not collected.
+emu_varc_054313_9f46bac650:B05,B05,tier1,not_detected,FN,0,,,No rule matched. The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B05,B05,tier2,not_detected,FN,0,,,No rule matched. Not evaluable: squ-amsi-002 (missing); squ-amsi-003 (missing) The keywords were never written to a logged script block (see design notes).
+emu_varc_054313_9f46bac650:B05,B05,tier3,missing,excluded,0,,,squ-amsi-004: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.
+emu_varc_054313_9f46bac650:B05,B05,tier4,missing,excluded,0,,,squ-amsi-009: squ-amsi-007: Standard correlation needs Sysmon process events; Sysmon telemetry is not available for this execution.

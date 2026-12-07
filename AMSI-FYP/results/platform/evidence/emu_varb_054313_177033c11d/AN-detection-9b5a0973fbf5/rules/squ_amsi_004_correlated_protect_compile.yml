@@ -1,0 +1,48 @@
+title: Protection-Change Request Correlated With Compiler Process Chain
+id: 9b0d0de4-7cd0-5df3-bdfe-757ecb38139b
+name: squ_amsi_004
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: high
+description: >
+  Two independent kinds of evidence from the same PowerShell host within 30
+  seconds: script content requesting a protection change to executable
+  (squ_amsi_005) and the C# compiler started by that host (squ_amsi_007).
+  Neither is conclusive alone; together they show the P/Invoke was compiled and
+  loaded, not merely written.
+references:
+  - https://sigmahq.io/docs/meta/correlations.html
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.execution
+  - attack.t1059.001
+correlation:
+  type: temporal
+  rules:
+    - squ_amsi_005
+    - squ_amsi_007
+  group-by:
+    - Computer
+  timespan: 30s
+falsepositives:
+  - Legitimate native-interop tooling compiled at run time
+platform:
+  ref: squ-amsi-004
+  version: "2.0.0"
+  tier: 3
+  confidence: high
+  changes: >
+    v2.0.0 (2026-11-23): rewritten as a Sigma temporal correlation over two base rules. v1 put fields
+    from different events in one selection (never satisfiable per event) and used 'Image ends with
+    powershell.exe' as context, which is true of every PowerShell event. Level lowered from critical
+    to high: the evidence is content plus a benign process chain, not an observed patch.
+  platform_grouping: >
+    In the platform both pieces of evidence must belong to the same host PowerShell process (PID
+    lineage), which is stricter than grouping by Computer. The standard strategy accepts process
+    evidence from Sysmon only; the enhanced strategy also accepts Security 4688.
+  blind_spots:
+    - Either sensor missing makes the rule unevaluable (reported as missing, not as no detection)
+    - Evidence further apart than the timespan

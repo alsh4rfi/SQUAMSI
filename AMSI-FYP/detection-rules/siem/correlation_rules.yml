@@ -1,0 +1,190 @@
+# AMSI Bypass SIEM Correlation Rules — SQU COMP5900 FYP
+# Multi-signal correlation rules for detecting both baseline and enhanced bypass variants.
+# Platform-agnostic format; convert to vendor-specific syntax (Splunk SPL, Elastic, Sentinel KQL).
+
+---
+rules:
+
+  - id: SQU-CORR-001
+    title: "Multi-Signal AMSI Bypass Correlation — Baseline"
+    description: >
+      Correlates three independent telemetry signals within a 30-second window
+      to confirm a baseline AmsiScanBuffer bypass with high confidence.
+      Requires Script Block Logging, Sysmon, and Defender to be active.
+    severity: critical
+    technique: T1562.001
+    variant: baseline
+    time_window: 30s
+    minimum_signals: 2
+    signals:
+      - name: script_block_amsi_keywords
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4104
+        condition: >
+          ScriptBlockText contains ANY OF
+          ('AmsiScanBuffer', 'AmsiOpenSession', 'AmsiInitialize')
+          AND ScriptBlockText contains ANY OF
+          ('VirtualProtect', 'Marshal.Copy', 'GetProcAddress')
+      - name: sysmon_amsi_dll_access
+        source: "Microsoft-Windows-Sysmon/Operational"
+        event_id: [7, 10]
+        condition: >
+          (EventID=7 AND ImageLoaded ends with 'amsi.dll' AND Image contains 'powershell')
+          OR (EventID=10 AND TargetImage ends with 'amsi.dll')
+      - name: defender_amsi_alert
+        source: "Microsoft-Windows-Windows Defender/Operational"
+        event_id: [1116, 1117]
+        condition: >
+          ThreatName contains 'AMSI' OR ThreatName contains 'AMSIBypass'
+    correlation: >
+      JOIN on hostname AND ProcessId within time_window.
+      If 2+ signals match, raise alert.
+    confidence: high
+    response:
+      - "Isolate the host for triage"
+      - "Capture full PowerShell transcript and memory dump of the PowerShell process"
+      - "Check for post-exploitation activity after the bypass timestamp"
+
+  - id: SQU-CORR-002
+    title: "Enhanced Bypass Detection — Anti-SQUAMSI"
+    description: >
+      Detects the SQUAMSI enhanced variant by correlating indirect indicators
+      that survive the evasion layers (encrypted strings, manual PE resolution,
+      direct syscalls, arithmetic patch). Individual signals are low-confidence;
+      correlation raises confidence to medium-high.
+    severity: high
+    technique: T1562.001
+    variant: sultan
+    time_window: 60s
+    minimum_signals: 2
+    signals:
+      - name: add_type_suspicious_class
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4104
+        condition: >
+          ScriptBlockText contains 'Add-Type' AND ScriptBlockText contains ANY OF
+          ('XorDecrypt', 'ManualGetExport', 'BuildPatchArithmetic', 'SQUBypass',
+           'NtProtectVirtualMemory', 'e_lfanew', 'EncryptString')
+      - name: module_logging_pinvoke
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4103
+        condition: >
+          Payload contains 'Add-Type' AND Payload contains ANY OF
+          ('DllImport', 'ntdll.dll', 'kernel32.dll', 'Marshal')
+      - name: sysmon_csc_spawn
+        source: "Microsoft-Windows-Sysmon/Operational"
+        event_id: 1
+        condition: >
+          Image ends with 'csc.exe' AND ParentImage contains 'powershell'
+          AND CommandLine contains '/noconfig'
+      - name: sysmon_amsi_load
+        source: "Microsoft-Windows-Sysmon/Operational"
+        event_id: 7
+        condition: >
+          ImageLoaded ends with 'amsi.dll' AND Image contains 'powershell'
+      - name: etw_amsi_scan_result
+        source: "Microsoft-Antimalware-Scan-Interface"
+        event_id: [1101]
+        condition: >
+          scanResult == 'AMSI_RESULT_NOT_DETECTED' AND
+          contentName contains 'powershell' AND
+          session created within 5s of csc.exe spawn
+    correlation: >
+      JOIN on hostname AND (ProcessId OR ParentProcessId) within time_window.
+      csc.exe spawn by PowerShell + any AMSI-related signal = medium confidence.
+      3+ signals = high confidence.
+    confidence: high
+    response:
+      - "Capture the compiled assembly from the csc.exe temp directory"
+      - "Dump PowerShell process memory and scan with YARA rule AMSI_SQU_Full_Composite"
+      - "Review the full PowerShell transcript for XOR keys and target function names"
+
+  - id: SQU-CORR-003
+    title: "AMSI Provider Tampering — Post-Bypass Validation"
+    description: >
+      Detects functional evidence that AMSI has been disabled: a PowerShell
+      session that previously triggered compilation (csc.exe) subsequently
+      executes known-malicious content without triggering Defender alerts.
+      This is a negative-signal correlation (absence of expected detection).
+    severity: critical
+    technique: T1562.001
+    variant: any
+    time_window: 120s
+    minimum_signals: 2
+    signals:
+      - name: csc_compilation
+        source: "Microsoft-Windows-Sysmon/Operational"
+        event_id: 1
+        condition: >
+          Image ends with 'csc.exe' AND ParentImage contains 'powershell'
+      - name: suspicious_content_executed
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4104
+        condition: >
+          ScriptBlockText contains ANY OF
+          ('Invoke-Mimikatz', 'Invoke-Expression', 'DownloadString',
+           'IEX', 'Net.WebClient', 'Invoke-Shellcode')
+      - name: no_defender_alert
+        source: "Microsoft-Windows-Windows Defender/Operational"
+        event_id: [1116, 1117]
+        condition: >
+          ABSENCE of matching events for the same hostname and ProcessId
+          within time_window after suspicious_content_executed
+    correlation: >
+      csc_compilation FOLLOWED BY suspicious_content_executed on same host/process
+      AND no_defender_alert within time_window.
+      The absence of a Defender alert after known-bad content is the strongest
+      indicator that AMSI was successfully bypassed.
+    confidence: high
+    response:
+      - "AMSI bypass confirmed — escalate to incident response"
+      - "Quarantine the host immediately"
+      - "Collect full forensic image including PowerShell transcript logs"
+
+  - id: SQU-CORR-004
+    title: "Target Function Variation Detection"
+    description: >
+      Detects bypass attempts that target AmsiOpenSession or AmsiInitialize
+      instead of the commonly monitored AmsiScanBuffer. These alternative
+      targets may evade rules that only match AmsiScanBuffer.
+    severity: high
+    technique: T1562.001
+    variant: any
+    time_window: 30s
+    minimum_signals: 1
+    signals:
+      - name: alternative_target_sbl
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4104
+        condition: >
+          ScriptBlockText contains ANY OF ('AmsiOpenSession', 'AmsiInitialize')
+          AND ScriptBlockText contains ANY OF
+          ('VirtualProtect', 'NtProtectVirtualMemory', 'Marshal.Copy')
+          AND ScriptBlockText NOT contains 'AmsiScanBuffer'
+      - name: alternative_target_module
+        source: "Microsoft-Windows-PowerShell/Operational"
+        event_id: 4103
+        condition: >
+          Payload contains ANY OF ('AmsiOpenSession', 'AmsiInitialize')
+          AND Payload contains ANY OF ('DllImport', 'Marshal')
+    correlation: >
+      Either signal alone is sufficient for a medium-confidence alert.
+      Combined with SQU-CORR-001 or SQU-CORR-002 signals, raise to high.
+    confidence: medium
+    response:
+      - "Treat as variant of AMSI bypass — same triage as SQU-CORR-001"
+      - "Note the target function for threat intelligence reporting"
+
+# Vendor-specific conversion notes:
+#
+# Splunk SPL:
+#   Use `tstats` for indexed fields, `| join` or `| transaction` for correlation.
+#   time_window maps to `maxspan=30s` in transaction or `earliest=-30s` in subsearch.
+#
+# Microsoft Sentinel KQL:
+#   Use `SecurityEvent | join kind=inner` or `let timeWindow = 30s;` with `ago()`.
+#   The `absence` check in SQU-CORR-003 uses `leftanti join`.
+#
+# Elastic Security:
+#   Use EQL sequence queries: `sequence by host.name, process.pid with maxspan=30s`.
+#   The `absence` check uses `!sequence` or a threshold rule with `cardinality`.

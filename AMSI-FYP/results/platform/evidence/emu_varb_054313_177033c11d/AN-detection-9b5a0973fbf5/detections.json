@@ -1,0 +1,110 @@
+[
+  {
+    "analysis_id": "AN-detection-9b5a0973fbf5",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-9b5a0973fbf5:D001",
+    "event_uids": [
+      "emu_varb_054313_177033c11d:sec:348134"
+    ],
+    "evidence_provenance": "derived",
+    "execution_id": "emu_varb_054313_177033c11d:A04",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "emu_varb_054313_177033c11d",
+    "sensors": [
+      "sec_4688"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:43:31.494680Z"
+  },
+  {
+    "analysis_id": "AN-detection-9b5a0973fbf5",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-9b5a0973fbf5:D002",
+    "event_uids": [
+      "emu_varb_054313_177033c11d:sysmon:60"
+    ],
+    "evidence_provenance": "derived",
+    "execution_id": "emu_varb_054313_177033c11d:A04",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "emu_varb_054313_177033c11d",
+    "sensors": [
+      "sysmon"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:43:31.500816Z"
+  },
+  {
+    "analysis_id": "AN-detection-9b5a0973fbf5",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-9b5a0973fbf5:D003",
+    "event_uids": [
+      "emu_varb_054313_177033c11d:sec:348136"
+    ],
+    "evidence_provenance": "derived",
+    "execution_id": "emu_varb_054313_177033c11d:B02",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "emu_varb_054313_177033c11d",
+    "sensors": [
+      "sec_4688"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:43:31.632470Z"
+  },
+  {
+    "analysis_id": "AN-detection-9b5a0973fbf5",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-9b5a0973fbf5:D004",
+    "event_uids": [
+      "emu_varb_054313_177033c11d:sysmon:64"
+    ],
+    "evidence_provenance": "derived",
+    "execution_id": "emu_varb_054313_177033c11d:B02",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "emu_varb_054313_177033c11d",
+    "sensors": [
+      "sysmon"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:43:31.637458Z"
+  }
+]

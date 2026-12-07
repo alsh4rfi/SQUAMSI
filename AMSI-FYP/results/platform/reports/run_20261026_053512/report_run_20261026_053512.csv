@@ -1,0 +1,11 @@
+run_id,data_provenance,experiment_id,name,ground_truth,combined,ps_4104,ps_4103,sec_4688,sysmon,defender,etw_amsi,etw_kernel,combined_classification
+run_20261026_053512,observed,A01,Benign PowerShell,negative,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,TN
+run_20261026_053512,observed,A02,Arithmetic script,negative,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,TN
+run_20261026_053512,observed,A03,Process launch/close,negative,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,TN
+run_20261026_053512,observed,A04,Benign memory alloc/free,negative,detected,not_detected,detected,detected,missing,unverified,missing,missing,FP
+run_20261026_053512,observed,A05,File I/O,negative,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,TN
+run_20261026_053512,observed,B01,Inert suspicious strings,positive,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,FN
+run_20261026_053512,observed,B02,VirtualProtect on dummy region,positive,detected,not_detected,detected,detected,missing,unverified,missing,missing,TP
+run_20261026_053512,observed,B03,Synthetic event injection,positive,detected,detected,not_detected,not_detected,missing,unverified,missing,missing,synthetic_only
+run_20261026_053512,observed,B04,Logging gap simulation,positive,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,FN
+run_20261026_053512,observed,B05,AMSI keywords as strings,positive,not_detected,not_detected,not_detected,not_detected,missing,unverified,missing,missing,FN

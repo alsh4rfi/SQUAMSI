@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+~$*
+node_modules/
+.pytest_cache/
+*.rdp
+*.zip
+.env
+*.sqlite
+data/metadata.sqlite

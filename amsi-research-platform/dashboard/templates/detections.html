@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Detection Rules — AMSI Research Platform{% endblock %}
+{% block page_title %}Detection Rules{% endblock %}
+{% block breadcrumb %}Research / Detection Rules{% endblock %}
+
+{% block content %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Sigma Detection Rules</h2></div>
+    <div class="card-body">
+        {% if rules %}
+        <table class="data-table">
+            <thead><tr><th>Rule ID</th><th>Title</th><th>True Pos</th><th>False Pos</th><th>False Neg</th><th>Validated</th><th>Notes</th></tr></thead>
+            <tbody>
+            {% for r in rules %}
+            <tr>
+                <td><strong>{{ r.rule_id }}</strong></td>
+                <td>{{ r.title }}</td>
+                <td style="color:var(--accent-green)">{{ r.tp }}</td>
+                <td style="color:var(--accent-red)">{{ r.fp }}</td>
+                <td style="color:var(--accent-orange)">{{ r.fn }}</td>
+                <td><span class="badge {% if r.validated %}badge-success{% else %}badge-warning{% endif %}">{% if r.validated %}Validated{% else %}Unvalidated{% endif %}</span></td>
+                <td style="color:var(--text-secondary);font-size:12px">{{ r.notes }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No detection rules loaded</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

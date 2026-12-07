@@ -1,0 +1,37 @@
+// SQU-AMSI-010: Enhanced SQUAMSI Bypass Indicators
+// Converted from Sigma rule squ_amsi_010_enhanced_sultan_bypass.yml
+// SQU FYP Team (COMP5900) — 2026-11-23
+
+Event
+| where EventLog == "Microsoft-Windows-PowerShell/Operational"
+| where EventID in (4104, 4103)
+| where
+    // Direct SQUBypass class name match
+    RenderedDescription has "SQUBypass"
+    // Module logging indicators
+    or (EventID == 4103 and RenderedDescription has_any
+        ("XorDecrypt", "ManualGetExport", "NtProtectVirtualMemory", "BuildPatchArithmetic"))
+    // Two or more evasion layer indicators in script block
+    or (EventID == 4104 and
+        (
+            (RenderedDescription has_any ("XorDecrypt", "EncryptString")
+             and RenderedDescription has "e_lfanew" and RenderedDescription has "ReadInt32")
+            or
+            (RenderedDescription has_any ("XorDecrypt", "EncryptString")
+             and RenderedDescription has "NtProtectVirtualMemory")
+            or
+            (RenderedDescription has_any ("XorDecrypt", "EncryptString")
+             and RenderedDescription has "BuildPatchArithmetic")
+            or
+            (RenderedDescription has "e_lfanew"
+             and RenderedDescription has "NtProtectVirtualMemory")
+            or
+            (RenderedDescription has "e_lfanew"
+             and RenderedDescription has "BuildPatchArithmetic")
+            or
+            (RenderedDescription has "NtProtectVirtualMemory"
+             and RenderedDescription has "BuildPatchArithmetic")
+        )
+    )
+| project TimeGenerated, Computer, EventID, RenderedDescription
+| sort by TimeGenerated desc

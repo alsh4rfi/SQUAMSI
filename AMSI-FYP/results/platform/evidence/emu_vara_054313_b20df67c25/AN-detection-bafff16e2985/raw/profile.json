@@ -1,0 +1,23 @@
+{
+  "run_id": "emu_vara_054313_b20df67c25",
+  "profile_id": "VAR-A",
+  "profile_name": "Variant A — Baseline Behaviour",
+  "hypothesis": "Replaying the recorded baseline with no transformation reproduces the baseline outcome of every execution at every scope.",
+  "variables": {
+    "script_content": "recorded",
+    "content_withheld_sensors": [],
+    "sensors_unavailable": [],
+    "timing_profile": "recorded",
+    "timing_offset_s": 0,
+    "event_sequence": "recorded",
+    "process_context": "recorded",
+    "include_synthetic": false,
+    "correlation_strategy": "standard"
+  },
+  "customised": false,
+  "reference_run_id": "run_20261026_054313",
+  "reference_dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+  "transformation_log": [],
+  "safety": "analysis-only: replays recorded telemetry; executes nothing on any host",
+  "nature": "behavioural emulation over recorded telemetry; not a bypass; nothing executed on any host"
+}

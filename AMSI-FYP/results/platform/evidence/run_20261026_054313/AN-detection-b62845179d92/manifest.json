@@ -1,0 +1,213 @@
+{
+  "analysis_id": "AN-detection-b62845179d92",
+  "analysis_version": "2.0.0",
+  "data_provenance": "observed",
+  "dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+  "files": [
+    {
+      "path": "detections.json",
+      "sha256": "63dbcb10a9fb6d18d68890dbf621edbaea559159fd7a40f2d9ce81f8d157967b",
+      "size": 11032
+    },
+    {
+      "path": "environment_manifest.json",
+      "sha256": "37b8bcd5eb1ba83b77ab01e3d77bc1d9df49d3fd6f8c47809d1e2195b311e224",
+      "size": 1970
+    },
+    {
+      "path": "execution_log.txt",
+      "sha256": "61994785856005446097db858f3e839f0e6d3df4911423826ca587a684577493",
+      "size": 883
+    },
+    {
+      "path": "execution_timestamps.csv",
+      "sha256": "99cef9e755c1db71fd64ddea025c12d0ff73ed3edfb21985e2e49766c20550e0",
+      "size": 4125
+    },
+    {
+      "path": "experiment_configuration.json",
+      "sha256": "6f22fef87e4b89be1bfe65d90efe6ec975aa4b4cae13f8c1162ef14b284290e4",
+      "size": 27089
+    },
+    {
+      "path": "normalized_events.jsonl",
+      "sha256": "c13269aed402930566e20014f4993532d65dac58a9facfdea4449a0b2a29c519",
+      "size": 52466
+    },
+    {
+      "path": "observations.json",
+      "sha256": "422eca38d216b3d8454f441c3fcd568cf6362b42f8bc4361d128f60e587b36f3",
+      "size": 35200
+    },
+    {
+      "path": "outcomes.csv",
+      "sha256": "dc0e9bdb690af72acccac8884451c0e2e1b35f332a8b747948f3701f91eed25b",
+      "size": 64177
+    },
+    {
+      "path": "raw/AN-detection-25d695cb721f.zip",
+      "sha256": "3ef2b1bbb713928de9fd226eb666f7d49fcceec6cd916ca58d9895fe7a3ef518",
+      "size": 45920
+    },
+    {
+      "path": "raw/comparison_run_20261026_054313.csv",
+      "sha256": "9ec22de7669c8f37c8644d92915a408e0c4b5cf92f199b8cc61baffaad3f5ec3",
+      "size": 1175
+    },
+    {
+      "path": "raw/comparison_run_20261026_054313.html",
+      "sha256": "6895051d6f8a6d2da7dab137a3317fdb57482e474a80214a45a4efccf9212f0c",
+      "size": 18274
+    },
+    {
+      "path": "raw/comparison_run_20261026_054313.json",
+      "sha256": "c3fa7e244173da06869855fa6f0cca86891f4bc3c9e8597038b412be7309fc68",
+      "size": 377134
+    },
+    {
+      "path": "raw/comparison_run_20261026_054313.pdf",
+      "sha256": "707ec2fa0356ae20df350eff5c1418711df34fbb403fca0af54e6a3c71bba3f0",
+      "size": 10520
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "c3b0f2148b81cee8d4e6c09c40f833b4e8751a00faa9bc1b307449ce6957135b",
+      "size": 5180
+    },
+    {
+      "path": "raw/module_4103.json",
+      "sha256": "6d7e4ed621ec4b8ba06eba935e35ca964e8ac7c317fcdc84c9f6095bf442c383",
+      "size": 4370
+    },
+    {
+      "path": "raw/powershell_classic.json",
+      "sha256": "d2d9d841fc558ec26a743c2074e57edcb65fa9f94749ecad44e46410b84c6917",
+      "size": 4231
+    },
+    {
+      "path": "raw/powershell_operational.json",
+      "sha256": "7005075d8ec85504c71a7daa548f3ba1b21348f403d8f7f4add28ad19e0ee1f0",
+      "size": 6892
+    },
+    {
+      "path": "raw/preflight.json",
+      "sha256": "21777e7db6b0f0650ef8591ecf40c210d8f576fb62966ea327e50248d1c794c0",
+      "size": 3287
+    },
+    {
+      "path": "raw/report_run_20261026_054313.csv",
+      "sha256": "bab110477fe20eb3b7f06f69303c205a4852f8aea6b537e8556665c81a26e8ac",
+      "size": 3818
+    },
+    {
+      "path": "raw/report_run_20261026_054313.html",
+      "sha256": "79be720cd0e651582725898f9168b87f47cfb242710d4269335eae44644dae22",
+      "size": 32951
+    },
+    {
+      "path": "raw/report_run_20261026_054313.json",
+      "sha256": "c7764399c0c679b4a281061a74745749f2f7b2de18f39dea9d8729c82a02abc7",
+      "size": 82824
+    },
+    {
+      "path": "raw/report_run_20261026_054313.pdf",
+      "sha256": "859707c4e250addfa6cbe836ecde027acf4590151c18bab3199bf4a02b31bf2a",
+      "size": 16318
+    },
+    {
+      "path": "raw/run_summary.json",
+      "sha256": "308e858926c6b07789fe3ae2de0d375c7a8ca9e8800f56a99bed4f11822e5d60",
+      "size": 14059
+    },
+    {
+      "path": "raw/scriptblock_4104.json",
+      "sha256": "a696c7768890d1687305e04e401085b12ef1ed7dc03868816783c400c732227b",
+      "size": 2638
+    },
+    {
+      "path": "raw/security_4688.json",
+      "sha256": "e36e771eede79c3e74266a09ae852e6f562fd2d91fa12ca2634361f6e12bcd39",
+      "size": 11983
+    },
+    {
+      "path": "raw/synthetic_events.json",
+      "sha256": "2cb280e3e32fa1fe3e3b4249a6f9eb5f637d6895716b7d95b8cceaefd2648f38",
+      "size": 357
+    },
+    {
+      "path": "raw/sysmon.json",
+      "sha256": "994b63b61689fd1e4f1f00c9d2df2296b6e0974db70960b1fc61e35f16a477dc",
+      "size": 11229
+    },
+    {
+      "path": "README.txt",
+      "sha256": "05f5f3783464221a16b608e01864a02b2dd3c046861878f337ae248150f02084",
+      "size": 425
+    },
+    {
+      "path": "rules/squ_amsi_001_script_keywords.yml",
+      "sha256": "3fa85a5f23e060b8378bfb25003c47812ca443c3867b0098abf31865db5a9ff5",
+      "size": 2255
+    },
+    {
+      "path": "rules/squ_amsi_002_amsi_memory_access.yml",
+      "sha256": "bfc6034635db2dbaa3728cf6310d1efe59ef45b59cd424de655176a1201c74f2",
+      "size": 1507
+    },
+    {
+      "path": "rules/squ_amsi_003_logging_disruption.yml",
+      "sha256": "932276138014928f6052f1985b425bd1661cf4ae1c1aeea4ef637a82479dbb52",
+      "size": 1395
+    },
+    {
+      "path": "rules/squ_amsi_004_correlated_protect_compile.yml",
+      "sha256": "a64a192146dd131277534997454e434ef0406b1ea456fc5dc97d90cf0c6d70d7",
+      "size": 1875
+    },
+    {
+      "path": "rules/squ_amsi_005_protect_to_executable.yml",
+      "sha256": "ef2068e2cd3ea5afbff196895f947b5cd34fa8ae37e0290231fc6bda007d4600",
+      "size": 1710
+    },
+    {
+      "path": "rules/squ_amsi_006_amsi_reflection.yml",
+      "sha256": "bb62042ba43f157a7d526465b12e9b476621f6b50ef7774c8461ea71b0c02473",
+      "size": 1343
+    },
+    {
+      "path": "rules/squ_amsi_007_powershell_csc.yml",
+      "sha256": "40ffc665e82dd5c39c3e8cd57728d40f5a9295e53631ef516a67f8cde4e1fe83",
+      "size": 1170
+    },
+    {
+      "path": "rules/squ_amsi_008_csc_cvtres.yml",
+      "sha256": "0486eb5efe47d214de0fa738a50e5efbbedea58cf280a056fdf223a2863c67bf",
+      "size": 939
+    },
+    {
+      "path": "rules/squ_amsi_009_sequence_compile_protect.yml",
+      "sha256": "5ebce7b2993d1259a80f828c6400fb5d5d3e6fe16695ca6f0b20d93c614f6d1e",
+      "size": 1292
+    },
+    {
+      "path": "rules/squ_amsi_010_enhanced_sultan_bypass.yml",
+      "sha256": "c428110442a551c56a3cb3cd8fad15a33e941a3cd21661a796947cd686680c87",
+      "size": 2954
+    },
+    {
+      "path": "sensor_configuration.json",
+      "sha256": "dd7b2906f2dd2fb27a5b8fcee63b732752c7872eca275bf1a702aa7081bbff2d",
+      "size": 4341
+    },
+    {
+      "path": "statistics.json",
+      "sha256": "e045f7ad31a52071e035202f56a39b873b710afebed677a59b0186dcefdb745b",
+      "size": 51358
+    }
+  ],
+  "generated_utc": "2026-11-23T10:48:51.664Z",
+  "package_sha256": "d501ff7b3be10662fe862476c763401325d3740809cea2b8f4cd2ec40ae32fc7",
+  "platform_version": "2.0.0",
+  "ruleset_sha256": "7944483735281e93b586aa5a7371bacce8bf77af33f310bf54bddd6c86ef1d25",
+  "run_id": "run_20261026_054313"
+}

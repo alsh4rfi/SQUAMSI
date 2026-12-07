@@ -1,0 +1,332 @@
+{
+ "description": "Hand-written synthetic events with known expected rule matches. Every record is fabricated for testing rule logic; none was collected from a Windows host. All strings are inert text.",
+ "provenance": "synthetic",
+ "events": [
+  {
+   "event_uid": "fx:sb-keyword",
+   "label": "4104 naming an AMSI function as inert text",
+   "sensor_id": "ps_4104",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:01.000000Z",
+   "activity": "script_block",
+   "event_code": 4104,
+   "pid": 100,
+   "execution_id": "fx:1",
+   "fields": {
+    "EventID": 4104,
+    "ScriptBlockText": "$names = 'AmsiScanBuffer','GetProcAddress'  # inert strings"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-005": false,
+    "squ-amsi-006": false
+   }
+  },
+  {
+   "event_uid": "fx:sb-benign",
+   "label": "4104 with ordinary content",
+   "sensor_id": "ps_4104",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:02.000000Z",
+   "activity": "script_block",
+   "event_code": 4104,
+   "pid": 100,
+   "execution_id": "fx:2",
+   "fields": {
+    "EventID": 4104,
+    "ScriptBlockText": "Get-ChildItem | Sort-Object Length"
+   },
+   "expect": {
+    "squ-amsi-001": false,
+    "squ-amsi-005": false,
+    "squ-amsi-006": false
+   }
+  },
+  {
+   "event_uid": "fx:ml-alloc",
+   "label": "4103 Add-Type with read-write allocation only",
+   "sensor_id": "ps_4103",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:03.000000Z",
+   "activity": "module_invocation",
+   "event_code": 4103,
+   "pid": 100,
+   "execution_id": "fx:3",
+   "fields": {
+    "EventID": 4103,
+    "CommandName": "Add-Type",
+    "Payload": "[DllImport(\"kernel32.dll\")] public static extern IntPtr VirtualAlloc(IntPtr a, uint s, uint t, uint p); VirtualAlloc(IntPtr.Zero, 4096, 0x1000, 0x04);"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-005": false
+   }
+  },
+  {
+   "event_uid": "fx:ml-protect-rx",
+   "label": "4103 Add-Type calling VirtualProtect with 0x40",
+   "sensor_id": "ps_4103",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:04.000000Z",
+   "activity": "module_invocation",
+   "event_code": 4103,
+   "pid": 100,
+   "execution_id": "fx:4",
+   "fields": {
+    "EventID": 4103,
+    "CommandName": "Add-Type",
+    "Payload": "[DllImport(\"kernel32.dll\")] public static extern bool VirtualProtect(IntPtr a, uint s, uint n, out uint o); VirtualProtect(mem, 4096, 0x40, out old);"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-005": true
+   }
+  },
+  {
+   "event_uid": "fx:ml-protect-rw",
+   "label": "4103 Add-Type calling VirtualProtect with 0x04 (not executable)",
+   "sensor_id": "ps_4103",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:05.000000Z",
+   "activity": "module_invocation",
+   "event_code": 4103,
+   "pid": 100,
+   "execution_id": "fx:5",
+   "fields": {
+    "EventID": 4103,
+    "CommandName": "Add-Type",
+    "Payload": "[DllImport(\"kernel32.dll\")] public static extern bool VirtualProtect(IntPtr a, uint s, uint n, out uint o); VirtualProtect(mem, 4096, 0x04, out old);"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-005": false
+   }
+  },
+  {
+   "event_uid": "fx:sb-reflection",
+   "label": "4104 naming an AMSI internal member with reflection calls (inert text)",
+   "sensor_id": "ps_4104",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:06.000000Z",
+   "activity": "script_block",
+   "event_code": 4104,
+   "pid": 100,
+   "execution_id": "fx:6",
+   "fields": {
+    "EventID": 4104,
+    "ScriptBlockText": "# documentation sample: 'AmsiUtils' ... GetField('x','NonPublic,Static')"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-006": true
+   }
+  },
+  {
+   "event_uid": "fx:sb-member-only",
+   "label": "4104 naming an AMSI internal member without reflection",
+   "sensor_id": "ps_4104",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:07.000000Z",
+   "activity": "script_block",
+   "event_code": 4104,
+   "pid": 100,
+   "execution_id": "fx:7",
+   "fields": {
+    "EventID": 4104,
+    "ScriptBlockText": "Write-Output 'amsiInitFailed is a field name mentioned in vendor write-ups'"
+   },
+   "expect": {
+    "squ-amsi-001": true,
+    "squ-amsi-006": false
+   }
+  },
+  {
+   "event_uid": "fx:proc-csc",
+   "label": "Sysmon 1: csc.exe started by powershell.exe",
+   "sensor_id": "sysmon",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:08.000000Z",
+   "activity": "process_create",
+   "event_code": 1,
+   "pid": 200,
+   "ppid": 100,
+   "process_name": "csc.exe",
+   "parent_process_name": "powershell.exe",
+   "process_guid": "{fx-200}",
+   "execution_id": "fx:8",
+   "fields": {
+    "EventID": 1,
+    "Image": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+   },
+   "expect": {
+    "squ-amsi-007": true,
+    "squ-amsi-002": false
+   }
+  },
+  {
+   "event_uid": "fx:proc-notepad",
+   "label": "Sysmon 1: notepad.exe started by powershell.exe",
+   "sensor_id": "sysmon",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:09.000000Z",
+   "activity": "process_create",
+   "event_code": 1,
+   "pid": 201,
+   "ppid": 100,
+   "process_name": "notepad.exe",
+   "parent_process_name": "powershell.exe",
+   "process_guid": "{fx-201}",
+   "execution_id": "fx:9",
+   "fields": {
+    "EventID": 1,
+    "Image": "C:\\Windows\\System32\\notepad.exe",
+    "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+   },
+   "expect": {
+    "squ-amsi-007": false
+   }
+  },
+  {
+   "event_uid": "fx:proc-csc-4688",
+   "label": "Security 4688: csc.exe started by pwsh.exe",
+   "sensor_id": "sec_4688",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:10.000000Z",
+   "activity": "process_create",
+   "event_code": 4688,
+   "pid": 202,
+   "ppid": 101,
+   "process_name": "csc.exe",
+   "parent_process_name": "pwsh.exe",
+   "execution_id": "fx:10",
+   "fields": {
+    "EventID": 4688,
+    "Image": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "ParentImage": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+   },
+   "expect": {
+    "squ-amsi-007": true
+   }
+  },
+  {
+   "event_uid": "fx:access-amsi",
+   "label": "Sysmon 10 with a call trace through amsi.dll (fabricated)",
+   "sensor_id": "sysmon",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:11.000000Z",
+   "activity": "process_access",
+   "event_code": 10,
+   "pid": 100,
+   "execution_id": "fx:11",
+   "fields": {
+    "EventID": 10,
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4|C:\\Windows\\SYSTEM32\\amsi.dll+1a2b",
+    "GrantedAccess": "0x1F0FFF40"
+   },
+   "expect": {
+    "squ-amsi-002": true
+   }
+  },
+  {
+   "event_uid": "fx:access-other",
+   "label": "Sysmon 10 with no amsi.dll in the call trace",
+   "sensor_id": "sysmon",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:12.000000Z",
+   "activity": "process_access",
+   "event_code": 10,
+   "pid": 100,
+   "execution_id": "fx:12",
+   "fields": {
+    "EventID": 10,
+    "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4|C:\\Windows\\System32\\KERNELBASE.dll+2c13e",
+    "GrantedAccess": "0x1410"
+   },
+   "expect": {
+    "squ-amsi-002": false
+   }
+  },
+  {
+   "event_uid": "fx:proc-cvtres",
+   "label": "Sysmon 1: cvtres.exe started by csc.exe",
+   "sensor_id": "sysmon",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:13.000000Z",
+   "activity": "process_create",
+   "event_code": 1,
+   "pid": 203,
+   "ppid": 200,
+   "process_name": "cvtres.exe",
+   "parent_process_name": "csc.exe",
+   "process_guid": "{fx-203}",
+   "execution_id": "fx:13",
+   "fields": {
+    "EventID": 1,
+    "Image": "C:\\Windows\\Microsoft.NET\\Framework64\u000b4.0.30319\\cvtres.exe",
+    "ParentImage": "C:\\Windows\\Microsoft.NET\\Framework64\u000b4.0.30319\\csc.exe"
+   },
+   "expect": {
+    "squ-amsi-008": true,
+    "squ-amsi-007": false
+   }
+  },
+  {
+   "event_uid": "fx:svc-stopped",
+   "label": "System 7036: Windows Event Log service stopped (fabricated)",
+   "sensor_id": "system",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:14.000000Z",
+   "activity": "other",
+   "event_code": 7036,
+   "pid": null,
+   "execution_id": "fx:14",
+   "fields": {
+    "EventID": 7036,
+    "param1": "Windows Event Log",
+    "param2": "stopped"
+   },
+   "expect": {
+    "squ-amsi-003": true
+   }
+  },
+  {
+   "event_uid": "fx:svc-running",
+   "label": "System 7036: Windows Event Log service running",
+   "sensor_id": "system",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:15.000000Z",
+   "activity": "other",
+   "event_code": 7036,
+   "pid": null,
+   "execution_id": "fx:15",
+   "fields": {
+    "EventID": 7036,
+    "param1": "Windows Event Log",
+    "param2": "running"
+   },
+   "expect": {
+    "squ-amsi-003": false
+   }
+  },
+  {
+   "event_uid": "fx:svc-other",
+   "label": "System 7036: a different service stopped",
+   "sensor_id": "system",
+   "provenance": "synthetic",
+   "ts_utc": "2026-01-01T00:00:16.000000Z",
+   "activity": "other",
+   "event_code": 7036,
+   "pid": null,
+   "execution_id": "fx:16",
+   "fields": {
+    "EventID": 7036,
+    "param1": "Print Spooler",
+    "param2": "stopped"
+   },
+   "expect": {
+    "squ-amsi-003": false
+   }
+  }
+ ]
+}

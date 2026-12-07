@@ -1,0 +1,47 @@
+title: Memory Protection Change to Executable Requested From PowerShell P/Invoke
+id: df31370a-0b5a-567b-93df-9087608270ff
+name: squ_amsi_005
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: high
+description: >
+  PowerShell script content that defines a VirtualProtect P/Invoke and calls it
+  with an executable page-protection constant (0x10, 0x20, 0x40, 0x80). Adds
+  context to the keyword rule: a read-write allocation does not match, a
+  protection change to executable does. Content-based - it describes what the
+  script asks for, not which address is affected.
+references:
+  - https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection_scriptblock:
+    EventID: 4104
+    ScriptBlockText|contains: 'DllImport'
+    ScriptBlockText|re: 'VirtualProtect\s*\([^)]*,\s*0x(10|20|40|80)\s*,'
+  selection_module:
+    EventID: 4103
+    Payload|contains: 'DllImport'
+    Payload|re: 'VirtualProtect\s*\([^)]*,\s*0x(10|20|40|80)\s*,'
+  condition: 1 of selection_*
+falsepositives:
+  - Legitimate native-interop tooling that changes page protection (JIT helpers, hooking frameworks, some installers)
+  - Security research and training scripts
+platform:
+  ref: squ-amsi-005
+  version: "1.0.0"
+  tier: 2
+  confidence: medium
+  requires: [[ps_4104, ps_4103]]
+  needs_content: true
+  changes: "v1.0.0 (2026-11-23): new rule."
+  blind_spots:
+    - Protection constant held in a variable or computed at run time
+    - Protection change made through a different API
+    - Content cut by log truncation before the call site

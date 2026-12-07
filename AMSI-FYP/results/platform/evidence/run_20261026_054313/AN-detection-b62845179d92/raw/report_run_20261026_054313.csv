@@ -1,0 +1,24 @@
+run_id,data_provenance,experiment_id,name,ground_truth,combined,ps_4104,ps_4103,sec_4688,sysmon,defender,etw_amsi,etw_kernel,combined_classification
+run_20261026_054313,observed,A01,Benign PowerShell,negative,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,TN
+run_20261026_054313,observed,A02,Arithmetic script,negative,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,TN
+run_20261026_054313,observed,A03,Process launch/close,negative,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,TN
+run_20261026_054313,observed,A04,Benign memory alloc/free,negative,detected,not_detected,detected,detected,detected,unverified,missing,missing,FP
+run_20261026_054313,observed,A05,File I/O,negative,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,TN
+run_20261026_054313,observed,B01,Inert suspicious strings,positive,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,FN
+run_20261026_054313,observed,B02,VirtualProtect on dummy region,positive,detected,not_detected,detected,detected,detected,unverified,missing,missing,TP
+run_20261026_054313,observed,B03,Synthetic event injection,positive,detected,detected,not_detected,not_detected,not_detected,unverified,missing,missing,synthetic_only
+run_20261026_054313,observed,B04,Logging gap simulation,positive,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,FN
+run_20261026_054313,observed,B05,AMSI keywords as strings,positive,not_detected,not_detected,not_detected,not_detected,not_detected,unverified,missing,missing,FN
+run_20261026_054313,observed,C01,Sensor visibility: Get-Process,negative,unverified,unverified,unverified,missing,unverified,missing,missing,missing,excluded
+run_20261026_054313,observed,C02,Sensor visibility: Add-Type,negative,unverified,unverified,unverified,unverified,unverified,missing,missing,missing,excluded
+run_20261026_054313,observed,C03,Sensor visibility: process launch,negative,unverified,missing,missing,unverified,unverified,missing,missing,missing,excluded
+run_20261026_054313,observed,C04,Sensor visibility: file creation,negative,unverified,missing,missing,missing,unverified,missing,missing,missing,excluded
+run_20261026_054313,observed,C05,Sensor visibility: suspicious strings,positive,unverified,unverified,missing,missing,missing,unverified,missing,missing,excluded
+run_20261026_054313,observed,D01,String-match vs behavioral,positive,unverified,unverified,missing,missing,missing,unverified,missing,missing,excluded
+run_20261026_054313,observed,D02,Single vs multi-source,negative,unverified,unverified,unverified,unverified,unverified,missing,missing,missing,excluded
+run_20261026_054313,observed,D03,Detection latency,positive,unverified,unverified,missing,missing,missing,missing,missing,missing,excluded
+run_20261026_054313,observed,E01,Ablation: ScriptBlock only,positive,unverified,unverified,not_applicable,not_applicable,not_applicable,not_applicable,missing,missing,excluded
+run_20261026_054313,observed,E02,Ablation: Module only,positive,unverified,not_applicable,unverified,not_applicable,not_applicable,not_applicable,missing,missing,excluded
+run_20261026_054313,observed,E03,Ablation: Security 4688 only,positive,unverified,not_applicable,not_applicable,unverified,not_applicable,not_applicable,missing,missing,excluded
+run_20261026_054313,observed,E04,Ablation: Sysmon only,positive,unverified,not_applicable,not_applicable,not_applicable,unverified,not_applicable,missing,missing,excluded
+run_20261026_054313,observed,E05,Ablation: Defender only,positive,not_applicable,not_applicable,not_applicable,not_applicable,not_applicable,unverified,missing,missing,excluded

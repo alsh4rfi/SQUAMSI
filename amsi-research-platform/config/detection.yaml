@@ -1,0 +1,66 @@
+# Detection Rule Configuration
+
+schema_version: "1.0"
+
+rule_directories:
+  sigma: "detection-rules/sigma"
+  windows: "detection-rules/windows"
+  hunting: "detection-rules/hunting-queries"
+
+severity_levels:
+  - name: "critical"
+    threshold: 90
+    description: "High-confidence indicator of active tampering attempt"
+  - name: "high"
+    threshold: 70
+    description: "Strong indicator requiring investigation"
+  - name: "medium"
+    threshold: 40
+    description: "Moderate indicator, may be benign in certain contexts"
+  - name: "low"
+    threshold: 10
+    description: "Informational, useful for correlation"
+
+validation:
+  require_positive_test: true
+  require_negative_test: true
+  require_false_positive_notes: true
+  mark_unvalidated: true
+
+rule_metadata_fields:
+  required:
+    - rule_id
+    - title
+    - description
+    - data_sources
+    - severity
+    - query
+    - test_cases
+    - false_positive_notes
+    - known_limitations
+  optional:
+    - investigation_guidance
+    - recommended_response
+    - mitre_attack_mapping
+    - version
+    - changelog
+
+output:
+  formats:
+    - "yaml"      # Sigma-compatible YAML
+    - "kql"       # Kusto Query Language (for reference)
+    - "powershell" # Native PowerShell queries for Get-WinEvent
+  export_dir: "results/detection"
+
+evaluation:
+  datasets:
+    - "data/synthetic/baseline_events.jsonl"
+    - "data/synthetic/suspicious_events.jsonl"
+  metrics:
+    - precision
+    - recall
+    - specificity
+    - f1_score
+    - false_positive_rate
+    - detection_latency_seconds
+  confidence_interval: 0.95

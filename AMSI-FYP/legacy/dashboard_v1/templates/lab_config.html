@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Lab Configuration — AMSI Research Platform{% endblock %}
+{% block page_title %}Laboratory Configuration{% endblock %}
+{% block breadcrumb %}Configuration / Lab Config{% endblock %}
+
+{% block content %}
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Experiment Configuration</h2></div>
+        <div class="card-body">
+            {% if config_text %}
+            <div class="code-block">{{ config_text }}</div>
+            {% else %}
+            <div class="empty-state"><p>No experiment configuration found</p></div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Preflight Manifest</h2></div>
+        <div class="card-body">
+            {% if preflight %}
+            <div class="stat-row"><span class="stat-label">OS</span><span class="stat-value">{{ preflight.get('os', {}).get('caption', 'N/A') }}</span></div>
+            <div class="stat-row"><span class="stat-label">PowerShell</span><span class="stat-value">{{ preflight.get('powershell', {}).get('version', 'N/A') }}</span></div>
+            <div class="stat-row">
+                <span class="stat-label">Defender</span>
+                <span class="stat-value"><span class="badge {% if preflight.get('defender', {}).get('enabled') %}badge-success{% else %}badge-danger{% endif %}">{% if preflight.get('defender', {}).get('enabled') %}Enabled{% else %}Disabled{% endif %}</span></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Sysmon</span>
+                <span class="stat-value"><span class="badge {% if preflight.get('sysmon', {}).get('installed') %}badge-success{% else %}badge-muted{% endif %}">{% if preflight.get('sysmon', {}).get('installed') %}Installed{% else %}Not Installed{% endif %}</span></span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">ScriptBlock Logging</span>
+                <span class="stat-value"><span class="badge {% if preflight.get('logging', {}).get('scriptblock_logging') %}badge-success{% else %}badge-warning{% endif %}">{% if preflight.get('logging', {}).get('scriptblock_logging') %}Enabled{% else %}Disabled{% endif %}</span></span>
+            </div>
+            {% else %}
+            <div class="empty-state"><p>No preflight data available</p></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if lab_setup %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Lab Setup Notes</h2></div>
+    <div class="card-body"><div class="code-block">{{ lab_setup }}</div></div>
+</div>
+{% endif %}
+{% endblock %}

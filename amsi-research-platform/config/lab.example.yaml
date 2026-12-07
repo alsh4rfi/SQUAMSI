@@ -1,0 +1,64 @@
+# Lab Configuration — AMSI Research Platform
+# Copy to lab.yaml and fill in your environment details.
+# NEVER store passwords or tokens in this file.
+
+lab:
+  name: "amsi-eval-lab"
+  description: "Controlled Windows 11 laboratory for AMSI telemetry evaluation"
+
+target:
+  hostname: ""          # VM hostname (discovered by preflight)
+  address: ""           # IP or FQDN — fill after provisioning
+  port: 3389            # RDP port
+  os_edition: ""        # e.g. "Windows 11 Pro 23H2" — verified by preflight
+  # Credentials: authenticate interactively via RDP.
+  # Do NOT add username or password fields here.
+
+defender:
+  expect_enabled: true
+  realtime_protection: true
+  cloud_protection: true
+  tamper_protection: true
+  # These are expected states; preflight verifies actual state.
+
+logging:
+  powershell:
+    script_block_logging: true    # Event ID 4104
+    module_logging: true          # Event ID 4103
+    transcription: false          # Optional — enable if needed
+  windows_event_log:
+    channels:
+      - "Security"
+      - "Microsoft-Windows-PowerShell/Operational"
+      - "Microsoft-Windows-Windows Defender/Operational"
+      - "Microsoft-Windows-Sysmon/Operational"
+  etw:
+    providers:
+      - name: "Microsoft-Antimalware-Scan-Interface"
+        guid: "{2A576B87-09A7-520E-C21A-4942F0271D67}"
+      - name: "Microsoft-Windows-PowerShell"
+        guid: "{A0C1853B-5C40-4B15-8766-3CF1C58F985A}"
+      - name: "Microsoft-Windows-Kernel-Audit-API-Calls"
+        guid: "{E02A841C-75A3-4FA7-AFC8-AE09CF9B7F23}"
+
+sensors:
+  sysmon:
+    expected: true
+    config_path: ""     # Path to Sysmon config XML on the target
+  edr:
+    available: false
+    product: ""
+    # Set to true only if authorised EDR access is confirmed
+
+experiments:
+  isolation:
+    mode: "single-vm"   # Options: single-vm, nested-vm, network-isolated
+    allow_internet: false
+  safety:
+    max_concurrent_tests: 1
+    require_cleanup: true
+    abort_on_defender_alert: true
+  timing:
+    default_timeout_seconds: 60
+    cooldown_between_tests_seconds: 10
+    max_run_duration_minutes: 120

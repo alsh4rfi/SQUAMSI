@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMSI Research &amp; Evaluation Platform</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ version }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <a class="brand" href="/" data-link>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 27 6.6v8.2c0 6.6-4.4 12.2-11 14.7C9.4 27 5 21.4 5 14.8V6.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10.5 16.5h3l1.8-4.5 2.6 8 1.7-3.5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text"><b>AMSI Research</b><small>Evaluation Platform</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      {% set ns = namespace(group='') %}
+      {% for key, route, title, group in pages %}
+        {% if group != ns.group %}{% set ns.group = group %}<div class="nav-group">{{ group }}</div>{% endif %}
+        <a class="nav-item" href="{{ route }}" data-link data-page="{{ key }}"><span class="nav-icon" data-icon="{{ key }}"></span><span>{{ title }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot">
+      <div>SQU · COMP5900 · v{{ version }}</div>
+      <div class="muted">Defensive research. No bypass is implemented or executed.</div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <button class="icon-btn only-narrow" id="menu-btn" aria-label="Toggle navigation" data-icon="menu"></button>
+    <div class="top-title"><span id="page-title">Overview</span></div>
+    <div class="top-items">
+      <label class="top-select" title="Dataset shown on pages that display one run">
+        <span class="top-label">Dataset</span>
+        <select id="run-select" aria-label="Dataset"></select>
+      </label>
+      <a class="chip" id="chip-lab" href="/lab-config" data-link title="Lab environment the selected dataset was collected on"><span data-icon="server"></span><span class="chip-text">Lab</span></a>
+      <a class="chip" id="chip-collection" href="/live" data-link title="Data collection status"><span class="dot"></span><span class="chip-text">Historical data</span></a>
+      <a class="chip" id="chip-job" href="/experiments" data-link title="Experiment execution status"><span data-icon="play"></span><span class="chip-text">No job running</span></a>
+      <button class="icon-btn" id="notif-btn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false"><span data-icon="bell"></span><span class="count" id="notif-count" hidden>0</span></button>
+      <a class="icon-btn" id="user-btn" href="/settings" data-link aria-label="User settings" title="User settings"><span data-icon="user"></span></a>
+    </div>
+  </header>
+
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+
+<div class="popover" id="notif-pop" hidden role="dialog" aria-label="Notifications"></div>
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <header class="drawer-head"><h2 id="drawer-title"></h2><button class="icon-btn" id="drawer-close" aria-label="Close panel" data-icon="x"></button></header>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<div class="modal-scrim" id="modal-scrim" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2><div id="modal-body"></div>
+    <div class="modal-actions"><button class="btn" id="modal-cancel">Cancel</button><button class="btn primary" id="modal-ok">Confirm</button></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip" hidden role="tooltip"></div>
+
+<script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}?v={{ version }}"></script>
+</body>
+</html>

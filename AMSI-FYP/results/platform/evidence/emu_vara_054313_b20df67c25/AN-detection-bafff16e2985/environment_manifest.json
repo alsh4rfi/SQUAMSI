@@ -1,0 +1,70 @@
+{
+  "collected_for_run": "run_20261026_054313",
+  "manifest": {
+    "architecture": "AMD64",
+    "defender_engine_version": "1.1.26100.4",
+    "defender_platform_version": "4.18.26090.9",
+    "defender_realtime": true,
+    "defender_signature_version": "1.461.211.0",
+    "defender_tamper_protection": true,
+    "disk": {
+      "free_gb": 92.1,
+      "root": "C:\\",
+      "used_gb": 34.4
+    },
+    "etw_providers": {
+      "Microsoft-Antimalware-Scan-Interface": true,
+      "Microsoft-Windows-Kernel-Audit-API-Calls": true,
+      "Microsoft-Windows-PowerShell": true
+    },
+    "event_channels": {
+      "Application": {
+        "enabled": true,
+        "records": 530
+      },
+      "Microsoft-Windows-PowerShell/Operational": {
+        "enabled": true,
+        "records": 496
+      },
+      "Microsoft-Windows-Sysmon/Operational": {
+        "enabled": true,
+        "records": 49
+      },
+      "Microsoft-Windows-Windows Defender/Operational": {
+        "enabled": true,
+        "records": 665
+      },
+      "Security": {
+        "enabled": true,
+        "records": 35513
+      },
+      "System": {
+        "enabled": true,
+        "records": 529
+      },
+      "Windows PowerShell": {
+        "enabled": true,
+        "records": 114
+      }
+    },
+    "firewall_profiles": "Domain=True; Private=True; Public=True",
+    "hostname": "amsi-lab-vm",
+    "ip_addresses": "Ethernet:172.16.0.4",
+    "is_admin": true,
+    "module_logging": true,
+    "os_build": "26200",
+    "os_caption": "Microsoft Windows 11 Pro",
+    "os_version": "10.0.26200",
+    "ps_edition": "Desktop",
+    "ps_version": "5.1.26100.9711",
+    "run_id": "run_20261026_054313",
+    "scriptblock_logging": true,
+    "sysmon_installed": true,
+    "sysmon_status": "Running",
+    "timestamp_utc": "2026-10-26T12:43:13.5043799Z",
+    "timezone": "Pacific Standard Time",
+    "utc_offset": "-08:00:00"
+  },
+  "note": "Emulated run: this is the manifest of the lab run whose telemetry was replayed. Nothing was executed for the emulation.",
+  "sha256": "d082cb2c98112bc44a8f02521847f541e39f79c93c6288805e2f7d4ed4cdb4d9"
+}

@@ -1,0 +1,90 @@
+﻿[
+    {
+        "Id":  5,
+        "Message":  "Process terminated:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.703\r\nProcessGuid: {40e7caab-4af3-6adf-320c-000000000400}\r\nProcessId: 4848\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.7034949Z",
+        "RecordId":  67
+    },
+    {
+        "Id":  5,
+        "Message":  "Process terminated:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.695\r\nProcessGuid: {40e7caab-4af3-6adf-330c-000000000400}\r\nProcessId: 9236\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe\r\nUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.6972720Z",
+        "RecordId":  66
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.679\r\nProcessGuid: {40e7caab-4af3-6adf-330c-000000000400}\r\nProcessId: 9236\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe\r\nFileVersion: 14.29.30154.0 built by: cloudtest\r\nDescription: Microsoft® Resource File To COFF Object Conversion Utility\r\nProduct: Microsoft® .NET Framework\r\nCompany: Microsoft Corporation\r\nOriginalFileName: CVTRES.EXE\r\nCommandLine: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe /NOLOGO /READONLY /MACHINE:IX86 \"/OUT:C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\RESFE10.tmp\" \"c:\\Users\\qusay_ad\\AppData\\Local\\Temp\\j5mj1k0y\\CSCAFE2AECA772449D982286F2A668662CC.TMP\"\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=1502B95D0203FFDD269FC0880FB9DD1FF56166D0A9B06ABC3502A2FD3CA40E41\r\nParentProcessGuid: {40e7caab-4af3-6adf-320c-000000000400}\r\nParentProcessId: 4848\r\nParentImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nParentCommandLine: \"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\j5mj1k0y\\j5mj1k0y.cmdline\"\r\nParentUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.6830670Z",
+        "RecordId":  65
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.632\r\nProcessGuid: {40e7caab-4af3-6adf-320c-000000000400}\r\nProcessId: 4848\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nFileVersion: 4.8.9221.0 built by: NET481REL1LAST_25H2\r\nDescription: Visual C# Command Line Compiler\r\nProduct: Microsoft® .NET Framework\r\nCompany: Microsoft Corporation\r\nOriginalFileName: csc.exe\r\nCommandLine: \"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\j5mj1k0y\\j5mj1k0y.cmdline\"\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=46809206887326D2D24DB1EFF1F3064DE972C3451ABE766B49111450A5E08E00\r\nParentProcessGuid: {40e7caab-4ad5-6adf-260c-000000000400}\r\nParentProcessId: 11752\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ep bypass -f \"\\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\"\r\nParentUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.6374588Z",
+        "RecordId":  64
+    },
+    {
+        "Id":  5,
+        "Message":  "Process terminated:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.570\r\nProcessGuid: {40e7caab-4af3-6adf-300c-000000000400}\r\nProcessId: 10736\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.5724885Z",
+        "RecordId":  63
+    },
+    {
+        "Id":  5,
+        "Message":  "Process terminated:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.562\r\nProcessGuid: {40e7caab-4af3-6adf-310c-000000000400}\r\nProcessId: 5020\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe\r\nUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.5638442Z",
+        "RecordId":  62
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.542\r\nProcessGuid: {40e7caab-4af3-6adf-310c-000000000400}\r\nProcessId: 5020\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe\r\nFileVersion: 14.29.30154.0 built by: cloudtest\r\nDescription: Microsoft® Resource File To COFF Object Conversion Utility\r\nProduct: Microsoft® .NET Framework\r\nCompany: Microsoft Corporation\r\nOriginalFileName: CVTRES.EXE\r\nCommandLine: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\cvtres.exe /NOLOGO /READONLY /MACHINE:IX86 \"/OUT:C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\RESFD93.tmp\" \"c:\\Users\\qusay_ad\\AppData\\Local\\Temp\\w0ku20sy\\CSC6296EEBA490B43F3819ECE6EDEDEDC14.TMP\"\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=1502B95D0203FFDD269FC0880FB9DD1FF56166D0A9B06ABC3502A2FD3CA40E41\r\nParentProcessGuid: {40e7caab-4af3-6adf-300c-000000000400}\r\nParentProcessId: 10736\r\nParentImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nParentCommandLine: \"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\w0ku20sy\\w0ku20sy.cmdline\"\r\nParentUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.5463120Z",
+        "RecordId":  61
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.494\r\nProcessGuid: {40e7caab-4af3-6adf-300c-000000000400}\r\nProcessId: 10736\r\nImage: C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\r\nFileVersion: 4.8.9221.0 built by: NET481REL1LAST_25H2\r\nDescription: Visual C# Command Line Compiler\r\nProduct: Microsoft® .NET Framework\r\nCompany: Microsoft Corporation\r\nOriginalFileName: csc.exe\r\nCommandLine: \"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe\" /noconfig /fullpaths @\"C:\\Users\\qusay_ad\\AppData\\Local\\Temp\\w0ku20sy\\w0ku20sy.cmdline\"\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=46809206887326D2D24DB1EFF1F3064DE972C3451ABE766B49111450A5E08E00\r\nParentProcessGuid: {40e7caab-4ad5-6adf-260c-000000000400}\r\nParentProcessId: 11752\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ep bypass -f \"\\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\"\r\nParentUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.5008160Z",
+        "RecordId":  60
+    },
+    {
+        "Id":  5,
+        "Message":  "Process terminated:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:31.471\r\nProcessGuid: {40e7caab-4af1-6adf-2f0c-000000000400}\r\nProcessId: 7772\r\nImage: C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2607.14.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe\r\nUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:31.4790324Z",
+        "RecordId":  59
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:29.463\r\nProcessGuid: {40e7caab-4af1-6adf-2f0c-000000000400}\r\nProcessId: 7772\r\nImage: C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2607.14.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe\r\nFileVersion: -\r\nDescription: -\r\nProduct: -\r\nCompany: -\r\nOriginalFileName: -\r\nCommandLine: \"C:\\Windows\\system32\\notepad.exe\" \r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=03745E9E21684C0E6D9FDC50D91CAA0935F4BAF50F626C11987AB7D6991D58D1\r\nParentProcessGuid: {40e7caab-4ad5-6adf-260c-000000000400}\r\nParentProcessId: 11752\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ep bypass -f \"\\\\tsclient\\C\\Users\\Abdullah IT\\Documents\\Abdullah\\Abdullah\\Personal\\SQU\\amsi-research-platform\\scripts\\preflight\\full_lab_run.ps1\"\r\nParentUser: amsi-lab-vm\\qusay_ad",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:29.4668701Z",
+        "RecordId":  58
+    },
+    {
+        "Id":  1,
+        "Message":  "Process Create:\r\nRuleName: -\r\nUtcTime: 2026-10-26 12:43:29.427\r\nProcessGuid: {40e7caab-4af1-6adf-2e0c-000000000400}\r\nProcessId: 5816\r\nImage: C:\\Windows\\System32\\smartscreen.exe\r\nFileVersion: 10.0.26100.9711 (WinBuild.160101.0800)\r\nDescription: Windows Defender SmartScreen\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: smartscreen.exe\r\nCommandLine: C:\\Windows\\System32\\smartscreen.exe -Embedding\r\nCurrentDirectory: C:\\Windows\\system32\\\r\nUser: amsi-lab-vm\\qusay_ad\r\nLogonGuid: {40e7caab-af8e-6add-e167-cc0000000000}\r\nLogonId: 0xCC67E1\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA256=7B11848CBE51FE4A1B69440830BDE138A0D0C6426D6658C4570223D0D0DF114B\r\nParentProcessGuid: {40e7caab-a8b0-6add-0f00-000000000400}\r\nParentProcessId: 560\r\nParentImage: C:\\Windows\\System32\\svchost.exe\r\nParentCommandLine: C:\\Windows\\system32\\svchost.exe -k DcomLaunch -p\r\nParentUser: NT AUTHORITY\\SYSTEM",
+        "LevelDisplayName":  "Information",
+        "ProcessId":  3176,
+        "TimeCreated":  "2026-10-26T12:43:29.4292721Z",
+        "RecordId":  57
+    }
+]

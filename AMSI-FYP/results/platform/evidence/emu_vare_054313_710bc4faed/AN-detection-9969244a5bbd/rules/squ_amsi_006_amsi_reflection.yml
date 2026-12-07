@@ -1,0 +1,46 @@
+title: AMSI Internals Referenced Together With Reflection Access
+id: ee847ad0-7d76-5bb9-a74a-708d4d0ea17e
+name: squ_amsi_006
+author: SQU FYP Team (COMP5900)
+date: 2026-10-26
+modified: 2026-11-23
+status: experimental
+level: high
+description: >
+  PowerShell script content that names AMSI internal members together with
+  reflection calls that read or set non-public fields. No collected experiment
+  produces such content in a logged script block; the rule is validated against
+  labelled fixtures only.
+references:
+  - https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/defense_evasion_amsi_bypass_powershell
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  amsi_member:
+    ScriptBlockText|contains:
+      - 'AmsiUtils'
+      - 'amsiInitFailed'
+      - 'amsiContext'
+  reflection:
+    ScriptBlockText|contains:
+      - 'NonPublic'
+      - 'GetField'
+      - 'SetValue'
+  condition: amsi_member and reflection
+falsepositives:
+  - Detection content and documentation that quote the pattern
+  - Authorised red-team activity
+platform:
+  ref: squ-amsi-006
+  version: "1.0.0"
+  tier: 2
+  confidence: medium
+  requires: [[ps_4104]]
+  needs_content: true
+  changes: "v1.0.0 (2026-11-23): new rule."
+  blind_spots:
+    - Member names assembled at run time

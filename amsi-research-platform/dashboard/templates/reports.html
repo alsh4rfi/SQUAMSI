@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Reports — AMSI Research Platform{% endblock %}
+{% block page_title %}Reports & Deliverables{% endblock %}
+{% block breadcrumb %}Outputs / Reports{% endblock %}
+
+{% block content %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Report Files</h2></div>
+    <div class="card-body">
+        {% if report_files %}
+        <table class="data-table">
+            <thead><tr><th>File</th><th>Type</th><th>Size</th><th>Modified</th></tr></thead>
+            <tbody>
+            {% for f in report_files %}
+            <tr>
+                <td><strong>{{ f.name }}</strong></td>
+                <td><span class="badge badge-info">{{ f.type }}</span></td>
+                <td>{% if f.size > 1048576 %}{{ "%.1f"|format(f.size / 1048576) }} MB{% else %}{{ "%.0f"|format(f.size / 1024) }} KB{% endif %}</td>
+                <td>{{ f.modified }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No report files found</p></div>
+        {% endif %}
+    </div>
+</div>
+
+{% if figures %}
+<div class="card mb-24">
+    <div class="card-header"><h2>Chart Gallery</h2></div>
+    <div class="card-body">
+        <div class="chart-grid">
+            {% for f in figures %}
+            <div class="chart-card">
+                <img src="{{ url_for('chart_image', filename=f) }}" alt="{{ f }}">
+                <div class="chart-label">{{ f.replace('.png','').replace('_',' ')|title }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

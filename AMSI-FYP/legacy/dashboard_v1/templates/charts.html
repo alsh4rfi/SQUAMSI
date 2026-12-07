@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Charts — AMSI Research Platform{% endblock %}
+{% block page_title %}Research Charts{% endblock %}
+{% block breadcrumb %}Outputs / Charts{% endblock %}
+
+{% block content %}
+{% if chart_files %}
+<div class="chart-grid">
+    {% for f in chart_files %}
+    <div class="chart-card">
+        <img src="{{ url_for('chart_image', filename=f) }}" alt="{{ f }}">
+        <div class="chart-label">{{ f.replace('.png','').replace('_',' ')|title }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>No chart images found in reports/figures/</p></div>
+{% endif %}
+{% endblock %}

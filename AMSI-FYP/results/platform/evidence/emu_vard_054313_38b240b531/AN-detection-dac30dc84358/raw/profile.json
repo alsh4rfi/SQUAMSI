@@ -1,0 +1,27 @@
+{
+  "run_id": "emu_vard_054313_38b240b531",
+  "profile_id": "VAR-D",
+  "profile_name": "Variant D — Contextual Behaviour Profile",
+  "hypothesis": "Moving process evidence outside the correlation window, and separately changing the process context the rules key on, each removes the correlated and behavioural detections while the content-context rule is unchanged.",
+  "variables": {
+    "script_content": "recorded",
+    "content_withheld_sensors": [],
+    "sensors_unavailable": [],
+    "timing_profile": "stretched",
+    "timing_offset_s": 45,
+    "event_sequence": "recorded",
+    "process_context": "relabelled",
+    "include_synthetic": true,
+    "correlation_strategy": "standard"
+  },
+  "customised": false,
+  "reference_run_id": "run_20261026_054313",
+  "reference_dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+  "transformation_log": [
+    "process-sensor events shifted by +45 s",
+    "host process label 'powershell.exe' replaced by 'research-host.exe' on derived process events",
+    "1 labelled synthetic record added to B01 (detections resting on it are reported separately)"
+  ],
+  "safety": "analysis-only: replays recorded telemetry; executes nothing on any host",
+  "nature": "behavioural emulation over recorded telemetry; not a bypass; nothing executed on any host"
+}

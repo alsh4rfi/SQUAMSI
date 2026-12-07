@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Variant Laboratory — AMSI Research Platform{% endblock %}
+{% block page_title %}Variant Laboratory{% endblock %}
+{% block breadcrumb %}Research / Variant Lab{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card blue">
+        <div class="kpi-label">Total Variants</div>
+        <div class="kpi-value blue">{{ summary.total_variants }}</div>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">Base Tests</div>
+        <div class="kpi-value green">{{ summary.by_base_test|length }}</div>
+    </div>
+    <div class="kpi-card purple">
+        <div class="kpi-label">Variant Profiles</div>
+        <div class="kpi-value purple">{{ profiles|length }}</div>
+    </div>
+</div>
+
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>Variants by Profile</h2></div>
+        <div class="card-body">
+            {% for profile, count in summary.by_profile.items() %}
+            <div class="stat-row">
+                <span class="stat-label">{{ profile.replace('_', ' ')|title }}</span>
+                <span class="stat-value">
+                    <div class="progress-bar" style="width:120px;display:inline-block;vertical-align:middle">
+                        <div class="fill blue" style="width:{{ (count / summary.total_variants * 100) if summary.total_variants > 0 else 0 }}%"></div>
+                    </div>
+                    <span style="margin-left:8px">{{ count }}</span>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Variants by Base Test</h2></div>
+        <div class="card-body">
+            {% for base_id, count in summary.by_base_test.items() %}
+            <div class="stat-row">
+                <span class="stat-label">{{ base_id }}</span>
+                <span class="stat-value">{{ count }} variants</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Generated Variant Matrix</h2></div>
+    <div class="card-body" style="max-height:600px;overflow-y:auto">
+        <table class="data-table">
+            <thead><tr><th>Base</th><th>Variant ID</th><th>Profile</th><th>Transform</th><th>Command Preview</th><th>Hash</th></tr></thead>
+            <tbody>
+            {% for v in variants %}
+            <tr>
+                <td>{{ v.base_test_id }}</td>
+                <td><strong>{{ v.variant_id }}</strong></td>
+                <td><span class="badge badge-info">{{ v.profile.replace('_', ' ')|title }}</span></td>
+                <td style="font-size:12px">{{ v.description }}</td>
+                <td><code style="font-size:11px;color:var(--text-secondary)">{{ v.command_preview }}</code></td>
+                <td style="font-size:11px;font-family:monospace;color:var(--text-muted)">{{ v.provenance_hash }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Profile Descriptions</h2></div>
+    <div class="card-body">
+        <div class="stat-row"><span class="stat-label">String Variant</span><span class="stat-value" style="font-size:12px">Keyword casing, concatenation, encoding changes</span></div>
+        <div class="stat-row"><span class="stat-label">Timing Variant</span><span class="stat-value" style="font-size:12px">Delay insertion, rapid-fire execution, sequencing</span></div>
+        <div class="stat-row"><span class="stat-label">Context Variant</span><span class="stat-value" style="font-size:12px">ScriptBlock, function, module wrapping</span></div>
+        <div class="stat-row"><span class="stat-label">Encoding Variant</span><span class="stat-value" style="font-size:12px">Base64, hex encoding with runtime decode</span></div>
+        <div class="stat-row"><span class="stat-label">Evasion Variant</span><span class="stat-value" style="font-size:12px">Variable indirection, format strings, string replacement</span></div>
+    </div>
+</div>
+{% endblock %}

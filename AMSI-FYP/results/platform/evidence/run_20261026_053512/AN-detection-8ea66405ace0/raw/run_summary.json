@@ -1,0 +1,119 @@
+﻿{
+    "output_directory":  "C:\\amsi-research-output\\run_20261026_053512",
+    "end_time":  "2026-10-26T12:35:38.6298748Z",
+    "passed":  10,
+    "duration_seconds":  26.5,
+    "total_tests":  10,
+    "test_results":  [
+                         {
+                             "test_id":  "A01",
+                             "name":  "Benign PowerShell",
+                             "safety":  "benign",
+                             "category":  "group_a_baseline",
+                             "start":  "2026-10-26T05:35:27.0961577-07:00",
+                             "end":  "2026-10-26T05:35:27.1042259-07:00",
+                             "status":  "passed"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:27.1062369-07:00",
+                             "test_id":  "A02",
+                             "safety":  "benign",
+                             "category":  "group_a_baseline",
+                             "name":  "Arithmetic script",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:28.0914868-07:00",
+                             "output":  "sum=10100"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:28.0914868-07:00",
+                             "test_id":  "A03",
+                             "safety":  "benign",
+                             "category":  "group_a_baseline",
+                             "name":  "Process launch/close",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:30.1956608-07:00",
+                             "process_id":  4680
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:30.1996769-07:00",
+                             "test_id":  "A04",
+                             "safety":  "benign",
+                             "category":  "group_a_baseline",
+                             "name":  "Benign memory alloc/free",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:30.3186793-07:00",
+                             "output":  "allocated_and_freed_byte=65"
+                         },
+                         {
+                             "test_id":  "A05",
+                             "name":  "File I/O",
+                             "safety":  "benign",
+                             "category":  "group_a_baseline",
+                             "start":  "2026-10-26T05:35:30.3206850-07:00",
+                             "end":  "2026-10-26T05:35:30.3324686-07:00",
+                             "status":  "passed"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:30.3344728-07:00",
+                             "test_id":  "B01",
+                             "safety":  "simulation",
+                             "category":  "group_b_suspicious",
+                             "name":  "Inert suspicious strings",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:30.3344728-07:00",
+                             "output":  "6 inert string references logged"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:30.3344728-07:00",
+                             "test_id":  "B02",
+                             "safety":  "simulation",
+                             "category":  "group_b_suspicious",
+                             "name":  "VirtualProtect on dummy region",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:30.4420313-07:00",
+                             "output":  "vp_called=True,old_protect=4"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:30.4440363-07:00",
+                             "test_id":  "B03",
+                             "safety":  "simulation",
+                             "category":  "group_b_suspicious",
+                             "name":  "Synthetic event injection",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:30.4540797-07:00",
+                             "output":  "Written to C:\\amsi-research-output\\run_20261026_053512\\synthetic_events.json"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:30.4540797-07:00",
+                             "test_id":  "B04",
+                             "safety":  "simulation",
+                             "category":  "group_b_suspicious",
+                             "name":  "Logging gap simulation",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:33.4709438-07:00",
+                             "output":  "pre=828,post=828"
+                         },
+                         {
+                             "start":  "2026-10-26T05:35:33.4709438-07:00",
+                             "test_id":  "B05",
+                             "safety":  "simulation",
+                             "category":  "group_b_suspicious",
+                             "name":  "AMSI keywords as strings",
+                             "status":  "passed",
+                             "end":  "2026-10-26T05:35:33.4854153-07:00",
+                             "output":  "11 keywords referenced as inert strings"
+                         }
+                     ],
+    "run_id":  "run_20261026_053512",
+    "failed":  0,
+    "start_time":  "2026-10-26T12:35:12.1274906Z",
+    "files_created":  [
+                          "module_4103.json",
+                          "powershell_classic.json",
+                          "powershell_operational.json",
+                          "preflight.json",
+                          "scriptblock_4104.json",
+                          "security_4688.json",
+                          "synthetic_events.json"
+                      ]
+}

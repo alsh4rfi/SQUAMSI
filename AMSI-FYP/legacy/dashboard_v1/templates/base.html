@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}AMSI Research Platform{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    AMSI Platform
+                    <div class="subtitle">Research & Evaluation</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Dashboard</div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">
+                    <span class="nav-icon">&#9632;</span><span>Overview</span></a></li>
+                <li><a href="{{ url_for('live_monitoring') }}" class="{% if request.endpoint == 'live_monitoring' %}active{% endif %}">
+                    <span class="nav-icon">&#9679;</span><span>Live Monitoring</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Research</div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('experiments') }}" class="{% if request.endpoint in ('experiments','experiment_detail') %}active{% endif %}">
+                    <span class="nav-icon">&#9654;</span><span>Experiments</span></a></li>
+                <li><a href="{{ url_for('variant_lab') }}" class="{% if request.endpoint == 'variant_lab' %}active{% endif %}">
+                    <span class="nav-icon">&#9830;</span><span>Variant Laboratory</span></a></li>
+                <li><a href="{{ url_for('detection_analysis') }}" class="{% if request.endpoint == 'detection_analysis' %}active{% endif %}">
+                    <span class="nav-icon">&#9888;</span><span>Detection Analysis</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Telemetry</div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('telemetry') }}" class="{% if request.endpoint == 'telemetry' %}active{% endif %}">
+                    <span class="nav-icon">&#9783;</span><span>Telemetry Explorer</span></a></li>
+                <li><a href="{{ url_for('correlation') }}" class="{% if request.endpoint == 'correlation' %}active{% endif %}">
+                    <span class="nav-icon">&#8631;</span><span>Event Correlation</span></a></li>
+                <li><a href="{{ url_for('sensors') }}" class="{% if request.endpoint in ('sensors','sensor_data') %}active{% endif %}">
+                    <span class="nav-icon">&#9881;</span><span>Sensor Management</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Analysis</div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('statistics') }}" class="{% if request.endpoint == 'statistics' %}active{% endif %}">
+                    <span class="nav-icon">&#931;</span><span>Statistical Analysis</span></a></li>
+                <li><a href="{{ url_for('detection_rules_page') }}" class="{% if request.endpoint in ('detections','detection_rules_page') %}active{% endif %}">
+                    <span class="nav-icon">&#9636;</span><span>Detection Rules</span></a></li>
+                <li><a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">
+                    <span class="nav-icon">&#9776;</span><span>Reports</span></a></li>
+                <li><a href="{{ url_for('evidence') }}" class="{% if request.endpoint == 'evidence' %}active{% endif %}">
+                    <span class="nav-icon">&#128451;</span><span>Evidence Repository</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Configuration</div>
+            <ul class="sidebar-nav">
+                <li><a href="{{ url_for('lab_config') }}" class="{% if request.endpoint == 'lab_config' %}active{% endif %}">
+                    <span class="nav-icon">&#9879;</span><span>Lab Configuration</span></a></li>
+                <li><a href="{{ url_for('settings') }}" class="{% if request.endpoint == 'settings' %}active{% endif %}">
+                    <span class="nav-icon">&#9881;</span><span>System Settings</span></a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            <div class="breadcrumb">{% block breadcrumb %}AMSI Research Platform{% endblock %}</div>
+        </div>
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+</body>
+</html>

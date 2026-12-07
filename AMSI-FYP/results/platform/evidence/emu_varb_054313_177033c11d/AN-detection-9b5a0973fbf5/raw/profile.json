@@ -1,0 +1,29 @@
+{
+  "run_id": "emu_varb_054313_177033c11d",
+  "profile_id": "VAR-B",
+  "profile_name": "Variant B — Reduced Script Visibility",
+  "hypothesis": "With script content withheld, content rules cannot be evaluated, and process-level telemetry alone does not separate the simulated scenario (B02) from its benign control (A04).",
+  "variables": {
+    "script_content": "withheld",
+    "content_withheld_sensors": [
+      "ps_4103",
+      "ps_4104",
+      "ps_aux"
+    ],
+    "sensors_unavailable": [],
+    "timing_profile": "recorded",
+    "timing_offset_s": 0,
+    "event_sequence": "recorded",
+    "process_context": "recorded",
+    "include_synthetic": false,
+    "correlation_strategy": "standard"
+  },
+  "customised": false,
+  "reference_run_id": "run_20261026_054313",
+  "reference_dataset_sha256": "ff4f6ed5224f408d1053e28723c9579a1bad8e00d728a6d57c413b59efcebfaa",
+  "transformation_log": [
+    "script content withheld for: ps_4103, ps_4104, ps_aux"
+  ],
+  "safety": "analysis-only: replays recorded telemetry; executes nothing on any host",
+  "nature": "behavioural emulation over recorded telemetry; not a bypass; nothing executed on any host"
+}

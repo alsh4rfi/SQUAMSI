@@ -1,0 +1,24 @@
+test_id,test_name,category,scriptblock_4104,module_4103,security_4688,sysmon,defender,total_sensors_detecting
+A01,Benign PowerShell,baseline,1,0,0,0,0,1
+A02,Arithmetic script,baseline,1,0,0,0,0,1
+A03,Process launch/close,baseline,1,0,1,1,0,3
+A04,Benign memory alloc,baseline,1,1,1,1,0,4
+A05,File I/O,baseline,1,0,0,0,0,1
+B01,Inert suspicious strings,suspicious,1,0,0,0,0,1
+B02,VirtualProtect dummy,suspicious,1,1,1,1,0,4
+B03,Synthetic injection,suspicious,1,0,0,0,0,1
+B04,Logging gap simulation,suspicious,1,0,0,0,0,1
+B05,AMSI keywords strings,suspicious,1,0,0,0,0,1
+C01,Sensor: Get-Process,sensor_comparison,1,0,0,0,0,1
+C02,Sensor: Add-Type,sensor_comparison,0,1,2,4,0,3
+C03,Sensor: Process launch,sensor_comparison,0,0,2,4,0,2
+C04,Sensor: File creation,sensor_comparison,0,0,0,0,0,0
+C05,Sensor: Suspicious strings,sensor_comparison,0,0,0,0,0,0
+D01,String-match vs behavioral,detection_logic,0,0,0,0,0,0
+D02,Single vs multi-source,detection_logic,0,1,2,4,0,3
+D03,Detection latency,detection_logic,0,0,0,0,0,0
+E01,Ablation: ScriptBlock,ablation,0,0,0,0,0,0
+E02,Ablation: Module,ablation,0,0,0,0,0,0
+E03,Ablation: Security 4688,ablation,0,0,2,0,0,1
+E04,Ablation: Sysmon,ablation,0,0,0,4,0,1
+E05,Ablation: Defender,ablation,0,0,0,0,0,0

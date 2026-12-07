@@ -1,0 +1,143 @@
+{
+  "analysis_id": "AN-detection-f6cfded1371e",
+  "analysis_version": "2.0.0",
+  "data_provenance": "derived",
+  "dataset_sha256": "550ae2a4357edd1b8872ffb550d9cea5e5e90096e2a71b0a116ebf903c49deed",
+  "files": [
+    {
+      "path": "detections.json",
+      "sha256": "2cfa24a03aebac4027f3cefe6da87d18ac44dfc2f89db763847e055bbe1d6df9",
+      "size": 5210
+    },
+    {
+      "path": "environment_manifest.json",
+      "sha256": "ef9ff9d498da4207ac1d80a071b5bfd0319a80e3619eadb7218c521641138e9a",
+      "size": 2089
+    },
+    {
+      "path": "execution_log.txt",
+      "sha256": "ea6a8cfca217195b4671c790e4a19fa1a619b6acc6fc406538b59627a7f17d9c",
+      "size": 360
+    },
+    {
+      "path": "execution_timestamps.csv",
+      "sha256": "09c2f006828c042c8581446200ddb5bee2bb7898ce8c65fee727b0c58790285d",
+      "size": 1823
+    },
+    {
+      "path": "experiment_configuration.json",
+      "sha256": "752cd02f5243a08ae12ec12412889c3af3b39635fbfc23a91d3ec1c5bfa3ad92",
+      "size": 11828
+    },
+    {
+      "path": "normalized_events.jsonl",
+      "sha256": "c00213328bb3ac7b0d51a00ac92801b9b073e92a51adc8e3599cc758854f7ec9",
+      "size": 22023
+    },
+    {
+      "path": "observations.json",
+      "sha256": "f9f8b778c1a90f28c836d807a60d0073042d22b94baf2ef4486820a58c29a04d",
+      "size": 13028
+    },
+    {
+      "path": "outcomes.csv",
+      "sha256": "4bc920ec7dbaa869ec0fc4eb30caee44d678607588943c38d9a0b977f27f6cc9",
+      "size": 28277
+    },
+    {
+      "path": "raw/AN-detection-27c02a58e20a.zip",
+      "sha256": "e64b2e016e9a58d1f0afc957abddcbd7be24f4d121f52293112b63544f7839fa",
+      "size": 30424
+    },
+    {
+      "path": "raw/events.jsonl",
+      "sha256": "550ae2a4357edd1b8872ffb550d9cea5e5e90096e2a71b0a116ebf903c49deed",
+      "size": 17679
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "ff41881f00e8db8486aeb56f5e44d85efd7910b3c8c0ffefd0eca222d20be705",
+      "size": 4222
+    },
+    {
+      "path": "raw/profile.json",
+      "sha256": "ddab24c3bd2612e23db37f54bfa43d1b65b861ad6402e059bdb9df2705771589",
+      "size": 1165
+    },
+    {
+      "path": "raw/SOURCE.txt",
+      "sha256": "99ccb48357dccd1aa33fa00d826667d86e3f39031ffb66f9bc80f626ebb21547",
+      "size": 188
+    },
+    {
+      "path": "README.txt",
+      "sha256": "644e7fbe35dbac2fbc70f8406fa0752aae40c8279953b36635987acf4a46be13",
+      "size": 531
+    },
+    {
+      "path": "rules/squ_amsi_001_script_keywords.yml",
+      "sha256": "3fa85a5f23e060b8378bfb25003c47812ca443c3867b0098abf31865db5a9ff5",
+      "size": 2255
+    },
+    {
+      "path": "rules/squ_amsi_002_amsi_memory_access.yml",
+      "sha256": "bfc6034635db2dbaa3728cf6310d1efe59ef45b59cd424de655176a1201c74f2",
+      "size": 1507
+    },
+    {
+      "path": "rules/squ_amsi_003_logging_disruption.yml",
+      "sha256": "932276138014928f6052f1985b425bd1661cf4ae1c1aeea4ef637a82479dbb52",
+      "size": 1395
+    },
+    {
+      "path": "rules/squ_amsi_004_correlated_protect_compile.yml",
+      "sha256": "a64a192146dd131277534997454e434ef0406b1ea456fc5dc97d90cf0c6d70d7",
+      "size": 1875
+    },
+    {
+      "path": "rules/squ_amsi_005_protect_to_executable.yml",
+      "sha256": "ef2068e2cd3ea5afbff196895f947b5cd34fa8ae37e0290231fc6bda007d4600",
+      "size": 1710
+    },
+    {
+      "path": "rules/squ_amsi_006_amsi_reflection.yml",
+      "sha256": "bb62042ba43f157a7d526465b12e9b476621f6b50ef7774c8461ea71b0c02473",
+      "size": 1343
+    },
+    {
+      "path": "rules/squ_amsi_007_powershell_csc.yml",
+      "sha256": "40ffc665e82dd5c39c3e8cd57728d40f5a9295e53631ef516a67f8cde4e1fe83",
+      "size": 1170
+    },
+    {
+      "path": "rules/squ_amsi_008_csc_cvtres.yml",
+      "sha256": "0486eb5efe47d214de0fa738a50e5efbbedea58cf280a056fdf223a2863c67bf",
+      "size": 939
+    },
+    {
+      "path": "rules/squ_amsi_009_sequence_compile_protect.yml",
+      "sha256": "5ebce7b2993d1259a80f828c6400fb5d5d3e6fe16695ca6f0b20d93c614f6d1e",
+      "size": 1292
+    },
+    {
+      "path": "rules/squ_amsi_010_enhanced_sultan_bypass.yml",
+      "sha256": "c428110442a551c56a3cb3cd8fad15a33e941a3cd21661a796947cd686680c87",
+      "size": 2954
+    },
+    {
+      "path": "sensor_configuration.json",
+      "sha256": "6578e46788fef3a583f2ca681c6d0348b1b041b923753aac9a7eb89c5ee14a37",
+      "size": 4384
+    },
+    {
+      "path": "statistics.json",
+      "sha256": "e04c5c9b5e1877dc5923d319fa1e1fb4828ff90825734c3dfeb1294f4d95dfde",
+      "size": 32599
+    }
+  ],
+  "generated_utc": "2026-11-23T10:48:52.645Z",
+  "package_sha256": "6959b71511828e6b7967c7b34c80c80dc5a775d037349dad0df746ce23c33cae",
+  "platform_version": "2.0.0",
+  "ruleset_sha256": "7944483735281e93b586aa5a7371bacce8bf77af33f310bf54bddd6c86ef1d25",
+  "run_id": "emu_varc_054313_9f46bac650"
+}

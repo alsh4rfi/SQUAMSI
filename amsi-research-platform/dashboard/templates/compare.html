@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Run Comparison — AMSI Research Platform{% endblock %}
+{% block page_title %}Run Comparison{% endblock %}
+{% block breadcrumb %}Research / Run Comparison{% endblock %}
+
+{% block content %}
+{% if run_details %}
+<div class="grid-auto mb-24">
+    {% for rd in run_details %}
+    <div class="card">
+        <div class="card-header">
+            <h2><a href="{{ url_for('experiment_detail', run_id=rd.experiment.run_id) }}">{{ rd.experiment.run_id }}</a></h2>
+            <span class="badge {% if rd.experiment.status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">{{ rd.experiment.status }}</span>
+        </div>
+        <div class="card-body">
+            <div class="stat-row">
+                <span class="stat-label">Total Results</span>
+                <span class="stat-value">{{ rd.total_results }}</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Test Count</span>
+                <span class="stat-value">{{ rd.experiment.test_count }}</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Events Collected</span>
+                <span class="stat-value">{{ rd.experiment.events_collected }}</span>
+            </div>
+            {% for cat, data in rd.categories.items() %}
+            <div class="stat-row">
+                <span class="stat-label">{{ cat }}</span>
+                <span class="stat-value">
+                    <span class="badge badge-info">{{ data.detected }}/{{ data.total }}</span>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>No experiments to compare. Run the experiment pipeline first.</p></div>
+{% endif %}
+{% endblock %}

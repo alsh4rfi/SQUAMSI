@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}System Settings — AMSI Research Platform{% endblock %}
+{% block page_title %}System Settings{% endblock %}
+{% block breadcrumb %}Configuration / Settings{% endblock %}
+
+{% block content %}
+<div class="grid-2 mb-24">
+    <div class="card">
+        <div class="card-header"><h2>System Paths</h2></div>
+        <div class="card-body">
+            <div class="stat-row"><span class="stat-label">Data Directory</span><span class="stat-value" style="font-size:12px;font-family:monospace">{{ data_dir }}</span></div>
+            <div class="stat-row"><span class="stat-label">Results Directory</span><span class="stat-value" style="font-size:12px;font-family:monospace">{{ results_dir }}</span></div>
+            <div class="stat-row"><span class="stat-label">Database</span><span class="stat-value" style="font-size:12px;font-family:monospace">{{ db_path }}</span></div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><h2>Data Management</h2></div>
+        <div class="card-body">
+            <p style="color:var(--text-secondary);margin-bottom:16px">Re-import all run data from the results directory into the dashboard database.</p>
+            <form method="post" action="{{ url_for('api_reimport') }}">
+                <button type="submit" class="btn btn-primary" onclick="this.textContent='Importing...';this.disabled=true;this.form.submit()">Re-import All Data</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-24">
+    <div class="card-header"><h2>Sigma Detection Rules</h2></div>
+    <div class="card-body">
+        {% if sigma_rules %}
+        <table class="data-table">
+            <thead><tr><th>Rule</th><th>Path</th></tr></thead>
+            <tbody>
+            {% for r in sigma_rules %}
+            <tr><td><strong>{{ r.name }}</strong></td><td style="font-size:12px;font-family:monospace;color:var(--text-secondary)">{{ r.path }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state"><p>No Sigma rules found</p></div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

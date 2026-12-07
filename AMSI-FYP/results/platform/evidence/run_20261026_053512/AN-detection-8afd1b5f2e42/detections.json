@@ -1,0 +1,162 @@
+[
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "low",
+    "description": "Matches PowerShell script-content telemetry (Script Block Logging 4104 or Module Logging 4103) that mentions AMSI function names or the memory APIs commonly named in write-ups of AmsiScanBuffer patching. Keyword presence only: the rule cannot tell an API call from a string or a comment, and it matches benign P/Invoke code that allocates memory.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D001",
+    "event_uids": [
+      "run_20261026_053512:psop:827"
+    ],
+    "evidence_provenance": "observed",
+    "execution_id": "run_20261026_053512:A04",
+    "matched": {
+      "indicators": [
+        "selection_module: VirtualAlloc"
+      ]
+    },
+    "name": "AMSI-Related API Names in PowerShell Script Content",
+    "rule_id": "squ-amsi-001",
+    "rule_version": "2.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "ps_4103"
+    ],
+    "severity": "medium",
+    "tier": 1,
+    "ts_utc": "2026-10-26T12:35:30.316007Z"
+  },
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "low",
+    "description": "Matches PowerShell script-content telemetry (Script Block Logging 4104 or Module Logging 4103) that mentions AMSI function names or the memory APIs commonly named in write-ups of AmsiScanBuffer patching. Keyword presence only: the rule cannot tell an API call from a string or a comment, and it matches benign P/Invoke code that allocates memory.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D002",
+    "event_uids": [
+      "run_20261026_053512:psop:828"
+    ],
+    "evidence_provenance": "observed",
+    "execution_id": "run_20261026_053512:B02",
+    "matched": {
+      "indicators": [
+        "selection_module: VirtualProtect",
+        "selection_module: VirtualAlloc"
+      ]
+    },
+    "name": "AMSI-Related API Names in PowerShell Script Content",
+    "rule_id": "squ-amsi-001",
+    "rule_version": "2.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "ps_4103"
+    ],
+    "severity": "medium",
+    "tier": 1,
+    "ts_utc": "2026-10-26T12:35:30.441468Z"
+  },
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "low",
+    "description": "Matches PowerShell script-content telemetry (Script Block Logging 4104 or Module Logging 4103) that mentions AMSI function names or the memory APIs commonly named in write-ups of AmsiScanBuffer patching. Keyword presence only: the rule cannot tell an API call from a string or a comment, and it matches benign P/Invoke code that allocates memory.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D003",
+    "event_uids": [
+      "run_20261026_053512:syn:synthetic_fde07271-942b-4e35-a54f-1769c6c908ac"
+    ],
+    "evidence_provenance": "synthetic",
+    "execution_id": "run_20261026_053512:B03",
+    "matched": {
+      "indicators": [
+        "selection_scriptblock: AmsiScanBuffer"
+      ]
+    },
+    "name": "AMSI-Related API Names in PowerShell Script Content",
+    "rule_id": "squ-amsi-001",
+    "rule_version": "2.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "ps_4104"
+    ],
+    "severity": "medium",
+    "tier": 1,
+    "ts_utc": "2026-10-26T12:35:30.452071Z"
+  },
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "medium",
+    "description": "PowerShell script content that defines a VirtualProtect P/Invoke and calls it with an executable page-protection constant (0x10, 0x20, 0x40, 0x80). Adds context to the keyword rule: a read-write allocation does not match, a protection change to executable does. Content-based - it describes what the script asks for, not which address is affected.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D004",
+    "event_uids": [
+      "run_20261026_053512:psop:828"
+    ],
+    "evidence_provenance": "observed",
+    "execution_id": "run_20261026_053512:B02",
+    "matched": {
+      "indicators": [
+        "selection_module: DllImport",
+        "selection_module: VirtualProtect\\s*\\([^)]*,\\s*0x(10|20|40|80)\\s*,"
+      ]
+    },
+    "name": "Memory Protection Change to Executable Requested From PowerShell P/Invoke",
+    "rule_id": "squ-amsi-005",
+    "rule_version": "1.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "ps_4103"
+    ],
+    "severity": "high",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:35:30.441468Z"
+  },
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D005",
+    "event_uids": [
+      "run_20261026_053512:sec:348098"
+    ],
+    "evidence_provenance": "observed",
+    "execution_id": "run_20261026_053512:A04",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "sec_4688"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:35:30.210211Z"
+  },
+  {
+    "analysis_id": "AN-detection-8afd1b5f2e42",
+    "confidence_class": "low",
+    "description": "csc.exe created by powershell.exe or pwsh.exe, as happens whenever Add-Type compiles C# source. Common and usually benign: a hunting lead and a building block for correlation, not an alert on its own.",
+    "detection_id": "AN-detection-8afd1b5f2e42:D006",
+    "event_uids": [
+      "run_20261026_053512:sec:348100"
+    ],
+    "evidence_provenance": "observed",
+    "execution_id": "run_20261026_053512:B02",
+    "matched": {
+      "indicators": [
+        "selection: \\csc.exe",
+        "selection: \\powershell.exe"
+      ]
+    },
+    "name": "PowerShell Spawning the C# Compiler",
+    "rule_id": "squ-amsi-007",
+    "rule_version": "1.0.0",
+    "run_id": "run_20261026_053512",
+    "sensors": [
+      "sec_4688"
+    ],
+    "severity": "low",
+    "tier": 2,
+    "ts_utc": "2026-10-26T12:35:30.343127Z"
+  }
+]
